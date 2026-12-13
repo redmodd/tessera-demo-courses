@@ -1,7 +1,7 @@
 <script>
-  import { onDestroy, tick } from 'svelte';
+  import { onDestroy, setContext, tick, untrack } from 'svelte';
   import { useQuiz, useNavigation, usePersistence, useCourse } from 'tessera-learn';
-  import { game } from './components/game-state.svelte.js';
+  import { generateRounds, SIGNS_BY_QUESTION_ID } from './components/road-signs.js';
   import CountdownRing from './components/CountdownRing.svelte';
   import Leaderboard from './components/Leaderboard.svelte';
   import Confetti from './components/Confetti.svelte';
@@ -30,8 +30,15 @@
   let rafId = null;
   let dwellTimer = null;
 
+  // One round per drawn sign. Only the draw is tracked, so a submit doesn't re-deal the cards.
+  const rounds = $derived.by(() => {
+    const targets = quiz.questions.map((q) => SIGNS_BY_QUESTION_ID[q.id]);
+    return untrack(() => generateRounds(targets, { attemptOffset: quiz.attemptCount }));
+  });
+  setContext('roadsign-rounds', () => rounds);
+
   // Reactive helpers
-  const round = $derived(game.rounds[currentIndex]);
+  const round = $derived(rounds[currentIndex]);
   const totalRoundMs = $derived((round?.seconds ?? 0) * 1000);
   const remainingMs = $derived(Math.max(0, totalRoundMs - elapsedMs));
   const totalQuestions = $derived(quiz.questions.length);
@@ -57,8 +64,7 @@
       if (rafId) cancelAnimationFrame(rafId);
       return;
     }
-    if (!game.rounds.length) return;
-    if (!game.rounds[idx]) return;
+    if (!rounds[idx]) return;
 
     dwelling = false;
     flashKind = null;
@@ -172,7 +178,6 @@
   function handleRetry() {
     if (dwellTimer) clearTimeout(dwellTimer);
     if (rafId) cancelAnimationFrame(rafId);
-    game.reroll();
     currentIndex = 0;
     totalPoints = 0;
     streak = 0;
@@ -449,15 +454,12 @@
   .score-cap { font-size: 0.85rem; color: var(--rs-text-muted); }
   .results-actions { display: flex; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
   .exit-dialog {
-    border: none;
-    border-radius: 12px;
     padding: 1.5rem 2rem;
     text-align: center;
     color: var(--rs-text);
   }
   .exit-dialog h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
   .exit-dialog p { margin: 0; color: var(--rs-text-muted); }
-  .exit-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
 
   @media (prefers-reduced-motion: reduce) {
     .flash-correct, .flash-wrong, .points-fly { animation: none; }

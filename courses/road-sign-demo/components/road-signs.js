@@ -193,6 +193,8 @@ export const SIGNS = [
 ];
 
 export const SIGNS_BY_ID = Object.fromEntries(SIGNS.map((s) => [s.id, s]));
+export const questionId = (sign) => `roadsign_${sign.id.replaceAll('-', '_')}`;
+export const SIGNS_BY_QUESTION_ID = Object.fromEntries(SIGNS.map((s) => [questionId(s), s]));
 
 // ---------- Round generation ----------
 
@@ -276,12 +278,11 @@ function pickMode(roundIndex, target, attemptOffset) {
   return 'sign-to-name';
 }
 
-export function generateRounds({ count = 15, attemptOffset = 0, rand = Math.random } = {}) {
+export function generateRounds(targets, { attemptOffset = 0, rand = Math.random } = {}) {
   const pool = SIGNS;
-  const targets = shuffle(pool, rand).slice(0, count);
   const rounds = [];
 
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < targets.length; i++) {
     const target = targets[i];
     const tier = tierFor(i);
     const rules = TIER_RULES[tier];
@@ -308,7 +309,6 @@ export function generateRounds({ count = 15, attemptOffset = 0, rand = Math.rand
     }
 
     rounds.push({
-      index: i,
       tier,
       mode,
       seconds: rules.seconds,

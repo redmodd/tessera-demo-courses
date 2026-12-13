@@ -6,21 +6,21 @@
       maxAttempts: Infinity,
       retryMode: "full",
       feedbackMode: "immediate",
+      draw: 15,
+      shuffle: true,
     },
   };
 </script>
 
 <script>
-  import { game } from '../../../components/game-state.svelte.js';
+  import { SIGNS } from '../../../components/road-signs.js';
   import SignRound from '../../../components/SignRound.svelte';
 
-  // The custom quiz.svelte shell drives the visible UI; this page just
-  // mounts the 15 SignRound widgets so they register with useQuiz. The shell
-  // renders the active round via q.render on each Question handle; these
-  // instances live under a display:none child slot in the shell.
-  game.init();
+  // Every sign registers as a question and `quiz.draw` picks each attempt's 15. The custom
+  // quiz.svelte shell renders the active one via q.render; these instances live under its
+  // display:none child slot.
 </script>
 
-{#each game.rounds as round (round.index)}
-  <SignRound {round} />
+{#each SIGNS as sign (sign.id)}
+  <SignRound {sign} />
 {/each}
