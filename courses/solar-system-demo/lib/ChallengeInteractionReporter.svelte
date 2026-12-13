@@ -11,11 +11,8 @@
   function buildInteraction(q, a) {
     const kind = q.kind ?? 'mc';
 
-    // Identifiers are readable slugs ("william-lassell"): cmi5 and SCORM 2004
-    // write them verbatim (LRS traces stay self-describing), while options /
-    // optionPairs let the SCORM 1.2 adapter map each slug to its index — the
-    // spec-safe form strict 1.2 validators want. Labels must never be used
-    // raw: a space ("William Lassell") fails SCORM 2004 validation (406).
+    // Labels must never be ids: a space ("William Lassell") fails SCORM 2004
+    // validation (406). Each option carries its label as `text` for reports.
     if (kind === 'mc') {
       const options = q.options.map(slugId);
       const selected = typeof a === 'number' ? options[a] : undefined;
@@ -24,24 +21,21 @@
         type: 'choice',
         response: selected != null ? [selected] : [],
         ...(correctOpt != null ? { correct: [correctOpt] } : {}),
-        options,
+        options: q.options.map(toOption),
       };
     }
 
     if (kind === 'sequencing') {
-      const options = q.items.map(slugId);
       const order = Array.isArray(a) ? a : [];
       return {
         type: 'sequencing',
         response: order.map(slugId),
-        correct: options,
-        options,
+        correct: q.items.map(slugId),
+        options: q.items.map(toOption),
       };
     }
 
     if (kind === 'matching') {
-      const left = q.pairs.map((p) => slugId(p.left));
-      const right = q.pairs.map((p) => slugId(p.right));
       const responsePairs =
         a && typeof a === 'object'
           ? Object.entries(a).map(([l, r]) => [slugId(l), slugId(r)])
@@ -50,7 +44,10 @@
         type: 'matching',
         response: responsePairs,
         correct: q.pairs.map((p) => [slugId(p.left), slugId(p.right)]),
-        optionPairs: { left, right },
+        optionPairs: {
+          left: q.pairs.map((p) => toOption(p.left)),
+          right: q.pairs.map((p) => toOption(p.right)),
+        },
       };
     }
 
@@ -88,6 +85,10 @@
     );
   }
 
+  function toOption(label) {
+    return { id: slugId(label), text: label };
+  }
+
   function stableId(q) {
     const k = q.kind ?? 'mc';
     const slug = q.question
@@ -107,6 +108,7 @@
   // saved answer has nothing to show.
   const qHook = useQuestion({
     id: untrack(() => stableId(question)),
+    text: untrack(() => question.question),
     response: () => buildInteraction(question, getAnswer()),
   });
 

@@ -35,9 +35,9 @@
           {#if p.src}
             <img src={p.src} alt={p.alt} loading="lazy" />
           {:else}
-            <div class="placeholder" role="img" aria-label={p.alt}>
+            <div class="placeholder">
               <span class="placeholder-icon" aria-hidden="true"><Icon name="satellite" /></span>
-              <span class="placeholder-text">{p.placeholderLabel ?? p.alt}</span>
+              <span class="placeholder-text">{p.placeholderLabel}</span>
             </div>
           {/if}
           <figcaption>
@@ -50,33 +50,31 @@
     {/each}
   </div>
 
-  <ol class="thumbs" role="tablist" aria-label="Earth-from-space photo timeline">
+  <div class="thumbs" role="tablist" aria-label="Earth-from-space photo timeline">
     {#each photos as p, i}
-      <li>
-        <button
-          type="button"
-          id={tabId(i)}
-          class="thumb"
-          class:active={i === activeIndex}
-          role="tab"
-          aria-selected={i === activeIndex}
-          aria-controls={panelId(i)}
-          aria-label={`${p.year}: ${p.title}`}
-          tabindex={i === activeIndex ? 0 : -1}
-          onclick={() => (activeIndex = i)}
-          onkeydown={(e) => onThumbKeydown(e, i)}
-        >
-          <span class="thumb-year">{p.year}</span>
-          <span class="thumb-title">{p.title}</span>
-          {#if p.src}
-            <img class="thumb-img" src={p.src} alt="" aria-hidden="true" />
-          {:else}
-            <span class="thumb-placeholder" aria-hidden="true"><Icon name="satellite" /></span>
-          {/if}
-        </button>
-      </li>
+      <button
+        type="button"
+        id={tabId(i)}
+        class="thumb"
+        class:active={i === activeIndex}
+        role="tab"
+        aria-selected={i === activeIndex}
+        aria-controls={panelId(i)}
+        aria-label={`${p.year}: ${p.title}`}
+        tabindex={i === activeIndex ? 0 : -1}
+        onclick={() => (activeIndex = i)}
+        onkeydown={(e) => onThumbKeydown(e, i)}
+      >
+        <span class="thumb-year">{p.year}</span>
+        <span class="thumb-title">{p.title}</span>
+        {#if p.src}
+          <img class="thumb-img" src={p.src} alt="" aria-hidden="true" />
+        {:else}
+          <span class="thumb-placeholder" aria-hidden="true"><Icon name="satellite" /></span>
+        {/if}
+      </button>
     {/each}
-  </ol>
+  </div>
 </div>
 
 <style>
@@ -150,9 +148,7 @@
   .credit { font-style: italic; font-size: 0.78rem; opacity: 0.7; }
 
   .thumbs {
-    list-style: none;
     margin: 0.85rem 0 0;
-    padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 0.6rem;

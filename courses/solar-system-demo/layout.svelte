@@ -28,13 +28,12 @@
 </script>
 
 <div class="app" class:splash={isSplash}>
-  {@render page()}
+  <main>{@render page()}</main>
 
   {#if showChallenge}
     <button
       class="fab challenge-btn"
       onclick={() => (challengeOpen = true)}
-      aria-label="Open Cosmic Challenge"
     >
       <span class="rocket"><Icon name="rocket" /></span>
       <span class="label">
@@ -50,7 +49,6 @@
     <button
       class="fab complete-btn"
       onclick={() => (completeOpen = true)}
-      aria-label="You've completed the module"
     >
       <span class="trophy"><Icon name="trophy" /></span>
       <span class="label">

@@ -374,6 +374,8 @@
             <input
               class="slider"
               type="range"
+              aria-label={q.question}
+              aria-valuetext={fmtSliderValue(sliderValue, q)}
               min={q.min}
               max={q.max}
               step={q.step}

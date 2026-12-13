@@ -155,12 +155,12 @@
   </nav>
 
   <div class="layout">
-    <main class="prose">
+    <div class="prose">
       {@render children()}
-    </main>
+    </div>
 
     <aside class="rail" class:open={dateRailOpen}>
-      <button class="rail-toggle" onclick={() => (dateRailOpen = !dateRailOpen)}>
+      <button class="rail-toggle" aria-expanded={dateRailOpen} onclick={() => (dateRailOpen = !dateRailOpen)}>
         Key dates
         <span class="rail-toggle-arrow" class:rotated={dateRailOpen}>▾</span>
       </button>

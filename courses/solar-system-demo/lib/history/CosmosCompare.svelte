@@ -1,5 +1,12 @@
 <script>
   let active = $state('geo');
+
+  function onTabKeydown(e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    active = active === 'geo' ? 'helio' : 'geo';
+    document.getElementById(`cosmos-tab-${active}`).focus();
+  }
 </script>
 
 <div class="compare">
@@ -14,6 +21,7 @@
       aria-controls="cosmos-panel-geo"
       tabindex={active === 'geo' ? 0 : -1}
       onclick={() => (active = 'geo')}
+      onkeydown={onTabKeydown}
     >
       <span class="tab-era">Antiquity → 1543</span>
       <span class="tab-name">Geocentric</span>
@@ -28,6 +36,7 @@
       aria-controls="cosmos-panel-helio"
       tabindex={active === 'helio' ? 0 : -1}
       onclick={() => (active = 'helio')}
+      onkeydown={onTabKeydown}
     >
       <span class="tab-era">1543 → today</span>
       <span class="tab-name">Heliocentric</span>

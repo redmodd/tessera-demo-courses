@@ -1,6 +1,9 @@
 :root {
+  color-scheme: dark;
   --tessera-primary: #7aa2ff;
   --solar-primary-light: #a8c0ff;
+  --tessera-on-primary: #050a1c;
+  --tessera-primary-hover: var(--solar-primary-light);
   --tessera-text: #e8edf7;
   --tessera-text-light: #98a3b8;
   --tessera-bg: #05060e;
