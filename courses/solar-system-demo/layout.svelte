@@ -111,7 +111,7 @@
   }
 
   /* Modal-open chrome hides the FABs so they don't overlap the dialog. */
-  .app:has(:global([role="dialog"])) .fab {
+  .app:has(:global(:is(dialog[open], [role="dialog"]))) .fab {
     display: none;
   }
 

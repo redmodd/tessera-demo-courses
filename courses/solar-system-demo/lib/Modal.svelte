@@ -9,113 +9,65 @@
     children,
   } = $props();
 
-  let dialog = $state(null);
-  let returnFocusTo = null;
+  let dialog = $state();
 
-  function close() {
-    if (!closable) return;
+  function show(node) {
+    node.showModal();
+  }
+
+  function handleClose() {
     open = false;
     onclose?.();
   }
 
+  // Not oncancel: Chrome lets a second Escape through a prevented cancel.
   function onKeydown(e) {
-    if (!open) return;
-    if (e.key === 'Escape') {
-      close();
-      return;
-    }
-    if (e.key === 'Tab') trapFocus(e);
+    if (e.key === 'Escape' && !closable) e.preventDefault();
   }
-
-  function focusables() {
-    if (!dialog) return [];
-    const sel =
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-    return Array.from(dialog.querySelectorAll(sel)).filter(
-      (el) => !el.hasAttribute('aria-hidden') && el.offsetParent !== null
-    );
-  }
-
-  function trapFocus(e) {
-    const items = focusables();
-    if (items.length === 0) {
-      e.preventDefault();
-      dialog?.focus();
-      return;
-    }
-    const first = items[0];
-    const last = items[items.length - 1];
-    const active = document.activeElement;
-    if (e.shiftKey && (active === first || !dialog.contains(active))) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && active === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-
-  $effect(() => {
-    if (open) {
-      returnFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      // Defer to next microtask so the dialog is in the DOM.
-      queueMicrotask(() => {
-        const items = focusables();
-        (items[0] ?? dialog)?.focus();
-      });
-    } else if (returnFocusTo) {
-      const target = returnFocusTo;
-      returnFocusTo = null;
-      queueMicrotask(() => target.focus?.());
-    }
-  });
 </script>
 
-<svelte:window onkeydown={onKeydown} />
+<svelte:window onkeydown={open ? onKeydown : undefined} />
 
 {#if open}
-  <div class="overlay" role="dialog" aria-modal="true" aria-label={label} bind:this={dialog} tabindex="-1">
-    <div class="modal" class:centered style="max-width: {maxWidth};">
-      {#if closable}
-        <button class="close" onclick={close} aria-label="Close">×</button>
-      {/if}
-      {@render children({ close })}
-    </div>
-  </div>
+  <dialog
+    bind:this={dialog}
+    {@attach show}
+    class="modal"
+    class:centered
+    style="max-width: {maxWidth};"
+    aria-label={label}
+    onclose={handleClose}
+  >
+    {#if closable}
+      <button class="close" onclick={() => dialog.close()} aria-label="Close">×</button>
+    {/if}
+    {@render children({ close: () => dialog.close() })}
+  </dialog>
 {/if}
 
 <style>
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 4, 16, 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 9000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    animation: fade 0.25s ease-out;
-  }
-  .overlay:focus { outline: none; }
-
-  @keyframes fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
   .modal {
-    position: relative;
     background: linear-gradient(160deg, #0c1130 0%, #060818 100%);
     border: 1px solid rgba(122, 162, 255, 0.25);
     border-radius: 18px;
     padding: 2.5rem 2.25rem 2rem;
-    width: 100%;
+    width: calc(100% - 3rem);
     max-height: calc(100vh - 3rem);
     overflow-y: auto;
     box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 80px rgba(122,162,255,0.08);
-    color: var(--tessera-text);
+  }
+  .modal::backdrop {
+    background: rgba(2, 4, 16, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .modal, .modal::backdrop { animation: fade 0.25s ease-out; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   .modal.centered {
