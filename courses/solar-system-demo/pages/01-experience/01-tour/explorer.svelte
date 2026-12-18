@@ -15,6 +15,12 @@
   let selected = $state(null);
   let hovered = $state(null);
   let panel = $state();
+  let pressedOutside = false;
+
+  function onPanelPointerdown(e) {
+    const { left, top } = panel.getBoundingClientRect();
+    pressedOutside = e.clientX < left || e.clientY < top;
+  }
 
   function readHistory(slug) {
     panel.close();
@@ -164,7 +170,8 @@
     bind:this={panel}
     {@attach (node) => node.showModal()}
     onclose={() => (selected = null)}
-    onclick={(e) => e.target === panel && panel.close()}
+    onpointerdown={onPanelPointerdown}
+    onclick={(e) => e.target === panel && pressedOutside && panel.close()}
   >
     <div class="panel-body">
       <button class="panel-close" onclick={() => panel.close()} aria-label="Close panel">×</button>
