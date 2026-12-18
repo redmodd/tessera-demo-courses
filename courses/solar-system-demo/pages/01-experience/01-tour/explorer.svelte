@@ -6,6 +6,7 @@
   import { useNavigation, usePersistence } from 'tessera-learn';
   import { planets } from '../../../lib/planets.js';
   import Starfield from '../../../lib/Starfield.svelte';
+  import { showModal } from '../../../lib/showModal.js';
 
   const nav = useNavigation();
 
@@ -22,9 +23,10 @@
     pressedOutside = e.clientX < left || e.clientY < top;
   }
 
-  function readHistory(slug) {
-    panel.close();
-    nav.goTo(slug);
+  // Safari doesn't focus a clicked button, so the panel would hand focus back to the stage.
+  function openPanel(e, slug) {
+    e.currentTarget.focus({ focusVisible: e.detail === 0 });
+    selected = slug;
   }
 
   const selectedPlanet = $derived(
@@ -132,7 +134,7 @@
             --planet-color: {p.color};
             --planet-accent: {p.accent};
           "
-          onclick={() => (selected = p.slug)}
+          onclick={(e) => openPanel(e, p.slug)}
           onmouseenter={() => (hovered = p.slug)}
           onmouseleave={() => (hovered = null)}
           onfocus={() => (hovered = p.slug)}
@@ -168,7 +170,8 @@
     class="panel"
     aria-labelledby="panel-title"
     bind:this={panel}
-    {@attach (node) => node.showModal()}
+    tabindex="-1"
+    {@attach showModal}
     onclose={() => (selected = null)}
     onpointerdown={onPanelPointerdown}
     onclick={(e) => e.target === panel && pressedOutside && panel.close()}
@@ -194,7 +197,7 @@
         {/each}
       </div>
 
-      <button class="read-more" onclick={() => readHistory(selectedPlanet.slug)}>
+      <button class="read-more" onclick={() => nav.goTo(selectedPlanet.slug)}>
         Read the full history
         <span class="arrow" aria-hidden="true">→</span>
       </button>
@@ -534,6 +537,7 @@
     padding: 0;
     box-shadow: -20px 0 60px rgba(0,0,0,0.5);
     animation: slide-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    outline: none;
   }
   .panel-body { padding: 2.5rem 2rem; }
   @keyframes slide-in {

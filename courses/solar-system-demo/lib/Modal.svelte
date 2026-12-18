@@ -1,4 +1,6 @@
 <script>
+  import { showModal } from './showModal.js';
+
   let {
     open = $bindable(false),
     label,
@@ -29,7 +31,8 @@
 {#if open}
   <dialog
     bind:this={dialog}
-    {@attach (node) => node.showModal()}
+    tabindex="-1"
+    {@attach showModal}
     class="modal"
     class:centered
     style="max-width: {maxWidth};"
@@ -52,6 +55,7 @@
     width: calc(100% - 3rem);
     max-height: calc(100vh - 3rem);
     box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 80px rgba(122,162,255,0.08);
+    outline: none;
   }
   .modal::backdrop {
     background: rgba(2, 4, 16, 0.85);
