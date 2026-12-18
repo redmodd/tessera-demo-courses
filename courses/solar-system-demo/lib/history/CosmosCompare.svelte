@@ -1,4 +1,6 @@
 <script>
+  import { onTabKeydown } from './onTabKeydown.js';
+
   let active = $state('geo');
 </script>
 
@@ -14,6 +16,7 @@
       aria-controls="cosmos-panel-geo"
       tabindex={active === 'geo' ? 0 : -1}
       onclick={() => (active = 'geo')}
+      onkeydown={onTabKeydown}
     >
       <span class="tab-era">Antiquity → 1543</span>
       <span class="tab-name">Geocentric</span>
@@ -28,6 +31,7 @@
       aria-controls="cosmos-panel-helio"
       tabindex={active === 'helio' ? 0 : -1}
       onclick={() => (active = 'helio')}
+      onkeydown={onTabKeydown}
     >
       <span class="tab-era">1543 → today</span>
       <span class="tab-name">Heliocentric</span>

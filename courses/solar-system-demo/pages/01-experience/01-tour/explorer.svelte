@@ -6,74 +6,36 @@
   import { useNavigation, usePersistence } from 'tessera-learn';
   import { planets } from '../../../lib/planets.js';
   import Starfield from '../../../lib/Starfield.svelte';
+  import { showModal } from '../../../lib/showModal.js';
 
   const nav = useNavigation();
 
   const visitedStore = usePersistence('explorer:visited');
   let visited = $state(new Set(visitedStore.get()?.slugs ?? []));
+  const sections = visitedStore.get()?.sections ?? {};
+
+  function progressLabel(slug) {
+    if (visited.has(slug)) return ' (completed)';
+    if (!sections[slug]) return '';
+    const [opened, total] = sections[slug];
+    return ` ${opened} of ${total} sections`;
+  }
 
   let selected = $state(null);
   let hovered = $state(null);
-  let panel = $state(null);
-  let panelReturnFocus = null;
+  let panel = $state();
+  let pressedOutside = false;
 
-  function openPanel(slug) {
-    panelReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  function onPanelPointerdown(e) {
+    const { left, top } = panel.getBoundingClientRect();
+    pressedOutside = e.clientX < left || e.clientY < top;
+  }
+
+  // Safari doesn't focus a clicked button, so the panel would hand focus back to the stage.
+  function openPanel(e, slug) {
+    e.currentTarget.focus({ focusVisible: e.detail === 0 });
     selected = slug;
   }
-
-  function closePanel() {
-    selected = null;
-    if (panelReturnFocus) {
-      const target = panelReturnFocus;
-      panelReturnFocus = null;
-      queueMicrotask(() => target.focus?.());
-    }
-  }
-
-  function readHistory(slug) {
-    // Skip focus restoration — we're navigating away.
-    selected = null;
-    panelReturnFocus = null;
-    nav.goTo(slug);
-  }
-
-  function panelFocusables() {
-    if (!panel) return [];
-    const sel = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
-    return Array.from(panel.querySelectorAll(sel)).filter((el) => el.offsetParent !== null);
-  }
-
-  function onKeydown(e) {
-    if (!selected) return;
-    if (e.key === 'Escape') {
-      closePanel();
-      return;
-    }
-    if (e.key === 'Tab') {
-      const items = panelFocusables();
-      if (items.length === 0) { e.preventDefault(); panel?.focus(); return; }
-      const first = items[0];
-      const last = items[items.length - 1];
-      const active = document.activeElement;
-      if (e.shiftKey && (active === first || !panel.contains(active))) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && active === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-  }
-
-  $effect(() => {
-    if (selected) {
-      queueMicrotask(() => {
-        const items = panelFocusables();
-        (items[0] ?? panel)?.focus();
-      });
-    }
-  });
 
   const selectedPlanet = $derived(
     selected ? planets.find((p) => p.slug === selected) : null
@@ -124,14 +86,12 @@
   }
 </script>
 
-<svelte:window onkeydown={onKeydown} />
-
 <section class="explorer">
   <Starfield density="dense" />
 
   <div class="header">
     <h1>The Solar System</h1>
-    <p>{visited.size} of {planets.length} worlds visited.</p>
+    <p>{visited.size} of {planets.length} worlds completed.</p>
   </div>
 
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -182,19 +142,22 @@
             --planet-color: {p.color};
             --planet-accent: {p.accent};
           "
-          onclick={() => openPanel(p.slug)}
+          onclick={(e) => openPanel(e, p.slug)}
           onmouseenter={() => (hovered = p.slug)}
           onmouseleave={() => (hovered = null)}
           onfocus={() => (hovered = p.slug)}
           onblur={() => (hovered = null)}
-          aria-label={`Open ${p.name}${visited.has(p.slug) ? ' (visited)' : ''}`}
+          aria-label={`Open ${p.name}${progressLabel(p.slug)}`}
         >
           <span class="planet-body" class:rings={p.hasRings}></span>
           {#if visited.has(p.slug)}
             <span class="visited-badge" aria-hidden="true">✓</span>
+          {:else if sections[p.slug]}
+            {@const [opened, total] = sections[p.slug]}
+            <span class="visited-badge partial" style="--progress: {(opened / total) * 100}%;"></span>
           {/if}
           <span class="planet-label" class:show={hovered === p.slug}>
-            {p.name}{#if visited.has(p.slug)}<span class="label-check" aria-hidden="true"> ✓</span>{/if}
+            {p.name}{#if visited.has(p.slug)}<span class="label-check" aria-hidden="true"> ✓</span>{:else if sections[p.slug]}{' '}<span aria-hidden="true">·</span> {sections[p.slug].join(' of ')}{/if}
           </span>
         </button>
       </div>
@@ -204,7 +167,7 @@
 
   <div class="legend">
     <span class="dot"></span>
-    Click any planet. Drag the space around to pan the view. Visited worlds are marked with a ✓.
+    Click any planet, or drag to pan the view. Badges fill as you open sections. ✓ means complete.
     <button
       class="reset"
       onclick={resetPan}
@@ -213,41 +176,44 @@
   </div>
 </section>
 
-{#if selected && selectedPlanet}
-  <div class="scrim" onclick={closePanel} role="presentation"></div>
-  <div
+{#if selectedPlanet}
+  <dialog
     class="panel"
-    role="dialog"
-    aria-modal="true"
     aria-labelledby="panel-title"
     bind:this={panel}
     tabindex="-1"
+    {@attach showModal}
+    onclose={() => (selected = null)}
+    onpointerdown={onPanelPointerdown}
+    onclick={(e) => e.target === panel && pressedOutside && panel.close()}
   >
-    <button class="panel-close" onclick={closePanel} aria-label="Close panel">×</button>
-    <div
-      class="hero-art"
-      style="--planet-color: {selectedPlanet.color}; --planet-accent: {selectedPlanet.accent};"
-    >
-      <span class="hero-planet" class:rings={selectedPlanet.hasRings}></span>
-    </div>
-    <h2 id="panel-title">{selectedPlanet.name}</h2>
-    <p class="subtitle">{selectedPlanet.subtitle}</p>
-    <p class="blurb">{selectedPlanet.blurb}</p>
+    <div class="panel-body">
+      <button class="panel-close" onclick={() => panel.close()} aria-label="Close panel">×</button>
+      <div
+        class="hero-art"
+        style="--planet-color: {selectedPlanet.color}; --planet-accent: {selectedPlanet.accent};"
+      >
+        <span class="hero-planet" class:rings={selectedPlanet.hasRings}></span>
+      </div>
+      <h2 id="panel-title">{selectedPlanet.name}</h2>
+      <p class="subtitle">{selectedPlanet.subtitle}</p>
+      <p class="blurb">{selectedPlanet.blurb}</p>
 
-    <div class="stats">
-      {#each selectedPlanet.stats as stat}
-        <div class="stat">
-          <span class="stat-label">{stat.label}</span>
-          <span class="stat-value">{stat.value}</span>
-        </div>
-      {/each}
-    </div>
+      <div class="stats">
+        {#each selectedPlanet.stats as stat}
+          <div class="stat">
+            <span class="stat-label">{stat.label}</span>
+            <span class="stat-value">{stat.value}</span>
+          </div>
+        {/each}
+      </div>
 
-    <button class="read-more" onclick={() => readHistory(selectedPlanet.slug)}>
-      Read the full history
-      <span class="arrow" aria-hidden="true">→</span>
-    </button>
-  </div>
+      <button class="read-more" onclick={() => nav.goTo(selectedPlanet.slug)}>
+        Read the full history
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </dialog>
 {/if}
 
 <style>
@@ -475,6 +441,14 @@
     pointer-events: none;
     z-index: 2;
   }
+  .visited-badge.partial {
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    background: conic-gradient(#4ade80 var(--progress), #33415f 0);
+    box-shadow: none;
+  }
   .planet:hover .visited-badge,
   .planet:focus-visible .visited-badge {
     transform: scale(0.85);
@@ -531,6 +505,10 @@
     text-align: center;
     padding-top: 0.75rem;
   }
+  /* Clears the floating buttons. */
+  @media (max-width: 540px) {
+    .legend { padding-bottom: 4.5rem; }
+  }
   .legend .dot {
     display: inline-block;
     width: 0.5rem;
@@ -562,30 +540,29 @@
     transition: opacity 0.15s;
   }
 
-  .scrim {
-    position: fixed;
-    inset: 0;
+  .panel::backdrop {
     background: rgba(2,4,16,0.5);
     backdrop-filter: blur(2px);
-    z-index: 600;
     animation: fade 0.25s ease-out;
   }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fade { from { opacity: 0; } }
 
   .panel {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0 0 0 auto;
+    margin: 0;
     width: min(440px, 100vw);
+    max-width: none;
+    height: 100%;
+    max-height: none;
     background: linear-gradient(160deg, #0c1130 0%, #060818 100%);
     border-left: 1px solid rgba(122,162,255,0.25);
-    z-index: 700;
-    padding: 2.5rem 2rem;
-    overflow-y: auto;
+    border-radius: 0;
+    padding: 0;
     box-shadow: -20px 0 60px rgba(0,0,0,0.5);
     animation: slide-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    outline: none;
   }
+  .panel-body { padding: 2.5rem 2rem; }
   @keyframes slide-in {
     from { transform: translateX(100%); }
     to { transform: translateX(0); }
@@ -682,7 +659,7 @@
     width: 100%;
     justify-content: center;
     background: var(--tessera-primary);
-    color: #050a1c;
+    color: var(--tessera-on-primary);
     border: none;
     padding: 0.95rem 1.5rem;
     border-radius: 999px;
@@ -693,7 +670,7 @@
     transition: background 0.2s, transform 0.2s;
   }
   .read-more:hover {
-    background: var(--solar-primary-light);
+    background: var(--tessera-primary-hover);
     transform: translateY(-2px);
   }
   .read-more .arrow { transition: transform 0.2s; }
@@ -703,6 +680,7 @@
     .panel {
       top: auto;
       width: 100vw;
+      height: auto;
       max-height: 80vh;
       border-left: none;
       border-top: 1px solid rgba(122,162,255,0.25);

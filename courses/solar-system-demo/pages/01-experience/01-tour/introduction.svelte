@@ -145,7 +145,7 @@
     gap: 0.7rem;
     margin-top: 1rem;
     background: var(--tessera-primary);
-    color: #050a1c;
+    color: var(--tessera-on-primary);
     border: none;
     padding: 0.95rem 1.75rem;
     border-radius: 999px;
@@ -156,7 +156,7 @@
     transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
   }
   .continue:hover {
-    background: var(--solar-primary-light);
+    background: var(--tessera-primary-hover);
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(122,162,255,0.35);
   }

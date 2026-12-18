@@ -26,11 +26,11 @@
 >
   {#snippet children({ close })}
     {#if exited}
-      <h2 id="module-complete-title">You may now close this tab.</h2>
+      <h2>You may now close this tab.</h2>
       <p class="lede">Thanks for exploring the solar system.</p>
     {:else}
       <div class="emoji"><Icon name="firework" /></div>
-      <h2 id="module-complete-title">Module complete</h2>
+      <h2>Module complete</h2>
       <p class="lede">
         You've visited every planet in the solar system. {planets.length} worlds, one star,
         and a few hundred years of human curiosity later: congratulations.
@@ -40,8 +40,8 @@
         or close the module if you're done.
       </p>
       <div class="buttons">
-        <button class="primary" onclick={close}>Keep exploring</button>
-        <button class="ghost" onclick={exitModule}>Exit module</button>
+        <button class="btn-primary" onclick={close}>Keep exploring</button>
+        <button class="btn-ghost" onclick={exitModule}>Exit module</button>
       </div>
     {/if}
   {/snippet}
@@ -79,27 +79,4 @@
     flex-direction: column;
     gap: 0.6rem;
   }
-
-  .primary, .ghost {
-    font-family: inherit;
-    font-size: 1rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 999px;
-    cursor: pointer;
-    border: none;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
-  }
-  .primary {
-    background: var(--tessera-primary);
-    color: #050a1c;
-    font-weight: 600;
-  }
-  .primary:hover { background: var(--solar-primary-light); }
-
-  .ghost {
-    background: transparent;
-    color: var(--tessera-text-light);
-    border: 1px solid rgba(122,162,255,0.3);
-  }
-  .ghost:hover { color: var(--tessera-text); border-color: var(--tessera-primary); }
 </style>

@@ -1,5 +1,5 @@
 <script>
-  import { useNavigation, useProgress, useCompletion, usePersistence } from 'tessera-learn';
+  import { useNavigation, useCompletion, usePersistence } from 'tessera-learn';
   import { onMount, onDestroy } from 'svelte';
   import { planets } from '../planets.js';
   import Starfield from '../Starfield.svelte';
@@ -13,19 +13,24 @@
   $effect(() => {
     if (!planet?.slug || !chapters) return;
     const total = chapters.length;
-    if ((revealedCount ?? total) < total) return;
-    const current = new Set(visitedStore.get()?.slugs ?? []);
-    if (current.has(planet.slug)) return;
-    current.add(planet.slug);
-    visitedStore.set({ slugs: [...current] });
-    if (current.size === planets.length) {
+    const opened = revealedCount ?? total;
+    const { slugs = [], sections = {} } = visitedStore.get() ?? {};
+    if (slugs.includes(planet.slug)) return;
+    if (opened < total) {
+      if (sections[planet.slug]?.[0] === opened) return;
+      visitedStore.set({ slugs, sections: { ...sections, [planet.slug]: [opened, total] } });
+      return;
+    }
+    const { [planet.slug]: _, ...unfinished } = sections;
+    visitedStore.set({ slugs: [...slugs, planet.slug], sections: unfinished });
+    if (slugs.length + 1 === planets.length) {
       completion.markComplete();
     }
   });
   const totalRevealed = $derived(revealedCount ?? chapters.length);
+  const completed = $derived(visitedStore.get()?.slugs ?? []);
 
   const nav = useNavigation();
-  const progress = useProgress();
 
   let activeId = $state('');
   $effect(() => {
@@ -100,12 +105,11 @@
     }
   });
 
-  function jumpTo(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    activeId = id;
-  }
+  // Without an href a locked link is not a tab stop.
+  const linkTo = (id, locked) =>
+    locked ? { role: 'link', 'aria-disabled': true } : { href: `#${id}` };
+
+  const isDateLocked = (d) => d.chapterIndex !== undefined && d.chapterIndex >= totalRevealed;
 
   function backToExplorer() {
     nav.goTo('explorer');
@@ -135,56 +139,77 @@
     </div>
   </header>
 
-  <nav class="chapter-nav" aria-label="Chapter navigation">
-    <div class="chapter-nav-inner">
+  <nav class="chapter-nav" aria-label="Chapters">
+    <ol class="chapter-nav-inner">
       {#each chapters as c, i}
         {@const locked = i >= totalRevealed}
-        <button
-          class="pill"
-          class:active={activeId === c.id}
-          class:locked
-          disabled={locked}
-          aria-disabled={locked}
-          onclick={() => !locked && jumpTo(c.id)}
-        >
-          <span class="pill-dot"></span>
-          <span class="pill-text">{c.title}</span>
-        </button>
+        <li>
+          <a
+            class="pill"
+            class:active={activeId === c.id}
+            class:locked
+            {...linkTo(c.id, locked)}
+            aria-current={activeId === c.id ? 'location' : undefined}
+            onclick={() => !locked && (activeId = c.id)}
+          >
+            <span class="pill-dot"></span>
+            <span class="pill-text">{c.title}</span>
+          </a>
+        </li>
       {/each}
-    </div>
+    </ol>
   </nav>
 
   <div class="layout">
-    <main class="prose">
+    <div class="prose">
       {@render children()}
-    </main>
+    </div>
 
-    <aside class="rail" class:open={dateRailOpen}>
-      <button class="rail-toggle" onclick={() => (dateRailOpen = !dateRailOpen)}>
+    <!-- With every date locked there is no link to focus, so the rail must take focus to scroll. -->
+    <nav
+      class="rail"
+      class:open={dateRailOpen}
+      aria-label="Key dates"
+      tabindex={keyDates.every(isDateLocked) ? 0 : undefined}
+    >
+      <button class="rail-toggle" aria-expanded={dateRailOpen} onclick={() => (dateRailOpen = !dateRailOpen)}>
         Key dates
         <span class="rail-toggle-arrow" class:rotated={dateRailOpen}>▾</span>
       </button>
-      <div class="rail-inner">
-        <div class="rail-line"></div>
+      <ol class="rail-inner">
         {#each keyDates as d, i}
-          {@const locked = d.chapterIndex !== undefined && d.chapterIndex >= totalRevealed}
-          <button
-            class="rail-item"
-            class:passed={i <= activeDateIndex}
-            class:current={i === activeDateIndex}
-            class:locked
-            aria-disabled={locked}
-            onclick={() => !locked && jumpTo(d.anchor)}
-          >
-            <span class="rail-year">{d.year}</span>
-            <span class="rail-event">{d.event}</span>
-          </button>
+          {@const locked = isDateLocked(d)}
+          <li>
+            <a
+              class="rail-item"
+              class:passed={i <= activeDateIndex}
+              class:current={i === activeDateIndex}
+              class:locked
+              {...linkTo(d.anchor, locked)}
+              aria-current={i === activeDateIndex ? 'location' : undefined}
+            >
+              <span class="rail-year">{d.year}</span>
+              <span class="rail-event">{d.event}</span>
+            </a>
+          </li>
         {/each}
-      </div>
-    </aside>
+      </ol>
+    </nav>
   </div>
 
   <footer class="footer">
+    <div class="done" role="status">
+      {#if completed.includes(planet.slug)}
+        <p class="done-title"><span class="done-check" aria-hidden="true">✓</span> {planet.name} complete</p>
+        <p>
+          {#if completed.length === planets.length}
+            All {planets.length} worlds completed. Select Module complete in the corner to finish.
+          {:else}
+            {completed.length} of {planets.length} worlds completed.
+          {/if}
+        </p>
+      {/if}
+    </div>
     <button class="back-primary" onclick={backToExplorer}>
       ← Back to the solar system
     </button>
@@ -204,7 +229,14 @@
   :global(.rail-anchor) {
     display: block;
     height: 0;
-    scroll-margin-top: 5rem;
+  }
+
+  /* Clears the sticky chapter nav. */
+  .prose :global([id]) { scroll-margin-top: 5rem; }
+
+  /* :target limits this to in-page links, so changing page still jumps to the top. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(.history :target)) { scroll-behavior: smooth; }
   }
 
   :global(.history .name-grid) {
@@ -344,6 +376,7 @@
     max-width: 1100px;
     margin: 0 auto;
     padding: 0.7rem 1.5rem;
+    list-style: none;
     display: flex;
     gap: 0.5rem;
     overflow-x: auto;
@@ -351,7 +384,11 @@
   }
   .chapter-nav-inner::-webkit-scrollbar { display: none; }
 
+  .chapter-nav li, .rail li { margin: 0; }
+
   .pill {
+    position: relative;
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -392,7 +429,13 @@
   .pill.locked .pill-dot { opacity: 0.2; }
 
   @media (max-width: 540px) {
-    .pill-text { display: none; }
+    .pill-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
     .pill { padding: 0.5rem; }
     .pill-dot { width: 0.55rem; height: 0.55rem; }
   }
@@ -443,9 +486,12 @@
 
   .rail-inner {
     position: relative;
-    padding-left: 1.5rem;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    list-style: none;
   }
-  .rail-line {
+  .rail-inner::before {
+    content: '';
     position: absolute;
     top: 0.5rem;
     bottom: 0.5rem;
@@ -454,6 +500,7 @@
     background: linear-gradient(180deg, transparent, rgba(122,162,255,0.35), transparent);
   }
   .rail-item {
+    text-decoration: none;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -531,10 +578,12 @@
     .rail-toggle { display: flex; }
     .rail-inner {
       max-height: 0;
+      padding-right: 0.5rem;
       overflow: hidden;
-      transition: max-height 0.3s ease;
+      visibility: hidden;
+      transition: max-height 0.3s ease, visibility 0.3s;
     }
-    .rail.open .rail-inner { max-height: 1000px; padding-top: 0.75rem; }
+    .rail.open .rail-inner { max-height: 1000px; padding-top: 0.75rem; visibility: visible; }
   }
 
   .footer {
@@ -544,6 +593,17 @@
     text-align: center;
     border-top: 1px solid rgba(122,162,255,0.1);
   }
+  .done p {
+    margin: 0 0 2rem;
+    font-size: 0.9rem;
+    color: var(--tessera-text-light);
+  }
+  .done .done-title {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+    color: var(--tessera-text);
+  }
+  .done-check { color: #4ade80; font-weight: 700; }
   .back-primary {
     background: var(--planet-color);
     color: #050a1c;

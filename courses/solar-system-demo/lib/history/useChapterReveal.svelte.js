@@ -20,6 +20,8 @@ export function useChapterReveal(chapters) {
       requestAnimationFrame(() => {
         const id = chapters[revealedCount - 1]?.id;
         const el = id && document.getElementById(id);
+        // The Continue button that had focus is gone.
+        el?.querySelector('h2').focus({ preventScroll: true });
         el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });

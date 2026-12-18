@@ -28,13 +28,12 @@
 </script>
 
 <div class="app" class:splash={isSplash}>
-  {@render page()}
+  <main>{@render page()}</main>
 
   {#if showChallenge}
     <button
       class="fab challenge-btn"
       onclick={() => (challengeOpen = true)}
-      aria-label="Open Cosmic Challenge"
     >
       <span class="rocket"><Icon name="rocket" /></span>
       <span class="label">
@@ -50,12 +49,11 @@
     <button
       class="fab complete-btn"
       onclick={() => (completeOpen = true)}
-      aria-label="You've completed the module"
     >
       <span class="trophy"><Icon name="trophy" /></span>
       <span class="label">
         <span class="title">Module complete</span>
-        <span class="best-tag">All {planets.length} worlds visited</span>
+        <span class="best-tag">All {planets.length} worlds completed</span>
       </span>
     </button>
   {/if}
@@ -108,11 +106,6 @@
   @media (max-width: 540px) {
     .fab .title { font-size: 0.85rem; }
     .fab { padding: 0.6rem 0.9rem; }
-  }
-
-  /* Modal-open chrome hides the FABs so they don't overlap the dialog. */
-  .app:has(:global([role="dialog"])) .fab {
-    display: none;
   }
 
   .challenge-btn {
