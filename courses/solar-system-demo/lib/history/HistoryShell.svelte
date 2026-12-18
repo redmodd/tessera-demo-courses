@@ -1,5 +1,5 @@
 <script>
-  import { useNavigation, useProgress, useCompletion, usePersistence } from 'tessera-learn';
+  import { useNavigation, useCompletion, usePersistence } from 'tessera-learn';
   import { onMount, onDestroy } from 'svelte';
   import { planets } from '../planets.js';
   import Starfield from '../Starfield.svelte';
@@ -25,7 +25,6 @@
   const totalRevealed = $derived(revealedCount ?? chapters.length);
 
   const nav = useNavigation();
-  const progress = useProgress();
 
   let activeId = $state('');
   $effect(() => {

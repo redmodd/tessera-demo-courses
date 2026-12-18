@@ -443,7 +443,7 @@
 
       {#if !answered && kind !== 'mc'}
         <button
-          class="next"
+          class="btn-primary"
           type="button"
           disabled={!canSubmit(q)}
           onclick={commit}
@@ -466,7 +466,7 @@
             </button>
           {/if}
         </div>
-        <button class="next" onclick={next}>
+        <button class="btn-primary" onclick={next}>
           {index < questions.length - 1 ? 'Next →' : 'See your score'}
         </button>
       {/if}
@@ -480,8 +480,8 @@
           <p class="best">Best so far: {best} / 10</p>
         {/if}
         <div class="result-buttons">
-          <button class="primary" onclick={start}>Play again with new questions</button>
-          <button class="ghost" onclick={close}>Back to the solar system</button>
+          <button class="btn-primary" onclick={start}>Play again with new questions</button>
+          <button class="btn-ghost" onclick={close}>Back to the solar system</button>
         </div>
       </div>
     {/if}
@@ -861,31 +861,6 @@
     border-color: rgba(122,162,255,0.5);
     background: rgba(122,162,255,0.04);
   }
-
-  .next, .primary, .ghost {
-    font-family: inherit;
-    font-size: 1rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 999px;
-    cursor: pointer;
-    border: none;
-    transition: transform 0.15s, background 0.15s, opacity 0.15s;
-  }
-  .next, .primary {
-    background: var(--tessera-primary);
-    color: #050a1c;
-    font-weight: 600;
-    width: 100%;
-  }
-  .next:hover:not(:disabled), .primary:hover { background: var(--solar-primary-light); }
-  .next:disabled { opacity: 0.4; cursor: not-allowed; }
-
-  .ghost {
-    background: transparent;
-    color: var(--tessera-text-light);
-    border: 1px solid rgba(122,162,255,0.3);
-  }
-  .ghost:hover { color: var(--tessera-text); border-color: var(--tessera-primary); }
 
   .result {
     text-align: center;

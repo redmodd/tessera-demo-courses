@@ -14,14 +14,13 @@
     // Labels must never be ids: a space ("William Lassell") fails SCORM 2004
     // validation (406). Each option carries its label as `text` for reports.
     if (kind === 'mc') {
-      const options = q.options.map(slugId);
-      const selected = typeof a === 'number' ? options[a] : undefined;
-      const correctOpt = Number.isInteger(q.correct) ? options[q.correct] : undefined;
+      const options = q.options.map(toOption);
+      const selected = options[a]?.id;
       return {
         type: 'choice',
-        response: selected != null ? [selected] : [],
-        ...(correctOpt != null ? { correct: [correctOpt] } : {}),
-        options: q.options.map(toOption),
+        response: selected ? [selected] : [],
+        correct: [options[q.correct].id],
+        options,
       };
     }
 

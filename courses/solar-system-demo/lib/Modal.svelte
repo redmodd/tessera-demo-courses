@@ -11,9 +11,7 @@
 
   let dialog = $state();
 
-  function show(node) {
-    node.showModal();
-  }
+  const close = () => dialog.close();
 
   function handleClose() {
     open = false;
@@ -31,7 +29,7 @@
 {#if open}
   <dialog
     bind:this={dialog}
-    {@attach show}
+    {@attach (node) => node.showModal()}
     class="modal"
     class:centered
     style="max-width: {maxWidth};"
@@ -39,9 +37,9 @@
     onclose={handleClose}
   >
     {#if closable}
-      <button class="close" onclick={() => dialog.close()} aria-label="Close">×</button>
+      <button class="close" onclick={close} aria-label="Close">×</button>
     {/if}
-    {@render children({ close: () => dialog.close() })}
+    {@render children({ close })}
   </dialog>
 {/if}
 
@@ -53,7 +51,6 @@
     padding: 2.5rem 2.25rem 2rem;
     width: calc(100% - 3rem);
     max-height: calc(100vh - 3rem);
-    overflow-y: auto;
     box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 80px rgba(122,162,255,0.08);
   }
   .modal::backdrop {
@@ -62,12 +59,9 @@
     -webkit-backdrop-filter: blur(8px);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .modal, .modal::backdrop { animation: fade 0.25s ease-out; }
-  }
+  .modal, .modal::backdrop { animation: fade 0.25s ease-out; }
   @keyframes fade {
     from { opacity: 0; }
-    to { opacity: 1; }
   }
 
   .modal.centered {

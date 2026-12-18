@@ -1,12 +1,7 @@
 <script>
-  let active = $state('geo');
+  import { onTabKeydown } from './onTabKeydown.js';
 
-  function onTabKeydown(e) {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    active = active === 'geo' ? 'helio' : 'geo';
-    document.getElementById(`cosmos-tab-${active}`).focus();
-  }
+  let active = $state('geo');
 </script>
 
 <div class="compare">
