@@ -10,8 +10,8 @@
   const personalBest = entries.reduce((m, e) => Math.max(m, e.points ?? 0), 0);
 
   const driftingSigns = [
-    'stop', 'yield', 'speed-limit', 'curve', 'school-zone',
-    'pedestrian', 'merge', 'do-not-enter', 'railroad-crossing', 'gas',
+    'stop', 'yield', 'speed_limit', 'curve', 'school_zone',
+    'pedestrian', 'merge', 'do_not_enter', 'railroad_crossing', 'gas',
     'turn', 'hospital',
   ];
 
