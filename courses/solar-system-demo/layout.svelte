@@ -108,11 +108,6 @@
     .fab { padding: 0.6rem 0.9rem; }
   }
 
-  /* Modal-open chrome hides the FABs so they don't overlap the dialog. */
-  .app:has(:global(:is(dialog[open], [role="dialog"]))) .fab {
-    display: none;
-  }
-
   .challenge-btn {
     right: 1.5rem;
     border: 1px solid rgba(122,162,255,0.4);
