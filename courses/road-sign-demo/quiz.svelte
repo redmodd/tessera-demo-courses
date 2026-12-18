@@ -1,7 +1,7 @@
 <script>
-  import { onDestroy, setContext, tick, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import { useQuiz, useNavigation, usePersistence, useCourse } from 'tessera-learn';
-  import { generateRounds, SIGNS_BY_QUESTION_ID } from './components/road-signs.js';
+  import { generateRounds, setRounds, SIGNS_BY_ID } from './components/road-signs.js';
   import CountdownRing from './components/CountdownRing.svelte';
   import Leaderboard from './components/Leaderboard.svelte';
   import Confetti from './components/Confetti.svelte';
@@ -32,10 +32,10 @@
 
   // One round per drawn sign. Only the draw is tracked, so a submit doesn't re-deal the cards.
   const rounds = $derived.by(() => {
-    const targets = quiz.questions.map((q) => SIGNS_BY_QUESTION_ID[q.id]);
-    return untrack(() => generateRounds(targets, { attemptOffset: quiz.attemptCount }));
+    const targets = quiz.questions.map((q) => SIGNS_BY_ID[q.id]);
+    return untrack(() => generateRounds(targets, quiz.attemptCount));
   });
-  setContext('roadsign-rounds', () => rounds);
+  setRounds(() => rounds);
 
   // Reactive helpers
   const round = $derived(rounds[currentIndex]);
@@ -57,14 +57,9 @@
 
   // ---------- Timer loop ----------
   $effect(() => {
-    // Re-arm whenever currentIndex changes OR the quiz state returns to
+    // Re-arm whenever the round changes OR the quiz state returns to
     // 'answering' (start, retry).
-    const idx = currentIndex;
-    if (quiz.state !== 'answering') {
-      if (rafId) cancelAnimationFrame(rafId);
-      return;
-    }
-    if (!rounds[idx]) return;
+    if (quiz.state !== 'answering' || !round) return;
 
     dwelling = false;
     flashKind = null;
@@ -143,16 +138,9 @@
   }
 
   function onTimeout() {
-    dwelling = true;
-    if (rafId) cancelAnimationFrame(rafId);
-    currentQuestion?.setAnswer('__timeout__');
-    currentQuestion?.commit();
-    streak = 0;
-    lastPoints = 0;
-    flashKind = 'wrong';
-    sfx.play('wrong');
-    quiz.revealFeedback(currentQuestion);
-    dwellTimer = setTimeout(advance, DWELL_MS);
+    currentQuestion.setAnswer('__timeout__');
+    currentQuestion.commit();
+    onAnswered('__timeout__');
   }
 
   async function focusActiveRound() {
@@ -176,16 +164,11 @@
   }
 
   function handleRetry() {
-    if (dwellTimer) clearTimeout(dwellTimer);
-    if (rafId) cancelAnimationFrame(rafId);
     currentIndex = 0;
     totalPoints = 0;
     streak = 0;
     bestStreak = 0;
     lastPoints = 0;
-    flashKind = null;
-    dwelling = false;
-    attemptWritten = false;
     quiz.retry();
   }
 
@@ -456,7 +439,6 @@
   .exit-dialog {
     padding: 1.5rem 2rem;
     text-align: center;
-    color: var(--rs-text);
   }
   .exit-dialog h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
   .exit-dialog p { margin: 0; color: var(--rs-text-muted); }

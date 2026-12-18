@@ -1,20 +1,22 @@
 <script>
-  import { getContext, onMount, untrack } from 'svelte';
+  import { onMount } from 'svelte';
   import { useQuestion } from 'tessera-learn';
   import SignCard from './SignCard.svelte';
-  import { questionId } from './road-signs.js';
+  import { getRounds } from './road-signs.js';
 
   let { sign } = $props();
 
+  const rounds = getRounds();
   // Undefined while this sign is not in the attempt's draw.
-  const getRounds = getContext('roadsign-rounds');
-  const round = $derived(getRounds().find((r) => r.target.id === sign.id));
+  const round = $derived(rounds().find((r) => r.target.id === sign.id));
 
   let selected = $state(null);
 
   // No `restore`: the points and streak are not saved, so a restored result shows only its score.
   const q = useQuestion({
-    id: untrack(() => questionId(sign)),
+    get id() {
+      return sign.id;
+    },
     // A getter, not a value: each attempt deals a new `round`, and tessera reads text at submit.
     get text() {
       return round.prompt.text;
