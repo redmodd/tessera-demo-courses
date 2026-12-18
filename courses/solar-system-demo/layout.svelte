@@ -53,7 +53,7 @@
       <span class="trophy"><Icon name="trophy" /></span>
       <span class="label">
         <span class="title">Module complete</span>
-        <span class="best-tag">All {planets.length} worlds visited</span>
+        <span class="best-tag">All {planets.length} worlds completed</span>
       </span>
     </button>
   {/if}

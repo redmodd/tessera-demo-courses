@@ -12,6 +12,14 @@
 
   const visitedStore = usePersistence('explorer:visited');
   let visited = $state(new Set(visitedStore.get()?.slugs ?? []));
+  const sections = visitedStore.get()?.sections ?? {};
+
+  function progressLabel(slug) {
+    if (visited.has(slug)) return ' (completed)';
+    if (!sections[slug]) return '';
+    const [opened, total] = sections[slug];
+    return ` ${opened} of ${total} sections`;
+  }
 
   let selected = $state(null);
   let hovered = $state(null);
@@ -83,7 +91,7 @@
 
   <div class="header">
     <h1>The Solar System</h1>
-    <p>{visited.size} of {planets.length} worlds visited.</p>
+    <p>{visited.size} of {planets.length} worlds completed.</p>
   </div>
 
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -139,14 +147,17 @@
           onmouseleave={() => (hovered = null)}
           onfocus={() => (hovered = p.slug)}
           onblur={() => (hovered = null)}
-          aria-label={`Open ${p.name}${visited.has(p.slug) ? ' (visited)' : ''}`}
+          aria-label={`Open ${p.name}${progressLabel(p.slug)}`}
         >
           <span class="planet-body" class:rings={p.hasRings}></span>
           {#if visited.has(p.slug)}
             <span class="visited-badge" aria-hidden="true">✓</span>
+          {:else if sections[p.slug]}
+            {@const [opened, total] = sections[p.slug]}
+            <span class="visited-badge partial" style="--progress: {(opened / total) * 100}%;"></span>
           {/if}
           <span class="planet-label" class:show={hovered === p.slug}>
-            {p.name}{#if visited.has(p.slug)}<span class="label-check" aria-hidden="true"> ✓</span>{/if}
+            {p.name}{#if visited.has(p.slug)}<span class="label-check" aria-hidden="true"> ✓</span>{:else if sections[p.slug]}{' '}<span aria-hidden="true">·</span> {sections[p.slug].join(' of ')}{/if}
           </span>
         </button>
       </div>
@@ -156,7 +167,7 @@
 
   <div class="legend">
     <span class="dot"></span>
-    Click any planet. Drag the space around to pan the view. Visited worlds are marked with a ✓.
+    Click any planet, or drag to pan the view. Badges fill as you open sections. ✓ means complete.
     <button
       class="reset"
       onclick={resetPan}
@@ -430,6 +441,14 @@
     pointer-events: none;
     z-index: 2;
   }
+  .visited-badge.partial {
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    background: conic-gradient(#4ade80 var(--progress), #33415f 0);
+    box-shadow: none;
+  }
   .planet:hover .visited-badge,
   .planet:focus-visible .visited-badge {
     transform: scale(0.85);
@@ -485,6 +504,10 @@
     flex-wrap: wrap;
     text-align: center;
     padding-top: 0.75rem;
+  }
+  /* Clears the floating buttons. */
+  @media (max-width: 540px) {
+    .legend { padding-bottom: 4.5rem; }
   }
   .legend .dot {
     display: inline-block;

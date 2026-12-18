@@ -13,16 +13,22 @@
   $effect(() => {
     if (!planet?.slug || !chapters) return;
     const total = chapters.length;
-    if ((revealedCount ?? total) < total) return;
-    const current = new Set(visitedStore.get()?.slugs ?? []);
-    if (current.has(planet.slug)) return;
-    current.add(planet.slug);
-    visitedStore.set({ slugs: [...current] });
-    if (current.size === planets.length) {
+    const opened = revealedCount ?? total;
+    const { slugs = [], sections = {} } = visitedStore.get() ?? {};
+    if (slugs.includes(planet.slug)) return;
+    if (opened < total) {
+      if (sections[planet.slug]?.[0] === opened) return;
+      visitedStore.set({ slugs, sections: { ...sections, [planet.slug]: [opened, total] } });
+      return;
+    }
+    const { [planet.slug]: _, ...unfinished } = sections;
+    visitedStore.set({ slugs: [...slugs, planet.slug], sections: unfinished });
+    if (slugs.length + 1 === planets.length) {
       completion.markComplete();
     }
   });
   const totalRevealed = $derived(revealedCount ?? chapters.length);
+  const completed = $derived(visitedStore.get()?.slugs ?? []);
 
   const nav = useNavigation();
 
@@ -192,6 +198,18 @@
   </div>
 
   <footer class="footer">
+    <div class="done" role="status">
+      {#if completed.includes(planet.slug)}
+        <p class="done-title"><span class="done-check" aria-hidden="true">✓</span> {planet.name} complete</p>
+        <p>
+          {#if completed.length === planets.length}
+            All {planets.length} worlds completed. Select Module complete in the corner to finish.
+          {:else}
+            {completed.length} of {planets.length} worlds completed.
+          {/if}
+        </p>
+      {/if}
+    </div>
     <button class="back-primary" onclick={backToExplorer}>
       ← Back to the solar system
     </button>
@@ -575,6 +593,17 @@
     text-align: center;
     border-top: 1px solid rgba(122,162,255,0.1);
   }
+  .done p {
+    margin: 0 0 2rem;
+    font-size: 0.9rem;
+    color: var(--tessera-text-light);
+  }
+  .done .done-title {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+    color: var(--tessera-text);
+  }
+  .done-check { color: #4ade80; font-weight: 700; }
   .back-primary {
     background: var(--planet-color);
     color: #050a1c;
