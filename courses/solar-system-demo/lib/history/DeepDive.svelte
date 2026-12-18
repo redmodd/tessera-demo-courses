@@ -23,13 +23,13 @@
     margin: 2rem 0;
     border: 1px solid rgba(122,162,255,0.2);
     border-radius: 12px;
-    overflow: hidden;
     background: linear-gradient(135deg, rgba(122,162,255,0.04), transparent);
   }
   .trigger {
     width: 100%;
     background: none;
     border: none;
+    border-radius: inherit;
     color: var(--tessera-text);
     font-family: inherit;
     cursor: pointer;
