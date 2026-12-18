@@ -197,9 +197,8 @@
     if (phase === 'finished') phase = 'idle';
   }
 
-  function goToPlanet(slug) {
-    open = false;
-    resetPhase();
+  function goToPlanet(slug, close) {
+    close();
     nav.goTo(slug);
   }
 
@@ -435,7 +434,7 @@
         <button
           class="hint"
           type="button"
-          onclick={() => goToPlanet(q.planet)}
+          onclick={() => goToPlanet(q.planet, close)}
           title="Open {planetNameFor(q.planet)}'s history page"
         >
           Stuck? Read about {planetNameFor(q.planet)} →
@@ -461,7 +460,7 @@
             <button
               class="reveal-link"
               type="button"
-              onclick={() => goToPlanet(q.planet)}
+              onclick={() => goToPlanet(q.planet, close)}
             >
               Read more about {planetNameFor(q.planet)} →
             </button>
