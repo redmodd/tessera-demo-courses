@@ -4,7 +4,7 @@
 
 <section class="chapter" {id}>
   {#if eyebrow}<span class="eyebrow">{eyebrow}</span>{/if}
-  <h2 class="chapter-title">{title}</h2>
+  <h2 class="chapter-title" tabindex="-1">{title}</h2>
   <div class="chapter-body">
     {@render children()}
   </div>
@@ -18,7 +18,6 @@
 <style>
   .chapter {
     margin-bottom: 5rem;
-    scroll-margin-top: 4rem;
   }
   .eyebrow {
     display: inline-block;

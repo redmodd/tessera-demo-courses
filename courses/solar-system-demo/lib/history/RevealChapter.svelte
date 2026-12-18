@@ -18,7 +18,7 @@
 {#if index < reveal.revealedCount}
   <Chapter {id} {title} {eyebrow}>
     {@render children()}
-    {#if nextLabel && reveal.revealedCount < total}
+    {#if nextLabel && index === reveal.revealedCount - 1 && index < total - 1}
       <Continue label={nextLabel} hint={nextHint} onclick={reveal.revealNext} />
     {/if}
   </Chapter>
