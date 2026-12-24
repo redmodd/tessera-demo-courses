@@ -23,6 +23,7 @@
   ];
 
   const keyDates = [
+    { year: '6th c. BCE', event: 'Babylonian map of the world', anchor: 'date-babylonian-map', chapterIndex: 0 },
     { year: '~500 BCE', event: 'Pythagoras argues Earth is a sphere', anchor: 'date-pythagoras', chapterIndex: 1 },
     { year: '~270 BCE', event: 'Aristarchus proposes Sun-centred model', anchor: 'date-aristarchus', chapterIndex: 1 },
     { year: '~240 BCE', event: 'Eratosthenes measures Earth\'s circumference', anchor: 'date-eratosthenes', chapterIndex: 1 },
@@ -125,6 +126,12 @@
       flat or domed world at the centre of everything, with the sky and its lights moving
       around it. Babylonian, Egyptian, Norse, and Chinese cosmologies all pictured a
       bounded world supported by pillars, animals, or oceans.
+    </p>
+
+    <p id="date-babylonian-map">
+      One of those pictures survives. The <strong>Babylonian Map of the World</strong>, a clay
+      tablet usually dated to around the 6th century BCE, shows the known world as a flat disc
+      with Babylon near its centre and a ring of ocean around the edge.
     </p>
   </RevealChapter>
 

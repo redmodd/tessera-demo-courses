@@ -23,6 +23,7 @@
   ];
 
   const keyDates = [
+    { year: '~350–50 BCE', event: "Babylonians calculate Jupiter's motion with geometry", anchor: 'date-babylonian', chapterIndex: 0 },
     { year: '7 Jan 1610', event: 'Galileo discovers four moons of Jupiter', anchor: 'date-galileo', chapterIndex: 1 },
     { year: '1664', event: 'Hooke describes the Great Red Spot', anchor: 'date-hooke', chapterIndex: 1 },
     { year: '1676', event: "Rømer measures the speed of light using Io", anchor: 'date-romer', chapterIndex: 1 },
@@ -84,6 +85,13 @@
     <p>
       The choice of names was apt: Jupiter is the largest planet by far, more massive than every
       other planet, moon, asteroid, and comet in the solar system combined.
+    </p>
+
+    <p id="date-babylonian">
+      Babylonian astronomers did more than watch. Clay tablets written between about 350 and
+      50 BCE work out how far Jupiter travels across the sky from its changing speed, using the
+      <strong>area of a trapezoid</strong>, an idea historians had long credited to medieval
+      Europe.
     </p>
   </RevealChapter>
 
