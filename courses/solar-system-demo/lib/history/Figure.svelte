@@ -69,7 +69,7 @@
     flex-wrap: wrap;
     gap: 0.5rem;
   }
-  .caption { flex: 1; min-width: 0; }
+  .caption { flex: 1 1 20ch; min-width: 0; }
   .credit {
     font-style: italic;
     color: var(--planet-accent);
