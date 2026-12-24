@@ -11,5 +11,6 @@ export { default as Term } from './Term.svelte';
 export { default as Continue } from './Continue.svelte';
 export { default as NameTile } from './NameTile.svelte';
 export { default as EratosthenesDiagram } from './EratosthenesDiagram.svelte';
+export { default as JupiterDiagram } from './JupiterDiagram.svelte';
 export { default as CosmosCompare } from './CosmosCompare.svelte';
 export { default as PhotoStrip } from './PhotoStrip.svelte';

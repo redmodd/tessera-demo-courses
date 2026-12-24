@@ -109,8 +109,6 @@
   const linkTo = (id, locked) =>
     locked ? { role: 'link', 'aria-disabled': true } : { href: `#${id}` };
 
-  const isDateLocked = (d) => d.chapterIndex !== undefined && d.chapterIndex >= totalRevealed;
-
   function backToExplorer() {
     nav.goTo('explorer');
   }
@@ -165,12 +163,10 @@
       {@render children()}
     </div>
 
-    <!-- With every date locked there is no link to focus, so the rail must take focus to scroll. -->
     <nav
       class="rail"
       class:open={dateRailOpen}
       aria-label="Key dates"
-      tabindex={keyDates.every(isDateLocked) ? 0 : undefined}
     >
       <button class="rail-toggle" aria-expanded={dateRailOpen} onclick={() => (dateRailOpen = !dateRailOpen)}>
         Key dates
@@ -178,7 +174,7 @@
       </button>
       <ol class="rail-inner">
         {#each keyDates as d, i}
-          {@const locked = isDateLocked(d)}
+          {@const locked = d.chapterIndex !== undefined && d.chapterIndex >= totalRevealed}
           <li>
             <a
               class="rail-item"
