@@ -9,6 +9,7 @@
     NameTile, EratosthenesDiagram, CosmosCompare, PhotoStrip,
   } from '../../../lib/history/index.js';
   import { useChapterReveal } from '../../../lib/history/useChapterReveal.svelte.js';
+  import earthBabylonianMap from '$assets/earth/earth-babylonian-map.jpg';
   import earthEarthrise from '$assets/earth/earth-earthrise.jpg';
   import earthBlueMarble from '$assets/earth/earth-blue-marble.jpg';
   import earthArtemis2 from '$assets/earth/earth-artemis2.jpg';
@@ -133,6 +134,19 @@
       tablet usually dated to around the 6th century BCE, shows the known world as a flat disc
       with Babylon near its centre and a ring of ocean around the edge.
     </p>
+
+    <Figure
+      src={earthBabylonianMap}
+      width={1280}
+      height={850}
+      alt="A cracked brown clay tablet with cuneiform writing at the top and, below it, a map: a circle of land marked with small shapes, enclosed by a second circle for the ocean, with triangles pointing outward from the rim."
+      caption="The Babylonian Map of the World, found at Sippar in modern Iraq and now in the British Museum."
+    >
+      {#snippet credit()}
+        <a href="https://commons.wikimedia.org/wiki/File:The_Babylonian_map_of_the_world,_from_Sippar,_Mesopotamia..JPG" target="_blank" rel="noreferrer">Osama Shukir Muhammed Amin</a>,
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, resized
+      {/snippet}
+    </Figure>
   </RevealChapter>
 
   <RevealChapter

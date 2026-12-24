@@ -1,6 +1,6 @@
 <script>
   import Icon from '../Icon.svelte';
-  let { src, alt, caption = '', credit = '' } = $props();
+  let { src, alt, caption = '', credit = '', width, height } = $props();
   let failed = $state(false);
 </script>
 
@@ -14,6 +14,8 @@
     <img
       {src}
       {alt}
+      {width}
+      {height}
       loading="lazy"
       onerror={() => (failed = true)}
     />
@@ -21,7 +23,7 @@
   {#if caption || credit}
     <figcaption>
       {#if caption}<span class="caption">{caption}</span>{/if}
-      {#if credit}<span class="credit">{credit}</span>{/if}
+      {#if credit}<span class="credit">{#if typeof credit === 'function'}{@render credit()}{:else}{credit}{/if}</span>{/if}
     </figcaption>
   {/if}
 </figure>
@@ -73,5 +75,7 @@
     color: var(--planet-accent);
     opacity: 0.85;
     flex-shrink: 0;
+    max-width: 100%;
   }
+  .credit :global(a) { color: inherit; }
 </style>

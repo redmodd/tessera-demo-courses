@@ -9,6 +9,7 @@
     NameTile,
   } from '../../../lib/history/index.js';
   import { useChapterReveal } from '../../../lib/history/useChapterReveal.svelte.js';
+  import saturnTemple from '$assets/saturn/saturn-temple.jpg';
   import saturnEquinox from '$assets/saturn/saturn-equinox.jpg';
   import saturnTitan from '$assets/saturn/saturn-titan.jpg';
   import saturnEnceladusPlumes from '$assets/saturn/saturn-enceladus-plumes.jpg';
@@ -87,6 +88,15 @@
       In Rome, the god Saturn had a temple at the foot of the Capitoline Hill, traditionally said
       to have been dedicated in 497 BCE. It later housed the state treasury.
     </p>
+
+    <Figure
+      src={saturnTemple}
+      width={1280}
+      height={853}
+      alt="Eight tall stone columns holding up a strip of carved stonework and part of a brick gable, standing against a deep blue sky beside a plain brown building."
+      caption="What remains of the Temple of Saturn in the Roman Forum. These columns belong to a much later rebuild, after a fire."
+      credit="Daderot / Wikimedia Commons"
+    />
 
     <p>
       The midwinter festival of <em>Saturnalia</em>, which inverted social order and gave gifts,

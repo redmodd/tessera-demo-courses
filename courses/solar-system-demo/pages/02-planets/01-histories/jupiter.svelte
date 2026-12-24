@@ -6,7 +6,7 @@
   import { getPlanet } from '../../../lib/planets.js';
   import {
     HistoryShell, RevealChapter, PullQuote, Factoid, Figure, FigureCard, MissionCard, DeepDive,
-    NameTile,
+    NameTile, JupiterDiagram,
   } from '../../../lib/history/index.js';
   import { useChapterReveal } from '../../../lib/history/useChapterReveal.svelte.js';
   import jupiterGalileanMoons from '$assets/jupiter/jupiter-galilean-moons.jpg';
@@ -93,6 +93,8 @@
       <strong>area of a trapezoid</strong>, an idea historians had long credited to medieval
       Europe.
     </p>
+
+    <JupiterDiagram />
   </RevealChapter>
 
   <RevealChapter
