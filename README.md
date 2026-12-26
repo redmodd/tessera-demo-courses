@@ -40,8 +40,6 @@ pnpm dev zoo-quest
 pnpm validate <course>            # fast structural + static a11y checks (no build)
 pnpm check <course>               # validate, then the runtime axe accessibility audit
 pnpm export <course>              # build the LMS/web package into the course's dist/
-pnpm lint                         # Prettier format check, then ESLint
-pnpm format                       # reformat everything with Prettier
 pnpm new <name>                   # scaffold a new course under courses/<name>/
 ```
 

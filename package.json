@@ -9,23 +9,14 @@
     "export": "tessera export",
     "validate": "tessera validate",
     "a11y": "tessera a11y",
-    "check": "tessera check",
-    "lint": "prettier --check . && eslint .",
-    "format": "prettier --write ."
+    "check": "tessera check"
   },
   "dependencies": {
     "tessera-learn": "0.15.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-svelte": "^3.24.1",
-    "globals": "^17.15.1",
     "playwright": "^1.66.0",
-    "prettier": "^3.10.3",
-    "prettier-plugin-svelte": "^4.2.0",
     "svelte": "^5.61.1",
     "vitest": "^5.1.2"
   }
