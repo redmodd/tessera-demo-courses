@@ -1,5 +1,5 @@
 <script module>
-  export const pageConfig = { title: "Explorer" };
+  export const pageConfig = { title: 'Explorer' };
 </script>
 
 <script>
@@ -38,7 +38,7 @@
   }
 
   const selectedPlanet = $derived(
-    selected ? planets.find((p) => p.slug === selected) : null
+    selected ? planets.find((p) => p.slug === selected) : null,
   );
 
   const startOffsets = planets.map((p) => -Math.random() * p.duration);
@@ -77,11 +77,26 @@
   const PAN_STEP = 32;
   function onStageKeydown(e) {
     switch (e.key) {
-      case 'ArrowLeft':  panX += PAN_STEP; e.preventDefault(); break;
-      case 'ArrowRight': panX -= PAN_STEP; e.preventDefault(); break;
-      case 'ArrowUp':    panY += PAN_STEP; e.preventDefault(); break;
-      case 'ArrowDown':  panY -= PAN_STEP; e.preventDefault(); break;
-      case 'Home':       resetPan();       e.preventDefault(); break;
+      case 'ArrowLeft':
+        panX += PAN_STEP;
+        e.preventDefault();
+        break;
+      case 'ArrowRight':
+        panX -= PAN_STEP;
+        e.preventDefault();
+        break;
+      case 'ArrowUp':
+        panY += PAN_STEP;
+        e.preventDefault();
+        break;
+      case 'ArrowDown':
+        panY -= PAN_STEP;
+        e.preventDefault();
+        break;
+      case 'Home':
+        resetPan();
+        e.preventDefault();
+        break;
     }
   }
 </script>
@@ -108,71 +123,89 @@
     onpointercancel={endPan}
     onkeydown={onStageKeydown}
   >
-  <div
-    class="system"
-    class:dimmed={selected !== null}
-    style="--pan-x: {panX}px; --pan-y: {panY}px;"
-    role="group"
-    aria-label="Interactive solar system"
-  >
-    <button
-      type="button"
-      class="sun"
-      aria-label="The Sun. Our star, 99.8% of the solar system's mass."
+    <div
+      class="system"
+      class:dimmed={selected !== null}
+      style="--pan-x: {panX}px; --pan-y: {panY}px;"
+      role="group"
+      aria-label="Interactive solar system"
     >
-      <span class="sun-tooltip" aria-hidden="true">Our star. 99.8% of the solar system's mass.</span>
-    </button>
+      <button
+        type="button"
+        class="sun"
+        aria-label="The Sun. Our star, 99.8% of the solar system's mass."
+      >
+        <span class="sun-tooltip" aria-hidden="true">
+          Our star. 99.8% of the solar system's mass.
+        </span>
+      </button>
 
-    {#each planets as p, i}
-      <div
-        class="orbit"
-        style="
+      {#each planets as p, i}
+        <div
+          class="orbit"
+          style="
           --orbit-size: {p.orbit * 2}px;
           --orbit-duration: {p.duration}s;
           --orbit-delay: {startOffsets[i]}s;
           --static-angle: {(i * 45) % 360}deg;
         "
-      >
-        <button
-          class="planet"
-          class:visited={visited.has(p.slug)}
-          class:active={selected === p.slug}
-          style="
+        >
+          <button
+            class="planet"
+            class:visited={visited.has(p.slug)}
+            class:active={selected === p.slug}
+            style="
             --planet-size: {p.size}px;
             --planet-color: {p.color};
             --planet-accent: {p.accent};
           "
-          onclick={(e) => openPanel(e, p.slug)}
-          onmouseenter={() => (hovered = p.slug)}
-          onmouseleave={() => (hovered = null)}
-          onfocus={() => (hovered = p.slug)}
-          onblur={() => (hovered = null)}
-          aria-label={`Open ${p.name}${progressLabel(p.slug)}`}
-        >
-          <span class="planet-body" class:rings={p.hasRings}></span>
-          {#if visited.has(p.slug)}
-            <span class="visited-badge" aria-hidden="true">✓</span>
-          {:else if sections[p.slug]}
-            {@const [opened, total] = sections[p.slug]}
-            <span class="visited-badge partial" style="--progress: {(opened / total) * 100}%;"></span>
-          {/if}
-          <span class="planet-label" class:show={hovered === p.slug}>
-            {p.name}{#if visited.has(p.slug)}<span class="label-check" aria-hidden="true"> ✓</span>{:else if sections[p.slug]}&nbsp;<span aria-hidden="true">·</span> {sections[p.slug].join(' of ')}{/if}
-          </span>
-        </button>
-      </div>
-    {/each}
-  </div>
+            onclick={(e) => openPanel(e, p.slug)}
+            onmouseenter={() => (hovered = p.slug)}
+            onmouseleave={() => (hovered = null)}
+            onfocus={() => (hovered = p.slug)}
+            onblur={() => (hovered = null)}
+            aria-label={`Open ${p.name}${progressLabel(p.slug)}`}
+          >
+            <span class="planet-body" class:rings={p.hasRings}></span>
+            {#if visited.has(p.slug)}
+              <span class="visited-badge" aria-hidden="true">✓</span>
+            {:else if sections[p.slug]}
+              {@const [opened, total] = sections[p.slug]}
+              <span
+                class="visited-badge partial"
+                style="--progress: {(opened / total) * 100}%;"
+              ></span>
+            {/if}
+            <span class="planet-label" class:show={hovered === p.slug}>
+              {p.name}{#if visited.has(p.slug)}<span
+                  class="label-check"
+                  aria-hidden="true"
+                >
+                  ✓
+                </span>{:else if sections[p.slug]}&nbsp;<span
+                  aria-hidden="true"
+                >
+                  ·
+                </span>
+                {sections[p.slug].join(' of ')}{/if}
+            </span>
+          </button>
+        </div>
+      {/each}
+    </div>
   </div>
 
   <div class="legend">
     <span class="dot"></span>
-    Click any planet, or drag to pan the view. Badges fill as you open sections. ✓ means complete.
+    Click any planet, or drag to pan the view. Badges fill as you open sections. ✓
+    means complete.
     <button
       class="reset"
       onclick={resetPan}
       disabled={panX === 0 && panY === 0}
-    >Recentre</button>
+    >
+      Recentre
+    </button>
   </div>
 </section>
 
@@ -188,7 +221,13 @@
     onclick={(e) => e.target === panel && pressedOutside && panel.close()}
   >
     <div class="panel-body">
-      <button class="panel-close" onclick={() => panel.close()} aria-label="Close panel">×</button>
+      <button
+        class="panel-close"
+        onclick={() => panel.close()}
+        aria-label="Close panel"
+      >
+        ×
+      </button>
       <div
         class="hero-art"
         style="--planet-color: {selectedPlanet.color}; --planet-accent: {selectedPlanet.accent};"
@@ -224,8 +263,12 @@
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
-    background:
-      radial-gradient(ellipse at center, #0a1030 0%, #05060e 60%, #02030a 100%);
+    background: radial-gradient(
+      ellipse at center,
+      #0a1030 0%,
+      #05060e 60%,
+      #02030a 100%
+    );
   }
 
   .header {
@@ -260,7 +303,9 @@
     -webkit-user-select: none;
     min-height: 0;
   }
-  .system-stage.dragging { cursor: grabbing; }
+  .system-stage.dragging {
+    cursor: grabbing;
+  }
 
   .system {
     position: relative;
@@ -269,7 +314,8 @@
     flex-shrink: 0;
     transition: opacity 0.35s ease;
     --system-scale: 1;
-    transform: translate(var(--pan-x, 0px), var(--pan-y, 0px)) scale(var(--system-scale));
+    transform: translate(var(--pan-x, 0px), var(--pan-y, 0px))
+      scale(var(--system-scale));
     transform-origin: center center;
   }
   .system.dimmed {
@@ -278,13 +324,19 @@
   }
 
   @media (max-width: 1100px) {
-    .system { --system-scale: 0.78; }
+    .system {
+      --system-scale: 0.78;
+    }
   }
   @media (max-width: 800px) {
-    .system { --system-scale: 0.55; }
+    .system {
+      --system-scale: 0.55;
+    }
   }
   @media (max-width: 540px) {
-    .system { --system-scale: 0.4; }
+    .system {
+      --system-scale: 0.4;
+    }
   }
 
   .sun {
@@ -298,7 +350,13 @@
     border: none;
     padding: 0;
     cursor: pointer;
-    background: radial-gradient(circle at 35% 35%, #fff7c2 0%, #ffd966 30%, #ff9933 70%, #ff5500 100%);
+    background: radial-gradient(
+      circle at 35% 35%,
+      #fff7c2 0%,
+      #ffd966 30%,
+      #ff9933 70%,
+      #ff5500 100%
+    );
     box-shadow:
       0 0 60px rgba(255, 200, 80, 0.7),
       0 0 120px rgba(255, 150, 50, 0.4),
@@ -306,12 +364,28 @@
     z-index: 1;
     animation: sun-pulse 6s ease-in-out infinite;
   }
-  .sun:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .sun:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
   .sun:focus-visible .sun-tooltip,
-  .sun:hover .sun-tooltip { opacity: 1; }
+  .sun:hover .sun-tooltip {
+    opacity: 1;
+  }
   @keyframes sun-pulse {
-    0%, 100% { box-shadow: 0 0 60px rgba(255,200,80,0.7), 0 0 120px rgba(255,150,50,0.4), 0 0 200px rgba(255,100,30,0.25); }
-    50% { box-shadow: 0 0 80px rgba(255,210,90,0.85), 0 0 160px rgba(255,160,50,0.5), 0 0 240px rgba(255,110,30,0.3); }
+    0%,
+    100% {
+      box-shadow:
+        0 0 60px rgba(255, 200, 80, 0.7),
+        0 0 120px rgba(255, 150, 50, 0.4),
+        0 0 200px rgba(255, 100, 30, 0.25);
+    }
+    50% {
+      box-shadow:
+        0 0 80px rgba(255, 210, 90, 0.85),
+        0 0 160px rgba(255, 160, 50, 0.5),
+        0 0 240px rgba(255, 110, 30, 0.3);
+    }
   }
 
   .sun-tooltip {
@@ -319,8 +393,8 @@
     top: 110%;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(12,16,36,0.95);
-    border: 1px solid rgba(255,200,80,0.3);
+    background: rgba(12, 16, 36, 0.95);
+    border: 1px solid rgba(255, 200, 80, 0.3);
     color: var(--tessera-text);
     padding: 0.4rem 0.7rem;
     border-radius: 6px;
@@ -352,8 +426,12 @@
   }
 
   @keyframes orbit {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   .planet {
@@ -372,8 +450,12 @@
     animation-delay: var(--orbit-delay, 0s);
   }
   @keyframes counter-orbit {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(-360deg); }
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(-360deg);
+    }
   }
 
   /* The global reduced-motion rule clamps animation-duration to ~0ms but
@@ -381,11 +463,18 @@
      angle (0deg, top of orbit). Stop the animations entirely and stagger the
      planets around their orbits with a per-index static rotation instead. */
   @media (prefers-reduced-motion: reduce) {
-    .orbit, .planet, .sun {
+    .orbit,
+    .planet,
+    .sun {
       animation: none !important;
     }
-    .orbit { transform: rotate(calc(var(--static-angle, 0deg))); }
-    .planet { transform: translate(-50%, -50%) rotate(calc(-1 * var(--static-angle, 0deg))); }
+    .orbit {
+      transform: rotate(calc(var(--static-angle, 0deg)));
+    }
+    .planet {
+      transform: translate(-50%, -50%)
+        rotate(calc(-1 * var(--static-angle, 0deg)));
+    }
   }
 
   .planet-body {
@@ -393,9 +482,20 @@
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, var(--planet-accent), var(--planet-color) 70%, #1a1a2e 110%);
-    box-shadow: 0 0 18px rgba(0,0,0,0.5), inset -2px -2px 8px rgba(0,0,0,0.4);
-    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s, filter 0.2s;
+    background: radial-gradient(
+      circle at 30% 30%,
+      var(--planet-accent),
+      var(--planet-color) 70%,
+      #1a1a2e 110%
+    );
+    box-shadow:
+      0 0 18px rgba(0, 0, 0, 0.5),
+      inset -2px -2px 8px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s,
+      opacity 0.2s,
+      filter 0.2s;
     position: relative;
   }
 
@@ -406,16 +506,19 @@
 
   .planet.visited .planet-body {
     box-shadow:
-      0 0 18px rgba(0,0,0,0.5),
+      0 0 18px rgba(0, 0, 0, 0.5),
       0 0 0 3px var(--planet-accent),
       0 0 22px color-mix(in oklab, var(--planet-accent) 70%, transparent),
-      inset -2px -2px 8px rgba(0,0,0,0.4);
+      inset -2px -2px 8px rgba(0, 0, 0, 0.4);
   }
 
   .planet:hover .planet-body,
   .planet:focus-visible .planet-body {
     transform: scale(1.25);
-    box-shadow: 0 0 28px rgba(255,255,255,0.4), 0 0 0 2px rgba(255,255,255,0.55), inset -2px -2px 8px rgba(0,0,0,0.4);
+    box-shadow:
+      0 0 28px rgba(255, 255, 255, 0.4),
+      0 0 0 2px rgba(255, 255, 255, 0.55),
+      inset -2px -2px 8px rgba(0, 0, 0, 0.4);
     opacity: 1;
     filter: none;
   }
@@ -482,9 +585,11 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.15s;
-    border: 1px solid rgba(122,162,255,0.2);
+    border: 1px solid rgba(122, 162, 255, 0.2);
   }
-  .planet-label.show { opacity: 1; }
+  .planet-label.show {
+    opacity: 1;
+  }
   .label-check {
     color: #4ade80;
     font-weight: 700;
@@ -507,7 +612,9 @@
   }
   /* Clears the floating buttons. */
   @media (max-width: 540px) {
-    .legend { padding-bottom: 4.5rem; }
+    .legend {
+      padding-bottom: 4.5rem;
+    }
   }
   .legend .dot {
     display: inline-block;
@@ -515,11 +622,11 @@
     height: 0.5rem;
     border-radius: 50%;
     background: var(--tessera-primary);
-    box-shadow: 0 0 0 2px rgba(122,162,255,0.3);
+    box-shadow: 0 0 0 2px rgba(122, 162, 255, 0.3);
   }
   .legend .reset {
-    background: rgba(122,162,255,0.1);
-    border: 1px solid rgba(122,162,255,0.3);
+    background: rgba(122, 162, 255, 0.1);
+    border: 1px solid rgba(122, 162, 255, 0.3);
     color: var(--tessera-text);
     padding: 0.25rem 0.7rem;
     border-radius: 999px;
@@ -527,10 +634,12 @@
     font-size: 0.78rem;
     cursor: pointer;
     margin-left: 0.5rem;
-    transition: background 0.15s, border-color 0.15s;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
   }
   .legend .reset:hover {
-    background: rgba(122,162,255,0.2);
+    background: rgba(122, 162, 255, 0.2);
     border-color: var(--tessera-primary);
   }
   .legend .reset:disabled {
@@ -541,11 +650,15 @@
   }
 
   .panel::backdrop {
-    background: rgba(2,4,16,0.5);
+    background: rgba(2, 4, 16, 0.5);
     backdrop-filter: blur(2px);
     animation: fade 0.25s ease-out;
   }
-  @keyframes fade { from { opacity: 0; } }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
 
   .panel {
     inset: 0 0 0 auto;
@@ -555,17 +668,23 @@
     height: 100%;
     max-height: none;
     background: linear-gradient(160deg, #0c1130 0%, #060818 100%);
-    border-left: 1px solid rgba(122,162,255,0.25);
+    border-left: 1px solid rgba(122, 162, 255, 0.25);
     border-radius: 0;
     padding: 0;
-    box-shadow: -20px 0 60px rgba(0,0,0,0.5);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
     animation: slide-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     outline: none;
   }
-  .panel-body { padding: 2.5rem 2rem; }
+  .panel-body {
+    padding: 2.5rem 2rem;
+  }
   @keyframes slide-in {
-    from { transform: translateX(100%); }
-    to { transform: translateX(0); }
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
   }
 
   .panel-close {
@@ -580,7 +699,9 @@
     cursor: pointer;
     padding: 0.25rem 0.5rem;
   }
-  .panel-close:hover { color: var(--tessera-text); }
+  .panel-close:hover {
+    color: var(--tessera-text);
+  }
 
   .hero-art {
     height: 140px;
@@ -594,11 +715,16 @@
     width: 110px;
     height: 110px;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, var(--planet-accent), var(--planet-color) 70%, #1a1a2e 110%);
+    background: radial-gradient(
+      circle at 30% 30%,
+      var(--planet-accent),
+      var(--planet-color) 70%,
+      #1a1a2e 110%
+    );
     box-shadow:
-      0 0 30px rgba(0,0,0,0.5),
-      0 0 0 1px rgba(122,162,255,0.15),
-      inset -4px -4px 16px rgba(0,0,0,0.4);
+      0 0 30px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(122, 162, 255, 0.15),
+      inset -4px -4px 16px rgba(0, 0, 0, 0.4);
     position: relative;
   }
   .hero-planet.rings::before {
@@ -610,8 +736,8 @@
     height: 32%;
     transform: translate(-50%, -50%) rotate(-18deg);
     border-radius: 50%;
-    border-top: 3px solid rgba(243,220,160,0.6);
-    border-bottom: 3px solid rgba(243,220,160,0.6);
+    border-top: 3px solid rgba(243, 220, 160, 0.6);
+    border-bottom: 3px solid rgba(243, 220, 160, 0.6);
   }
 
   .panel h2 {
@@ -639,9 +765,9 @@
     gap: 0.6rem;
     margin-bottom: 1.75rem;
     padding: 1rem;
-    background: rgba(122,162,255,0.05);
+    background: rgba(122, 162, 255, 0.05);
     border-radius: 10px;
-    border: 1px solid rgba(122,162,255,0.1);
+    border: 1px solid rgba(122, 162, 255, 0.1);
   }
   .stat {
     display: flex;
@@ -649,8 +775,14 @@
     gap: 0.75rem;
     font-size: 0.9rem;
   }
-  .stat-label { color: var(--tessera-text-light); }
-  .stat-value { color: var(--tessera-text); font-weight: 500; text-align: right; }
+  .stat-label {
+    color: var(--tessera-text-light);
+  }
+  .stat-value {
+    color: var(--tessera-text);
+    font-weight: 500;
+    text-align: right;
+  }
 
   .read-more {
     display: inline-flex;
@@ -667,14 +799,20 @@
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
+    transition:
+      background 0.2s,
+      transform 0.2s;
   }
   .read-more:hover {
     background: var(--tessera-primary-hover);
     transform: translateY(-2px);
   }
-  .read-more .arrow { transition: transform 0.2s; }
-  .read-more:hover .arrow { transform: translateX(4px); }
+  .read-more .arrow {
+    transition: transform 0.2s;
+  }
+  .read-more:hover .arrow {
+    transform: translateX(4px);
+  }
 
   @media (max-width: 640px) {
     .panel {
@@ -683,13 +821,17 @@
       height: auto;
       max-height: 80vh;
       border-left: none;
-      border-top: 1px solid rgba(122,162,255,0.25);
+      border-top: 1px solid rgba(122, 162, 255, 0.25);
       border-radius: 18px 18px 0 0;
       animation: slide-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     @keyframes slide-up {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
     }
   }
 </style>

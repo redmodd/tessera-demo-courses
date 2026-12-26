@@ -20,7 +20,13 @@
   <h2 id="sign-info-title">{title}</h2>
   <p class="line">{body}</p>
   <button class="continue" onclick={() => dlg.close()}>OK</button>
-  <button class="zoo-modal-close" aria-label="Close" onclick={() => dlg.close()}>✕</button>
+  <button
+    class="zoo-modal-close"
+    aria-label="Close"
+    onclick={() => dlg.close()}
+  >
+    ✕
+  </button>
 </dialog>
 
 <style>

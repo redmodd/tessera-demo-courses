@@ -23,7 +23,9 @@
   {#if caption || credit}
     <figcaption>
       {#if caption}<span class="caption">{caption}</span>{/if}
-      {#if credit}<span class="credit">{#if typeof credit === 'function'}{@render credit()}{:else}{credit}{/if}</span>{/if}
+      {#if credit}<span class="credit">
+          {#if typeof credit === 'function'}{@render credit()}{:else}{credit}{/if}
+        </span>{/if}
     </figcaption>
   {/if}
 </figure>
@@ -57,8 +59,15 @@
     text-align: center;
     padding: 2rem 1rem;
   }
-  .placeholder-icon { font-size: 2rem; opacity: 0.7; }
-  .placeholder-text { font-size: 0.85rem; max-width: 32ch; line-height: 1.4; }
+  .placeholder-icon {
+    font-size: 2rem;
+    opacity: 0.7;
+  }
+  .placeholder-text {
+    font-size: 0.85rem;
+    max-width: 32ch;
+    line-height: 1.4;
+  }
 
   figcaption {
     margin-top: 0.6rem;
@@ -69,7 +78,10 @@
     flex-wrap: wrap;
     gap: 0.5rem;
   }
-  .caption { flex: 1 1 20ch; min-width: 0; }
+  .caption {
+    flex: 1 1 20ch;
+    min-width: 0;
+  }
   .credit {
     font-style: italic;
     color: var(--planet-accent);
@@ -77,5 +89,7 @@
     flex-shrink: 0;
     max-width: 100%;
   }
-  .credit :global(a) { color: inherit; }
+  .credit :global(a) {
+    color: inherit;
+  }
 </style>

@@ -1,1 +1,1 @@
-export default { title: "Planets" };
+export default { title: 'Planets' };

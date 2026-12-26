@@ -34,7 +34,8 @@ export const ANIMALS = {
         diet: {
           type: 'diet',
           title: 'Hunters of the Grassland',
-          intro: 'Lions belong to the cat family and are <strong>carnivores</strong> — they eat meat.',
+          intro:
+            'Lions belong to the cat family and are <strong>carnivores</strong> — they eat meat.',
           facts: [
             'The <strong>females hunt as a team</strong>, stalking low and quiet to take prey bigger than one lion.',
             'Sharp <strong>teeth</strong> grip and tear meat, and good night vision helps them hunt at dusk.',
@@ -81,36 +82,276 @@ export const ANIMALS = {
       },
     },
     quizBank: [
-      { question: 'What is a lion family group called?', options: ['A pack', 'A pride', 'A herd', 'A troop'], correct: 1 },
-      { question: 'In a pride, who does most of the hunting?', options: ['The males', 'The cubs', 'The females', 'Nobody — they scavenge'], correct: 2 },
-      { question: 'What do lions mainly eat?', options: ['Grass and leaves', 'Meat from other animals', 'Fruit', 'Only insects'], correct: 1 },
-      { question: "What is a male lion's fluffy neck hair called?", options: ['A beard', 'A mane', 'A ruff', 'A crest'], correct: 1 },
-      { question: "How far away can a lion's roar be heard?", options: ['About 80 metres', 'About 800 metres', 'About 8 kilometres', 'About 80 kilometres'], correct: 2 },
-      { question: 'How many hours a day can a lion sleep?', options: ['About 2 hours', 'About 8 hours', 'Up to 20 hours', 'Lions never sleep'], correct: 2 },
-      { question: 'What is a baby lion called?', options: ['A kit', 'A cub', 'A pup', 'A calf'], correct: 1 },
-      { question: 'Where do most wild lions live?', options: ['Rainforests', 'African grasslands (savanna)', 'Bare deserts', 'Snowy mountains'], correct: 1 },
-      { question: 'Which lions usually grow a mane?', options: ['The females', 'The males', 'The cubs', 'All lions'], correct: 1 },
-      { question: 'Why do lions roar?', options: ['To call for food', 'To mark territory and find each other', 'Because they fear water', 'To help them swim'], correct: 1 },
-      { question: 'Lions belong to which animal family?', options: ['The dog family', 'The bear family', 'The cat family', 'The horse family'], correct: 2 },
-      { question: 'How do lionesses usually catch prey?', options: ['Alone', 'By working together as a team', 'By climbing trees', 'By digging holes'], correct: 1 },
-      { question: "What colour is a lion's coat?", options: ['Bright orange', 'Sandy gold', 'Black and white', 'Striped'], correct: 1 },
-      { question: 'When are lions most active?', options: ['The hottest part of the day', 'The cooler hours of dawn and dusk', 'Only at noon', 'They never move'], correct: 1 },
-      { question: 'What helps a lion blend into dry grass?', options: ['Its bright colour', 'Its sandy coat', 'Its stripes', 'Its spots'], correct: 1 },
-      { question: 'About how heavy is a big male lion?', options: ['Like a house cat', 'Like a small dog', 'As much as two adult people', 'As much as an elephant'], correct: 2 },
-      { question: 'What do very young lion cubs drink?', options: ['Water only', "Their mother's milk", 'Fruit juice', 'Nothing'], correct: 1 },
-      { question: "Who mainly defends a pride's territory?", options: ['The cubs', 'The males', 'Nobody', 'The birds'], correct: 1 },
-      { question: "What are a lion's sharp teeth for?", options: ['Grinding grass', 'Gripping and tearing meat', 'Cracking nuts', 'Brushing fur'], correct: 1 },
-      { question: 'How do lions in a pride often greet each other?', options: ['By shaking paws', 'By rubbing heads and licking', 'By roaring at each other', 'By hiding'], correct: 1 },
-      { question: 'What does a pride share?', options: ['Their food and territory', 'Nothing', 'Only water', 'Only their cubs'], correct: 0 },
-      { question: 'What helps lions hunt after dark?', options: ['They cannot see at all', 'Good night vision', 'Echolocation like bats', 'They smell with their feet'], correct: 1 },
-      { question: 'What do lionesses do for the cubs of the pride?', options: ['Ignore them', 'Help raise and feed all of them', 'Send them away', 'Nothing'], correct: 1 },
-      { question: 'Besides looking grand, what does a mane do?', options: ['Protects the neck in fights', 'Helps the lion swim', 'Stores water', 'Catches food'], correct: 0 },
-      { question: 'Which is TRUE about lions?', options: ['They always live alone', 'They are the only big cats that live in family groups', 'They cannot roar', 'They eat only plants'], correct: 1 },
-      { question: 'What do lions do after a big meal?', options: ['Run a marathon', 'Rest for many hours', 'Climb the tallest tree', 'Swim a river'], correct: 1 },
-      { question: 'How fast can a lion run in a short burst?', options: ['Walking speed', 'About as fast as a galloping horse', 'Faster than a jet', 'It cannot run'], correct: 1 },
-      { question: 'Why do lions hunt as a team?', options: ['To take down prey bigger than one lion', 'To play games', 'To build nests', 'To fly'], correct: 0 },
-      { question: 'How does a lioness get close to prey?', options: ['By roaring loudly', 'By stalking quietly and low', 'By flying above it', 'By honking'], correct: 1 },
-      { question: 'How do cubs learn to hunt?', options: ['From books', 'By watching and play-fighting with adults', 'At school', 'Alone from birth'], correct: 1 },
+      {
+        question: 'What is a lion family group called?',
+        options: ['A pack', 'A pride', 'A herd', 'A troop'],
+        correct: 1,
+      },
+      {
+        question: 'In a pride, who does most of the hunting?',
+        options: [
+          'The males',
+          'The cubs',
+          'The females',
+          'Nobody — they scavenge',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'What do lions mainly eat?',
+        options: [
+          'Grass and leaves',
+          'Meat from other animals',
+          'Fruit',
+          'Only insects',
+        ],
+        correct: 1,
+      },
+      {
+        question: "What is a male lion's fluffy neck hair called?",
+        options: ['A beard', 'A mane', 'A ruff', 'A crest'],
+        correct: 1,
+      },
+      {
+        question: "How far away can a lion's roar be heard?",
+        options: [
+          'About 80 metres',
+          'About 800 metres',
+          'About 8 kilometres',
+          'About 80 kilometres',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'How many hours a day can a lion sleep?',
+        options: [
+          'About 2 hours',
+          'About 8 hours',
+          'Up to 20 hours',
+          'Lions never sleep',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'What is a baby lion called?',
+        options: ['A kit', 'A cub', 'A pup', 'A calf'],
+        correct: 1,
+      },
+      {
+        question: 'Where do most wild lions live?',
+        options: [
+          'Rainforests',
+          'African grasslands (savanna)',
+          'Bare deserts',
+          'Snowy mountains',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Which lions usually grow a mane?',
+        options: ['The females', 'The males', 'The cubs', 'All lions'],
+        correct: 1,
+      },
+      {
+        question: 'Why do lions roar?',
+        options: [
+          'To call for food',
+          'To mark territory and find each other',
+          'Because they fear water',
+          'To help them swim',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Lions belong to which animal family?',
+        options: [
+          'The dog family',
+          'The bear family',
+          'The cat family',
+          'The horse family',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'How do lionesses usually catch prey?',
+        options: [
+          'Alone',
+          'By working together as a team',
+          'By climbing trees',
+          'By digging holes',
+        ],
+        correct: 1,
+      },
+      {
+        question: "What colour is a lion's coat?",
+        options: ['Bright orange', 'Sandy gold', 'Black and white', 'Striped'],
+        correct: 1,
+      },
+      {
+        question: 'When are lions most active?',
+        options: [
+          'The hottest part of the day',
+          'The cooler hours of dawn and dusk',
+          'Only at noon',
+          'They never move',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What helps a lion blend into dry grass?',
+        options: [
+          'Its bright colour',
+          'Its sandy coat',
+          'Its stripes',
+          'Its spots',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'About how heavy is a big male lion?',
+        options: [
+          'Like a house cat',
+          'Like a small dog',
+          'As much as two adult people',
+          'As much as an elephant',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'What do very young lion cubs drink?',
+        options: [
+          'Water only',
+          "Their mother's milk",
+          'Fruit juice',
+          'Nothing',
+        ],
+        correct: 1,
+      },
+      {
+        question: "Who mainly defends a pride's territory?",
+        options: ['The cubs', 'The males', 'Nobody', 'The birds'],
+        correct: 1,
+      },
+      {
+        question: "What are a lion's sharp teeth for?",
+        options: [
+          'Grinding grass',
+          'Gripping and tearing meat',
+          'Cracking nuts',
+          'Brushing fur',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How do lions in a pride often greet each other?',
+        options: [
+          'By shaking paws',
+          'By rubbing heads and licking',
+          'By roaring at each other',
+          'By hiding',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What does a pride share?',
+        options: [
+          'Their food and territory',
+          'Nothing',
+          'Only water',
+          'Only their cubs',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'What helps lions hunt after dark?',
+        options: [
+          'They cannot see at all',
+          'Good night vision',
+          'Echolocation like bats',
+          'They smell with their feet',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What do lionesses do for the cubs of the pride?',
+        options: [
+          'Ignore them',
+          'Help raise and feed all of them',
+          'Send them away',
+          'Nothing',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Besides looking grand, what does a mane do?',
+        options: [
+          'Protects the neck in fights',
+          'Helps the lion swim',
+          'Stores water',
+          'Catches food',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Which is TRUE about lions?',
+        options: [
+          'They always live alone',
+          'They are the only big cats that live in family groups',
+          'They cannot roar',
+          'They eat only plants',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What do lions do after a big meal?',
+        options: [
+          'Run a marathon',
+          'Rest for many hours',
+          'Climb the tallest tree',
+          'Swim a river',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How fast can a lion run in a short burst?',
+        options: [
+          'Walking speed',
+          'About as fast as a galloping horse',
+          'Faster than a jet',
+          'It cannot run',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Why do lions hunt as a team?',
+        options: [
+          'To take down prey bigger than one lion',
+          'To play games',
+          'To build nests',
+          'To fly',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'How does a lioness get close to prey?',
+        options: [
+          'By roaring loudly',
+          'By stalking quietly and low',
+          'By flying above it',
+          'By honking',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How do cubs learn to hunt?',
+        options: [
+          'From books',
+          'By watching and play-fighting with adults',
+          'At school',
+          'Alone from birth',
+        ],
+        correct: 1,
+      },
     ],
   },
   elephant: {
@@ -144,7 +385,8 @@ export const ANIMALS = {
         diet: {
           type: 'diet',
           title: 'A Plant-Powered Giant',
-          intro: 'Elephants are <strong>herbivores</strong> — they eat only plants.',
+          intro:
+            'Elephants are <strong>herbivores</strong> — they eat only plants.',
           facts: [
             'They munch <strong>grass, leaves, and bark</strong> for many hours a day.',
             'They drink <strong>many buckets of water</strong> daily and coat themselves in <strong>mud and dust</strong> to block the sun and biting bugs.',
@@ -189,36 +431,267 @@ export const ANIMALS = {
       },
     },
     quizBank: [
-      { question: 'What does an elephant use its trunk for?', options: ['Only drinking', 'Breathing, smelling, drinking and grabbing food', 'Only trumpeting', 'Only hearing'], correct: 1 },
-      { question: 'Who leads an elephant herd?', options: ['The largest male', 'The youngest calf', 'The oldest female (the matriarch)', 'They take turns'], correct: 2 },
-      { question: 'What is the largest land animal on Earth?', options: ['The lion', 'The African elephant', 'The giraffe', 'The hippo'], correct: 1 },
-      { question: 'Why do elephants flap their big ears?', options: ['To fly', 'To cool themselves down', 'To dig', 'To swim'], correct: 1 },
-      { question: 'What is a baby elephant called?', options: ['A cub', 'A calf', 'A foal', 'A kit'], correct: 1 },
-      { question: 'What do elephants mainly eat?', options: ['Meat', 'Plants like grass, leaves and bark', 'Fish', 'Insects'], correct: 1 },
-      { question: 'What do we call the female who leads the herd?', options: ['The matriarch', 'The alpha', 'The queen', 'The captain'], correct: 0 },
-      { question: "An elephant's long white tusks are really very long...?", options: ['Claws', 'Teeth', 'Horns', 'Nails'], correct: 1 },
-      { question: 'How do elephants greet family and friends?', options: ['By touching with their trunks', 'By roaring', 'By hiding', 'By spitting'], correct: 0 },
-      { question: 'What do elephants use to dig for water or strip bark?', options: ['Their ears', 'Their tusks', 'Their tails', 'Their feet only'], correct: 1 },
-      { question: 'About how much can an adult elephant weigh?', options: ['Like a big dog', 'Like a small car', 'As much as several cars', 'Like a mouse'], correct: 2 },
-      { question: 'How do elephants protect their skin from the sun?', options: ['They wear hats', 'They spray water and dust on themselves', 'They eat ice', 'They stay underground'], correct: 1 },
-      { question: 'What helps an elephant remember where water is?', options: ['Its great memory', 'Its tusks', 'Its tail', 'It cannot remember'], correct: 0 },
-      { question: 'An elephant herd is mostly made up of...?', options: ['Adult males only', 'Females and their young', 'Only babies', 'Birds'], correct: 1 },
-      { question: "About how many muscles are in an elephant's trunk?", options: ['Just a few', 'About one hundred', 'Tens of thousands', 'None'], correct: 2 },
-      { question: 'What sound do elephants make to call across long distances?', options: ['A trumpet call', 'A meow', 'A bark', 'They are silent'], correct: 0 },
-      { question: 'How much water can an elephant drink in a day?', options: ['A cup', 'A small bottle', 'Many buckets (over 100 litres)', 'None'], correct: 2 },
-      { question: 'Why do elephants coat themselves in mud?', options: ['They eat the mud', 'To block sun and biting bugs', 'To build houses', 'They avoid mud'], correct: 1 },
-      { question: 'How do baby elephants stay safe?', options: ['They live alone', 'The whole herd helps protect them', 'They hide underground', 'They fly away'], correct: 1 },
-      { question: "An elephant's trunk can be gentle enough to do what?", options: ['Pick up a single blade of grass', 'Only smash things', 'Nothing small', 'Lift a car'], correct: 0 },
-      { question: 'How do elephants help other animals in their habitat?', options: ['By spreading seeds and clearing paths', 'By scaring everyone away', 'They do not help', 'By building fences'], correct: 0 },
-      { question: 'Which senses do elephants rely on most to find food and family?', options: ['Smell and hearing', 'Only sight', 'Only taste', 'None'], correct: 0 },
-      { question: 'How does an elephant show it is excited or upset?', options: ['Flapping its ears and trumpeting', 'Sitting perfectly still', 'Changing colour', 'Glowing'], correct: 0 },
-      { question: "What is special about an elephant's ears?", options: ['They are tiny', 'They are large and help release heat', 'They glow', 'They are used to dig'], correct: 1 },
-      { question: 'How long is an elephant pregnant before a calf is born?', options: ['A few weeks', 'About 9 months', 'Almost 2 years', 'Ten years'], correct: 2 },
-      { question: 'What do young elephants drink from their mothers?', options: ['Water', 'Milk', 'Juice', 'Mud'], correct: 1 },
-      { question: 'How do elephants usually travel?', options: ['Alone always', 'In family herds', 'In pairs only', 'By flying'], correct: 1 },
-      { question: 'What might a matriarch do during a drought?', options: ['Lead the herd to remembered water', 'Give up', 'Hide alone', 'Sleep all day'], correct: 0 },
-      { question: 'Elephants are herbivores, which means they eat...?', options: ['Meat', 'Plants', 'Rocks', 'Plastic'], correct: 1 },
-      { question: 'Which two features make elephants easy to recognise?', options: ['Their trunk and big ears', 'Their wings', 'Their stripes', 'Their shell'], correct: 0 },
+      {
+        question: 'What does an elephant use its trunk for?',
+        options: [
+          'Only drinking',
+          'Breathing, smelling, drinking and grabbing food',
+          'Only trumpeting',
+          'Only hearing',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Who leads an elephant herd?',
+        options: [
+          'The largest male',
+          'The youngest calf',
+          'The oldest female (the matriarch)',
+          'They take turns',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'What is the largest land animal on Earth?',
+        options: [
+          'The lion',
+          'The African elephant',
+          'The giraffe',
+          'The hippo',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Why do elephants flap their big ears?',
+        options: ['To fly', 'To cool themselves down', 'To dig', 'To swim'],
+        correct: 1,
+      },
+      {
+        question: 'What is a baby elephant called?',
+        options: ['A cub', 'A calf', 'A foal', 'A kit'],
+        correct: 1,
+      },
+      {
+        question: 'What do elephants mainly eat?',
+        options: [
+          'Meat',
+          'Plants like grass, leaves and bark',
+          'Fish',
+          'Insects',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What do we call the female who leads the herd?',
+        options: ['The matriarch', 'The alpha', 'The queen', 'The captain'],
+        correct: 0,
+      },
+      {
+        question: "An elephant's long white tusks are really very long...?",
+        options: ['Claws', 'Teeth', 'Horns', 'Nails'],
+        correct: 1,
+      },
+      {
+        question: 'How do elephants greet family and friends?',
+        options: [
+          'By touching with their trunks',
+          'By roaring',
+          'By hiding',
+          'By spitting',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'What do elephants use to dig for water or strip bark?',
+        options: [
+          'Their ears',
+          'Their tusks',
+          'Their tails',
+          'Their feet only',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'About how much can an adult elephant weigh?',
+        options: [
+          'Like a big dog',
+          'Like a small car',
+          'As much as several cars',
+          'Like a mouse',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'How do elephants protect their skin from the sun?',
+        options: [
+          'They wear hats',
+          'They spray water and dust on themselves',
+          'They eat ice',
+          'They stay underground',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What helps an elephant remember where water is?',
+        options: [
+          'Its great memory',
+          'Its tusks',
+          'Its tail',
+          'It cannot remember',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'An elephant herd is mostly made up of...?',
+        options: [
+          'Adult males only',
+          'Females and their young',
+          'Only babies',
+          'Birds',
+        ],
+        correct: 1,
+      },
+      {
+        question: "About how many muscles are in an elephant's trunk?",
+        options: [
+          'Just a few',
+          'About one hundred',
+          'Tens of thousands',
+          'None',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'What sound do elephants make to call across long distances?',
+        options: ['A trumpet call', 'A meow', 'A bark', 'They are silent'],
+        correct: 0,
+      },
+      {
+        question: 'How much water can an elephant drink in a day?',
+        options: [
+          'A cup',
+          'A small bottle',
+          'Many buckets (over 100 litres)',
+          'None',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'Why do elephants coat themselves in mud?',
+        options: [
+          'They eat the mud',
+          'To block sun and biting bugs',
+          'To build houses',
+          'They avoid mud',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How do baby elephants stay safe?',
+        options: [
+          'They live alone',
+          'The whole herd helps protect them',
+          'They hide underground',
+          'They fly away',
+        ],
+        correct: 1,
+      },
+      {
+        question: "An elephant's trunk can be gentle enough to do what?",
+        options: [
+          'Pick up a single blade of grass',
+          'Only smash things',
+          'Nothing small',
+          'Lift a car',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'How do elephants help other animals in their habitat?',
+        options: [
+          'By spreading seeds and clearing paths',
+          'By scaring everyone away',
+          'They do not help',
+          'By building fences',
+        ],
+        correct: 0,
+      },
+      {
+        question:
+          'Which senses do elephants rely on most to find food and family?',
+        options: ['Smell and hearing', 'Only sight', 'Only taste', 'None'],
+        correct: 0,
+      },
+      {
+        question: 'How does an elephant show it is excited or upset?',
+        options: [
+          'Flapping its ears and trumpeting',
+          'Sitting perfectly still',
+          'Changing colour',
+          'Glowing',
+        ],
+        correct: 0,
+      },
+      {
+        question: "What is special about an elephant's ears?",
+        options: [
+          'They are tiny',
+          'They are large and help release heat',
+          'They glow',
+          'They are used to dig',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How long is an elephant pregnant before a calf is born?',
+        options: [
+          'A few weeks',
+          'About 9 months',
+          'Almost 2 years',
+          'Ten years',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'What do young elephants drink from their mothers?',
+        options: ['Water', 'Milk', 'Juice', 'Mud'],
+        correct: 1,
+      },
+      {
+        question: 'How do elephants usually travel?',
+        options: [
+          'Alone always',
+          'In family herds',
+          'In pairs only',
+          'By flying',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What might a matriarch do during a drought?',
+        options: [
+          'Lead the herd to remembered water',
+          'Give up',
+          'Hide alone',
+          'Sleep all day',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Elephants are herbivores, which means they eat...?',
+        options: ['Meat', 'Plants', 'Rocks', 'Plastic'],
+        correct: 1,
+      },
+      {
+        question: 'Which two features make elephants easy to recognise?',
+        options: [
+          'Their trunk and big ears',
+          'Their wings',
+          'Their stripes',
+          'Their shell',
+        ],
+        correct: 0,
+      },
     ],
   },
   penguin: {
@@ -252,7 +725,8 @@ export const ANIMALS = {
         diet: {
           type: 'diet',
           title: 'Hunters of the Sea',
-          intro: 'Penguins are <strong>carnivores</strong> — they hunt food in the ocean.',
+          intro:
+            'Penguins are <strong>carnivores</strong> — they hunt food in the ocean.',
           facts: [
             'They eat <strong>fish, krill, and squid</strong>, chasing them down underwater.',
             'They have <strong>no teeth</strong>; a spiny tongue and beak grip slippery prey so it can be swallowed whole.',
@@ -299,36 +773,281 @@ export const ANIMALS = {
       },
     },
     quizBank: [
-      { question: 'What kind of animal is a penguin?', options: ['A fish', 'A bird', 'A mammal', 'A reptile'], correct: 1 },
-      { question: 'Can a penguin fly through the air?', options: ['Yes, very high', 'No — but it "flies" underwater', 'Only at night', 'Yes, like an eagle'], correct: 1 },
-      { question: 'What do penguins mainly eat?', options: ['Grass and leaves', 'Fish, krill and squid', 'Fruit', 'Seeds'], correct: 1 },
-      { question: 'How do penguins keep warm in the cold?', options: ['They huddle together in a group', 'They light a fire', 'They dig deep tunnels', 'They fly south'], correct: 0 },
-      { question: 'What is a group of penguins called?', options: ['A pride', 'A colony', 'A pack', 'A herd'], correct: 1 },
-      { question: 'What is a baby penguin called?', options: ['A cub', 'A chick', 'A calf', 'A joey'], correct: 1 },
-      { question: 'Where do almost all wild penguins live?', options: ['The far North', 'The far South', 'Hot deserts', 'Rainforests'], correct: 1 },
-      { question: 'Do penguins live at the North Pole with polar bears?', options: ['Yes, side by side', 'No — penguins live in the south', 'Only in summer', 'Yes, in winter'], correct: 1 },
-      { question: "What are a penguin's wings shaped like?", options: ['Feathered fans for flying', 'Flippers for swimming', 'Tiny claws', 'Long arms'], correct: 1 },
-      { question: 'Why are penguins black on top and white underneath?', options: ['To look smart', 'For camouflage from above and below', 'To stay warm', 'To scare fish'], correct: 1 },
-      { question: 'Which penguin dad balances the egg on his feet all winter?', options: ['The little blue penguin', 'The emperor penguin', 'The rockhopper', 'No penguin does this'], correct: 1 },
-      { question: 'How do penguins move quickly in the water?', options: ['By paddling slowly', 'By "flying" with their flippers', 'By floating still', 'They sink'], correct: 1 },
-      { question: 'Besides feathers, what keeps a penguin warm?', options: ['A layer of fat (blubber)', 'A wool sweater', 'Hot breath', 'Nothing'], correct: 0 },
-      { question: 'When penguins huddle, how do they stay fair?', options: ['The biggest stays warmest', 'They take turns on the cold outside edge', 'Nobody moves', 'They push the babies out'], correct: 1 },
-      { question: 'Which is the tallest kind of penguin?', options: ['The little blue penguin', 'The emperor penguin', 'The macaroni penguin', 'They are all the same'], correct: 1 },
-      { question: 'How does a penguin grip a slippery fish?', options: ['With sharp teeth', 'With a spiny tongue and beak', 'With its flippers', 'With its feet'], correct: 1 },
-      { question: 'A penguin is best described as a...?', options: ['Great flier', 'Great swimmer', 'Fast runner', 'Tree climber'], correct: 1 },
-      { question: "What keeps water off a penguin's body?", options: ['Dense, waterproof feathers', 'A raincoat', 'Dry skin', 'Scales'], correct: 0 },
-      { question: 'How do penguin parents share the work?', options: ['Only the mother helps', 'Both parents feed and care for the chick', 'The chick is left alone', 'A keeper does it'], correct: 1 },
-      { question: 'How can penguins drink seawater safely?', options: ['They boil it first', 'A special gland removes the salt', 'They cannot — they only eat snow', 'They do not drink at all'], correct: 1 },
-      { question: "Why can't a penguin fly in the air?", options: ['It is too lazy', 'Its wings are flippers, built for swimming', 'It has no wings', 'It is afraid of heights'], correct: 1 },
-      { question: 'What is a large penguin breeding group called?', options: ['A rookery', 'A nest box', 'A flock pad', 'A burrow'], correct: 0 },
-      { question: 'How do penguins dive deep for food?', options: ['They hold their breath and swim down', 'They use scuba tanks', 'They float and wait', 'They cannot dive'], correct: 0 },
-      { question: 'How do emperor penguins survive the freezing wind?', options: ['By huddling tightly together', 'By flying away', 'By burrowing in mud', 'By swimming all winter'], correct: 0 },
-      { question: 'What colour are most penguins?', options: ['Brown and green', 'Black and white', 'Bright red', 'Spotted'], correct: 1 },
-      { question: 'How do penguins often travel quickly over ice?', options: ['By sliding on their bellies', 'By hopping like a kangaroo', 'By rolling', 'By flying low'], correct: 0 },
-      { question: "Sliding along on its belly over the ice is called...?", options: ['Tobogganing', 'Galloping', 'Soaring', 'Burrowing'], correct: 0 },
-      { question: 'Which pole do penguins NOT live at?', options: ['The South Pole', 'The North Pole', 'Both poles', 'Neither pole'], correct: 1 },
-      { question: 'What do webbed feet help a penguin do?', options: ['Climb trees', 'Steer and push through the water', 'Dig burrows', 'Catch insects'], correct: 1 },
-      { question: 'Which is TRUE about penguins?', options: ['They are birds that swim instead of fly', 'They are fish with feathers', 'They live with polar bears', 'They breathe underwater'], correct: 0 },
+      {
+        question: 'What kind of animal is a penguin?',
+        options: ['A fish', 'A bird', 'A mammal', 'A reptile'],
+        correct: 1,
+      },
+      {
+        question: 'Can a penguin fly through the air?',
+        options: [
+          'Yes, very high',
+          'No — but it "flies" underwater',
+          'Only at night',
+          'Yes, like an eagle',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What do penguins mainly eat?',
+        options: [
+          'Grass and leaves',
+          'Fish, krill and squid',
+          'Fruit',
+          'Seeds',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How do penguins keep warm in the cold?',
+        options: [
+          'They huddle together in a group',
+          'They light a fire',
+          'They dig deep tunnels',
+          'They fly south',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'What is a group of penguins called?',
+        options: ['A pride', 'A colony', 'A pack', 'A herd'],
+        correct: 1,
+      },
+      {
+        question: 'What is a baby penguin called?',
+        options: ['A cub', 'A chick', 'A calf', 'A joey'],
+        correct: 1,
+      },
+      {
+        question: 'Where do almost all wild penguins live?',
+        options: [
+          'The far North',
+          'The far South',
+          'Hot deserts',
+          'Rainforests',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Do penguins live at the North Pole with polar bears?',
+        options: [
+          'Yes, side by side',
+          'No — penguins live in the south',
+          'Only in summer',
+          'Yes, in winter',
+        ],
+        correct: 1,
+      },
+      {
+        question: "What are a penguin's wings shaped like?",
+        options: [
+          'Feathered fans for flying',
+          'Flippers for swimming',
+          'Tiny claws',
+          'Long arms',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Why are penguins black on top and white underneath?',
+        options: [
+          'To look smart',
+          'For camouflage from above and below',
+          'To stay warm',
+          'To scare fish',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Which penguin dad balances the egg on his feet all winter?',
+        options: [
+          'The little blue penguin',
+          'The emperor penguin',
+          'The rockhopper',
+          'No penguin does this',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How do penguins move quickly in the water?',
+        options: [
+          'By paddling slowly',
+          'By "flying" with their flippers',
+          'By floating still',
+          'They sink',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Besides feathers, what keeps a penguin warm?',
+        options: [
+          'A layer of fat (blubber)',
+          'A wool sweater',
+          'Hot breath',
+          'Nothing',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'When penguins huddle, how do they stay fair?',
+        options: [
+          'The biggest stays warmest',
+          'They take turns on the cold outside edge',
+          'Nobody moves',
+          'They push the babies out',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Which is the tallest kind of penguin?',
+        options: [
+          'The little blue penguin',
+          'The emperor penguin',
+          'The macaroni penguin',
+          'They are all the same',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How does a penguin grip a slippery fish?',
+        options: [
+          'With sharp teeth',
+          'With a spiny tongue and beak',
+          'With its flippers',
+          'With its feet',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'A penguin is best described as a...?',
+        options: [
+          'Great flier',
+          'Great swimmer',
+          'Fast runner',
+          'Tree climber',
+        ],
+        correct: 1,
+      },
+      {
+        question: "What keeps water off a penguin's body?",
+        options: [
+          'Dense, waterproof feathers',
+          'A raincoat',
+          'Dry skin',
+          'Scales',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'How do penguin parents share the work?',
+        options: [
+          'Only the mother helps',
+          'Both parents feed and care for the chick',
+          'The chick is left alone',
+          'A keeper does it',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How can penguins drink seawater safely?',
+        options: [
+          'They boil it first',
+          'A special gland removes the salt',
+          'They cannot — they only eat snow',
+          'They do not drink at all',
+        ],
+        correct: 1,
+      },
+      {
+        question: "Why can't a penguin fly in the air?",
+        options: [
+          'It is too lazy',
+          'Its wings are flippers, built for swimming',
+          'It has no wings',
+          'It is afraid of heights',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What is a large penguin breeding group called?',
+        options: ['A rookery', 'A nest box', 'A flock pad', 'A burrow'],
+        correct: 0,
+      },
+      {
+        question: 'How do penguins dive deep for food?',
+        options: [
+          'They hold their breath and swim down',
+          'They use scuba tanks',
+          'They float and wait',
+          'They cannot dive',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'How do emperor penguins survive the freezing wind?',
+        options: [
+          'By huddling tightly together',
+          'By flying away',
+          'By burrowing in mud',
+          'By swimming all winter',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'What colour are most penguins?',
+        options: [
+          'Brown and green',
+          'Black and white',
+          'Bright red',
+          'Spotted',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How do penguins often travel quickly over ice?',
+        options: [
+          'By sliding on their bellies',
+          'By hopping like a kangaroo',
+          'By rolling',
+          'By flying low',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Sliding along on its belly over the ice is called...?',
+        options: ['Tobogganing', 'Galloping', 'Soaring', 'Burrowing'],
+        correct: 0,
+      },
+      {
+        question: 'Which pole do penguins NOT live at?',
+        options: [
+          'The South Pole',
+          'The North Pole',
+          'Both poles',
+          'Neither pole',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What do webbed feet help a penguin do?',
+        options: [
+          'Climb trees',
+          'Steer and push through the water',
+          'Dig burrows',
+          'Catch insects',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Which is TRUE about penguins?',
+        options: [
+          'They are birds that swim instead of fly',
+          'They are fish with feathers',
+          'They live with polar bears',
+          'They breathe underwater',
+        ],
+        correct: 0,
+      },
     ],
   },
   'polar-bear': {
@@ -408,36 +1127,251 @@ export const ANIMALS = {
       },
     },
     quizBank: [
-      { question: 'What is the largest land meat-eater on Earth?', options: ['The lion', 'The polar bear', 'The wolf', 'The tiger'], correct: 1 },
-      { question: "What colour is a polar bear's skin under its fur?", options: ['White', 'Pink', 'Black', 'Grey'], correct: 2 },
-      { question: "Is a polar bear's fur truly white?", options: ['Yes, pure white', 'No — it is see-through and only looks white', 'It is painted white', 'It is grey'], correct: 1 },
-      { question: 'What do polar bears mainly hunt and eat?', options: ['Seals', 'Grass', 'Fruit', 'Insects'], correct: 0 },
-      { question: 'Where do polar bears live?', options: ['The far North (the Arctic)', 'The far South', 'Hot deserts', 'Rainforests'], correct: 0 },
-      { question: 'What is a baby polar bear called?', options: ['A chick', 'A cub', 'A calf', 'A joey'], correct: 1 },
-      { question: "Why is a polar bear's skin black?", options: ['To look scary', 'To soak up the sun’s warmth', 'To hide from seals', 'It is just paint'], correct: 1 },
-      { question: 'How far away can a polar bear smell a seal?', options: ['A few steps', 'Over a kilometre away', 'Only when touching it', 'They cannot smell'], correct: 1 },
-      { question: "What do a polar bear's huge paws act like?", options: ['Snowshoes and paddles', 'Wings', 'Shovels only', 'Skis'], correct: 0 },
-      { question: 'Are polar bears good swimmers?', options: ['No, they sink', 'Yes, they are excellent swimmers', 'Only babies swim', 'They hate water'], correct: 1 },
-      { question: 'What keeps a polar bear warm in the Arctic?', options: ['Thick fur and a layer of fat', 'A coat from the keeper', 'Warm rocks', 'Nothing'], correct: 0 },
-      { question: 'What do polar bears need in order to hunt seals?', options: ['Sea ice to hunt from', 'Tall trees', 'Warm sand', 'Deep mud'], correct: 0 },
-      { question: 'Do polar bears live with penguins?', options: ['Yes, all the time', 'No — penguins live in the south', 'Only in zoos', 'Yes, at the South Pole'], correct: 1 },
-      { question: 'About how heavy is a big male polar bear?', options: ['Like a house cat', 'Like a small dog', 'As much as five or six people', 'As much as a mouse'], correct: 2 },
-      { question: 'What helps a polar bear walk on slippery ice?', options: ['Rough pads and claws on its paws', 'Tiny smooth feet', 'Suction cups', 'Wheels'], correct: 0 },
-      { question: 'How does a polar bear usually catch a seal?', options: ['It waits patiently by a hole in the ice', 'It climbs a tree', 'It digs underground', 'It uses a net'], correct: 0 },
-      { question: 'Why does a polar bear look white?', options: ['Its see-through fur scatters light and matches the snow', 'It is painted', 'It rolls in flour', 'Its skin is white'], correct: 0 },
-      { question: "What is a polar bear's strongest sense for finding food?", options: ['Sight', 'Smell', 'Taste', 'Touch'], correct: 1 },
-      { question: 'Where are polar bear cubs born?', options: ['In a snow den', 'In a tree', 'In the water', 'In tall grass'], correct: 0 },
-      { question: 'About how long do cubs stay with their mother?', options: ['A few days', 'About two years', 'Ten years', 'Forever'], correct: 1 },
-      { question: 'Polar bears are carnivores, which means they eat...?', options: ['Plants', 'Meat', 'Rocks', 'Ice only'], correct: 1 },
-      { question: 'What does a polar bear use to paddle through the water?', options: ['Its big front paws', 'A tail fin', 'Its ears', 'A shell'], correct: 0 },
-      { question: 'Which pole do polar bears live near?', options: ['The South Pole', 'The North Pole', 'Both', 'Neither'], correct: 1 },
-      { question: 'What lies under a polar bear’s fur to trap heat?', options: ['A thick layer of fat (blubber)', 'A metal plate', 'Feathers', 'Nothing'], correct: 0 },
-      { question: 'How do polar bears usually live?', options: ['In big herds', 'Mostly alone', 'In pairs only', 'In flocks'], correct: 1 },
-      { question: 'Why are polar bears such strong swimmers?', options: ['Big paddle-like paws and a streamlined shape', 'They have fins', 'They are very light', 'They float on air'], correct: 0 },
-      { question: 'What is a danger to polar bears as the world warms?', options: ['Too much snow', 'Less sea ice to hunt from', 'Too many seals', 'Bright sunshine'], correct: 1 },
-      { question: 'What is special about a polar bear’s nose?', options: ['It glows', 'It can smell prey far away and under the snow', 'It is just for show', 'It cannot smell'], correct: 1 },
-      { question: 'How does a polar bear cross open water between ice?', options: ['It swims', 'It flies', 'It builds a boat', 'It waits for it to freeze'], correct: 0 },
-      { question: 'Which is TRUE about a polar bear?', options: ['It has white-looking fur but black skin', 'It has white skin and black fur', 'It is a kind of penguin', 'It eats only plants'], correct: 0 },
+      {
+        question: 'What is the largest land meat-eater on Earth?',
+        options: ['The lion', 'The polar bear', 'The wolf', 'The tiger'],
+        correct: 1,
+      },
+      {
+        question: "What colour is a polar bear's skin under its fur?",
+        options: ['White', 'Pink', 'Black', 'Grey'],
+        correct: 2,
+      },
+      {
+        question: "Is a polar bear's fur truly white?",
+        options: [
+          'Yes, pure white',
+          'No — it is see-through and only looks white',
+          'It is painted white',
+          'It is grey',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What do polar bears mainly hunt and eat?',
+        options: ['Seals', 'Grass', 'Fruit', 'Insects'],
+        correct: 0,
+      },
+      {
+        question: 'Where do polar bears live?',
+        options: [
+          'The far North (the Arctic)',
+          'The far South',
+          'Hot deserts',
+          'Rainforests',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'What is a baby polar bear called?',
+        options: ['A chick', 'A cub', 'A calf', 'A joey'],
+        correct: 1,
+      },
+      {
+        question: "Why is a polar bear's skin black?",
+        options: [
+          'To look scary',
+          'To soak up the sun’s warmth',
+          'To hide from seals',
+          'It is just paint',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How far away can a polar bear smell a seal?',
+        options: [
+          'A few steps',
+          'Over a kilometre away',
+          'Only when touching it',
+          'They cannot smell',
+        ],
+        correct: 1,
+      },
+      {
+        question: "What do a polar bear's huge paws act like?",
+        options: ['Snowshoes and paddles', 'Wings', 'Shovels only', 'Skis'],
+        correct: 0,
+      },
+      {
+        question: 'Are polar bears good swimmers?',
+        options: [
+          'No, they sink',
+          'Yes, they are excellent swimmers',
+          'Only babies swim',
+          'They hate water',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What keeps a polar bear warm in the Arctic?',
+        options: [
+          'Thick fur and a layer of fat',
+          'A coat from the keeper',
+          'Warm rocks',
+          'Nothing',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'What do polar bears need in order to hunt seals?',
+        options: [
+          'Sea ice to hunt from',
+          'Tall trees',
+          'Warm sand',
+          'Deep mud',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Do polar bears live with penguins?',
+        options: [
+          'Yes, all the time',
+          'No — penguins live in the south',
+          'Only in zoos',
+          'Yes, at the South Pole',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'About how heavy is a big male polar bear?',
+        options: [
+          'Like a house cat',
+          'Like a small dog',
+          'As much as five or six people',
+          'As much as a mouse',
+        ],
+        correct: 2,
+      },
+      {
+        question: 'What helps a polar bear walk on slippery ice?',
+        options: [
+          'Rough pads and claws on its paws',
+          'Tiny smooth feet',
+          'Suction cups',
+          'Wheels',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'How does a polar bear usually catch a seal?',
+        options: [
+          'It waits patiently by a hole in the ice',
+          'It climbs a tree',
+          'It digs underground',
+          'It uses a net',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Why does a polar bear look white?',
+        options: [
+          'Its see-through fur scatters light and matches the snow',
+          'It is painted',
+          'It rolls in flour',
+          'Its skin is white',
+        ],
+        correct: 0,
+      },
+      {
+        question: "What is a polar bear's strongest sense for finding food?",
+        options: ['Sight', 'Smell', 'Taste', 'Touch'],
+        correct: 1,
+      },
+      {
+        question: 'Where are polar bear cubs born?',
+        options: [
+          'In a snow den',
+          'In a tree',
+          'In the water',
+          'In tall grass',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'About how long do cubs stay with their mother?',
+        options: ['A few days', 'About two years', 'Ten years', 'Forever'],
+        correct: 1,
+      },
+      {
+        question: 'Polar bears are carnivores, which means they eat...?',
+        options: ['Plants', 'Meat', 'Rocks', 'Ice only'],
+        correct: 1,
+      },
+      {
+        question: 'What does a polar bear use to paddle through the water?',
+        options: ['Its big front paws', 'A tail fin', 'Its ears', 'A shell'],
+        correct: 0,
+      },
+      {
+        question: 'Which pole do polar bears live near?',
+        options: ['The South Pole', 'The North Pole', 'Both', 'Neither'],
+        correct: 1,
+      },
+      {
+        question: 'What lies under a polar bear’s fur to trap heat?',
+        options: [
+          'A thick layer of fat (blubber)',
+          'A metal plate',
+          'Feathers',
+          'Nothing',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'How do polar bears usually live?',
+        options: ['In big herds', 'Mostly alone', 'In pairs only', 'In flocks'],
+        correct: 1,
+      },
+      {
+        question: 'Why are polar bears such strong swimmers?',
+        options: [
+          'Big paddle-like paws and a streamlined shape',
+          'They have fins',
+          'They are very light',
+          'They float on air',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'What is a danger to polar bears as the world warms?',
+        options: [
+          'Too much snow',
+          'Less sea ice to hunt from',
+          'Too many seals',
+          'Bright sunshine',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'What is special about a polar bear’s nose?',
+        options: [
+          'It glows',
+          'It can smell prey far away and under the snow',
+          'It is just for show',
+          'It cannot smell',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'How does a polar bear cross open water between ice?',
+        options: [
+          'It swims',
+          'It flies',
+          'It builds a boat',
+          'It waits for it to freeze',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Which is TRUE about a polar bear?',
+        options: [
+          'It has white-looking fur but black skin',
+          'It has white skin and black fur',
+          'It is a kind of penguin',
+          'It eats only plants',
+        ],
+        correct: 0,
+      },
     ],
   },
 };
@@ -524,7 +1458,7 @@ export const ENCOUNTERS = {
     facts: [
       'Squirrels <strong>bury extra food</strong> to save for leaner days.',
       'Forgotten stashes <strong>grow into new trees</strong> — accidental gardeners!',
-      "Hiding food this way is called <strong>caching</strong>.",
+      'Hiding food this way is called <strong>caching</strong>.',
       'They <strong>zigzag and leap</strong> many times their body length to escape.',
     ],
     setup: 'A Squirrel darts up and snatches a snack from your bag!',
@@ -559,7 +1493,8 @@ export const ENCOUNTERS = {
       'Unlike most owls, they often <strong>hunt by day</strong>.',
       'They can <strong>turn their heads</strong> remarkably far around to look behind them.',
     ],
-    setup: 'A Snowy Owl lands on a post, swivelling its head to watch you with huge yellow eyes.',
+    setup:
+      'A Snowy Owl lands on a post, swivelling its head to watch you with huge yellow eyes.',
     choices: [
       {
         label: 'Stay very still',
@@ -581,11 +1516,13 @@ export const ENCOUNTERS = {
   },
 };
 
-export const TOTAL_ANIMALS = Object.keys(ANIMALS).length + Object.keys(ENCOUNTERS).length;
+export const TOTAL_ANIMALS =
+  Object.keys(ANIMALS).length + Object.keys(ENCOUNTERS).length;
 
-export const ALL_CARDS = [...Object.values(ANIMALS), ...Object.values(ENCOUNTERS)].sort(
-  (a, b) => a.dex.localeCompare(b.dex),
-);
+export const ALL_CARDS = [
+  ...Object.values(ANIMALS),
+  ...Object.values(ENCOUNTERS),
+].sort((a, b) => a.dex.localeCompare(b.dex));
 
 const EVENT = 'zoodex-change';
 
@@ -621,11 +1558,11 @@ export const collect = (store, animalId) =>
   updateStore(store, (s) => {
     const collected = addUnique(s.collected, animalId);
     const region = ANIMALS[animalId]?.region;
-    const done = region && regionAnimals(region).every((id) => collected.includes(id));
+    const done =
+      region && regionAnimals(region).every((id) => collected.includes(id));
     return {
       ...s,
       collected,
       badges: done ? addUnique(s.badges, region) : s.badges,
     };
   });
-

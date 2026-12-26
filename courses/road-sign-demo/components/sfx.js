@@ -1,6 +1,6 @@
 // Lightweight SFX player. Preloads HTMLAudioElements; the first play needs
 // a user gesture (browser autoplay policy); the splash's "Enter" click
-// triggers sfx.unlock() to satisfy that. Persistence of the mute toggle
+// satisfies that. Persistence of the mute toggle
 // is owned by layout.svelte; this module just receives muted state.
 
 // ES `?url` imports through the `$assets/` alias; Vite gives us hashed,
@@ -62,11 +62,8 @@ function tick() {
   play('tick');
 }
 
-function unlock() {
-}
-
 function setMuted(value) {
   muted = !!value;
 }
 
-export const sfx = { play, tick, unlock, setMuted };
+export const sfx = { play, tick, setMuted };

@@ -7,7 +7,7 @@ export function useChapterReveal(chapters) {
 
   const initialChunk = progress.chunkProgress.get(pageIndex) ?? 0;
   let revealedCount = $state(
-    Math.min(Math.max(initialChunk + 1, 1), chapters.length)
+    Math.min(Math.max(initialChunk + 1, 1), chapters.length),
   );
 
   function revealNext() {

@@ -14,14 +14,25 @@
   let dlg;
 </script>
 
-<dialog bind:this={dlg} use:zooDialog class="patron zoo-modal" tabindex="-1" aria-labelledby="patron-title" onclose={() => onResolve()}>
+<dialog
+  bind:this={dlg}
+  use:zooDialog
+  class="patron zoo-modal"
+  tabindex="-1"
+  aria-labelledby="patron-title"
+  onclose={() => onResolve()}
+>
   <div class="who" aria-hidden="true">
-    {#if patron.sprite === 'keeper'}<Keeper {...patron.look} />{:else}<Patron {...patron.look} />{/if}
+    {#if patron.sprite === 'keeper'}<Keeper {...patron.look} />{:else}<Patron
+        {...patron.look}
+      />{/if}
   </div>
   <h2 id="patron-title">{patron.name} says…</h2>
   <p class="line">{line}</p>
   <button class="continue" onclick={() => dlg.close()}>Continue →</button>
-  <button class="zoo-modal-close" aria-label="Exit" onclick={() => dlg.close()}>✕</button>
+  <button class="zoo-modal-close" aria-label="Exit" onclick={() => dlg.close()}>
+    ✕
+  </button>
 </dialog>
 
 <style>

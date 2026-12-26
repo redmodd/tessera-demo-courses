@@ -3,7 +3,7 @@
 </script>
 
 <div class="continue">
-  <button type="button" class="btn" onclick={onclick}>
+  <button type="button" class="btn" {onclick}>
     <span class="btn-label">{label}</span>
     <span class="btn-arrow" aria-hidden="true">↓</span>
   </button>
@@ -31,17 +31,24 @@
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3),
-                0 0 0 0 var(--planet-accent);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s,
+      filter 0.2s;
+    box-shadow:
+      0 4px 18px rgba(0, 0, 0, 0.3),
+      0 0 0 0 var(--planet-accent);
   }
   .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35),
-                0 0 0 4px rgba(255, 255, 255, 0.05);
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.35),
+      0 0 0 4px rgba(255, 255, 255, 0.05);
     filter: brightness(1.05);
   }
-  .btn:active { transform: translateY(0); }
+  .btn:active {
+    transform: translateY(0);
+  }
   .btn-arrow {
     display: inline-flex;
     width: 1.25rem;
@@ -53,7 +60,9 @@
     font-size: 0.85rem;
     transition: transform 0.2s;
   }
-  .btn:hover .btn-arrow { transform: translateY(2px); }
+  .btn:hover .btn-arrow {
+    transform: translateY(2px);
+  }
   .hint {
     margin: 0;
     font-size: 0.78rem;

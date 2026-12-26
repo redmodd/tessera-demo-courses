@@ -1,7 +1,13 @@
 <script>
   let { name, dates, role, initials = '' } = $props();
   const fallback = $derived(
-    initials || (name?.split(' ').map((p) => p[0]).slice(0, 2).join('') ?? '?')
+    initials ||
+      (name
+        ?.split(' ')
+        .map((p) => p[0])
+        .slice(0, 2)
+        .join('') ??
+        '?'),
   );
 </script>
 
@@ -21,15 +27,19 @@
     gap: 0.85rem;
     margin: 1.25rem 0;
     padding: 0.85rem 1rem;
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(122,162,255,0.15);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(122, 162, 255, 0.15);
     border-radius: 10px;
   }
   .portrait {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--planet-accent), var(--planet-color));
+    background: linear-gradient(
+      135deg,
+      var(--planet-accent),
+      var(--planet-color)
+    );
     display: flex;
     align-items: center;
     justify-content: center;

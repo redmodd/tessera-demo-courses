@@ -71,7 +71,14 @@
   }
 </script>
 
-<dialog bind:this={dlg} use:zooDialog class="rival zoo-modal" tabindex="-1" aria-labelledby="rival-title" onclose={() => onResolve()}>
+<dialog
+  bind:this={dlg}
+  use:zooDialog
+  class="rival zoo-modal"
+  tabindex="-1"
+  aria-labelledby="rival-title"
+  onclose={() => onResolve()}
+>
   <div class="who" aria-hidden="true"><Patron {...patron.look} /></div>
 
   {#if wasFaced}
@@ -112,16 +119,24 @@
         {right ? reactions.right : reactions.wrong}
       </p>
       <button class="continue" onclick={advance}>
-        {qIndex < questions.length - 1 ? 'Next question →' : 'See how you did →'}
+        {qIndex < questions.length - 1
+          ? 'Next question →'
+          : 'See how you did →'}
       </button>
     {/if}
   {:else}
-    <h2 id="rival-title">{result.won ? 'You beat him!' : 'He got you this time'}</h2>
+    <h2 id="rival-title">
+      {result.won ? 'You beat him!' : 'He got you this time'}
+    </h2>
     <p class="prompt result">{result.won ? reactions.win : reactions.lose}</p>
-    <p class="tally">You answered {result.correctCount} of {questions.length} correctly.</p>
+    <p class="tally">
+      You answered {result.correctCount} of {questions.length} correctly.
+    </p>
     <button class="continue" onclick={() => dlg.close()}>Continue →</button>
   {/if}
-  <button class="zoo-modal-close" aria-label="Exit" onclick={() => dlg.close()}>✕</button>
+  <button class="zoo-modal-close" aria-label="Exit" onclick={() => dlg.close()}>
+    ✕
+  </button>
 </dialog>
 
 <style>

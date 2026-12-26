@@ -1,5 +1,11 @@
 import { describe, test, expect } from 'vitest';
-import { gradeRival, pickChatter, pickSmug, CHATTER, PEOPLE } from './people.js';
+import {
+  gradeRival,
+  pickChatter,
+  pickSmug,
+  CHATTER,
+  PEOPLE,
+} from './people.js';
 
 // A 3-question quiz shaped like PEOPLE[*].quiz entries: correct is a 0-based index.
 const quiz = [
@@ -86,6 +92,7 @@ describe('PEOPLE.discovery', () => {
     expect(iris.sprite).toBe('keeper'); // drawn with the Keeper sprite, not a civilian patron
     expect(Array.isArray(iris.lines) && iris.lines.length > 0).toBe(true);
     // Every line welcomes the player so any random pick reads as a greeting.
-    for (const line of iris.lines) expect(line.toLowerCase()).toContain('welcome');
+    for (const line of iris.lines)
+      expect(line.toLowerCase()).toContain('welcome');
   });
 });

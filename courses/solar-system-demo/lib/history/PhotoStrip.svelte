@@ -26,7 +26,9 @@
             <img src={p.src} alt={p.alt} loading="lazy" />
           {:else}
             <div class="placeholder">
-              <span class="placeholder-icon" aria-hidden="true"><Icon name="satellite" /></span>
+              <span class="placeholder-icon" aria-hidden="true">
+                <Icon name="satellite" />
+              </span>
               <span class="placeholder-text">{p.placeholderLabel}</span>
             </div>
           {/if}
@@ -40,7 +42,11 @@
     {/each}
   </div>
 
-  <div class="thumbs" role="tablist" aria-label="Earth-from-space photo timeline">
+  <div
+    class="thumbs"
+    role="tablist"
+    aria-label="Earth-from-space photo timeline"
+  >
     {#each photos as p, i}
       <button
         type="button"
@@ -59,7 +65,9 @@
         {#if p.src}
           <img class="thumb-img" src={p.src} alt="" />
         {:else}
-          <span class="thumb-placeholder" aria-hidden="true"><Icon name="satellite" /></span>
+          <span class="thumb-placeholder" aria-hidden="true">
+            <Icon name="satellite" />
+          </span>
         {/if}
       </button>
     {/each}
@@ -108,19 +116,32 @@
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    background: linear-gradient(135deg, rgba(122,162,255,0.08), rgba(255,255,255,0.02));
+    background: linear-gradient(
+      135deg,
+      rgba(122, 162, 255, 0.08),
+      rgba(255, 255, 255, 0.02)
+    );
     color: var(--tessera-text-light);
     text-align: center;
     padding: 2rem;
   }
-  .placeholder-icon { font-size: 2.5rem; opacity: 0.6; }
-  .placeholder-text { font-size: 0.9rem; max-width: 32ch; line-height: 1.4; }
+  .placeholder-icon {
+    font-size: 2.5rem;
+    opacity: 0.6;
+  }
+  .placeholder-text {
+    font-size: 0.9rem;
+    max-width: 32ch;
+    line-height: 1.4;
+  }
 
   figcaption {
     position: absolute;
-    left: 0; right: 0; bottom: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     padding: 1rem 1.25rem;
-    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.7) 60%);
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.7) 60%);
     color: var(--tessera-text);
     display: flex;
     align-items: baseline;
@@ -133,8 +154,17 @@
     font-weight: 600;
     letter-spacing: 0.06em;
   }
-  .caption { flex: 1; min-width: 12ch; font-size: 0.9rem; line-height: 1.4; }
-  .credit { font-style: italic; font-size: 0.78rem; opacity: 0.7; }
+  .caption {
+    flex: 1;
+    min-width: 12ch;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .credit {
+    font-style: italic;
+    font-size: 0.78rem;
+    opacity: 0.7;
+  }
 
   .thumbs {
     margin: 0.85rem 0 0;
@@ -145,8 +175,8 @@
   .thumb {
     display: grid;
     grid-template-areas:
-      "year img"
-      "title img";
+      'year img'
+      'title img';
     grid-template-columns: 1fr 50px;
     gap: 0.15rem 0.6rem;
     align-items: center;
@@ -158,9 +188,15 @@
     cursor: pointer;
     font-family: inherit;
     text-align: left;
-    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    transition:
+      border-color 0.15s,
+      color 0.15s,
+      background 0.15s;
   }
-  .thumb:hover { color: var(--tessera-text); border-color: rgba(122,162,255,0.35); }
+  .thumb:hover {
+    color: var(--tessera-text);
+    border-color: rgba(122, 162, 255, 0.35);
+  }
   .thumb.active {
     color: var(--tessera-text);
     border-color: var(--planet-accent);
@@ -194,9 +230,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(122,162,255,0.08);
+    background: rgba(122, 162, 255, 0.08);
     border-radius: 6px;
-    border: 1px dashed rgba(122,162,255,0.3);
+    border: 1px dashed rgba(122, 162, 255, 0.3);
     font-size: 1.2rem;
     opacity: 0.6;
   }

@@ -54,7 +54,9 @@
     padding: 2.5rem 2.25rem 2rem;
     width: calc(100% - 3rem);
     max-height: calc(100vh - 3rem);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 80px rgba(122,162,255,0.08);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.6),
+      0 0 80px rgba(122, 162, 255, 0.08);
     outline: none;
   }
   .modal::backdrop {
@@ -63,9 +65,14 @@
     -webkit-backdrop-filter: blur(8px);
   }
 
-  .modal, .modal::backdrop { animation: fade 0.25s ease-out; }
+  .modal,
+  .modal::backdrop {
+    animation: fade 0.25s ease-out;
+  }
   @keyframes fade {
-    from { opacity: 0; }
+    from {
+      opacity: 0;
+    }
   }
 
   .modal.centered {
@@ -84,6 +91,12 @@
     line-height: 1;
     padding: 0.25rem 0.5rem;
   }
-  .close:hover { color: var(--tessera-text); }
-  .close:focus-visible { outline: 2px solid var(--tessera-primary); outline-offset: 2px; border-radius: 4px; }
+  .close:hover {
+    color: var(--tessera-text);
+  }
+  .close:focus-visible {
+    outline: 2px solid var(--tessera-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 </style>

@@ -18,7 +18,10 @@
     if (slugs.includes(planet.slug)) return;
     if (opened < total) {
       if (sections[planet.slug]?.[0] === opened) return;
-      visitedStore.set({ slugs, sections: { ...sections, [planet.slug]: [opened, total] } });
+      visitedStore.set({
+        slugs,
+        sections: { ...sections, [planet.slug]: [opened, total] },
+      });
       return;
     }
     const { [planet.slug]: _, ...unfinished } = sections;
@@ -74,7 +77,7 @@
           if (e.isIntersecting) activeId = e.target.id;
         });
       },
-      { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
+      { rootMargin: '-30% 0px -55% 0px', threshold: 0 },
     );
     chapters.forEach((c) => {
       const el = document.getElementById(c.id);
@@ -114,10 +117,16 @@
   }
 </script>
 
-<article class="history" style="--planet-color: {planet.color}; --planet-accent: {planet.accent};">
+<article
+  class="history"
+  style="--planet-color: {planet.color}; --planet-accent: {planet.accent};"
+>
   <Starfield density="sparse" />
 
-  <header class="hero" style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(5,6,14,0.7) 100%);">
+  <header
+    class="hero"
+    style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(5,6,14,0.7) 100%);"
+  >
     <div class="hero-bg">
       <span class="hero-planet" class:rings={planet.hasRings}></span>
     </div>
@@ -163,18 +172,19 @@
       {@render children()}
     </div>
 
-    <nav
-      class="rail"
-      class:open={dateRailOpen}
-      aria-label="Key dates"
-    >
-      <button class="rail-toggle" aria-expanded={dateRailOpen} onclick={() => (dateRailOpen = !dateRailOpen)}>
+    <nav class="rail" class:open={dateRailOpen} aria-label="Key dates">
+      <button
+        class="rail-toggle"
+        aria-expanded={dateRailOpen}
+        onclick={() => (dateRailOpen = !dateRailOpen)}
+      >
         Key dates
         <span class="rail-toggle-arrow" class:rotated={dateRailOpen}>▾</span>
       </button>
       <ol class="rail-inner">
         {#each keyDates as d, i}
-          {@const locked = d.chapterIndex !== undefined && d.chapterIndex >= totalRevealed}
+          {@const locked =
+            d.chapterIndex !== undefined && d.chapterIndex >= totalRevealed}
           <li>
             <a
               class="rail-item"
@@ -196,10 +206,14 @@
   <footer class="footer">
     <div class="done" role="status">
       {#if completed.includes(planet.slug)}
-        <p class="done-title"><span class="done-check" aria-hidden="true">✓</span> {planet.name} complete</p>
+        <p class="done-title">
+          <span class="done-check" aria-hidden="true">✓</span>
+          {planet.name} complete
+        </p>
         <p>
           {#if completed.length === planets.length}
-            All {planets.length} worlds completed. Select Module complete in the corner to finish.
+            All {planets.length} worlds completed. Select Module complete in the corner
+            to finish.
           {:else}
             {completed.length} of {planets.length} worlds completed.
           {/if}
@@ -228,11 +242,15 @@
   }
 
   /* Clears the sticky chapter nav. */
-  .prose :global([id]) { scroll-margin-top: 5rem; }
+  .prose :global([id]) {
+    scroll-margin-top: 5rem;
+  }
 
   /* :target limits this to in-page links, so changing page still jumps to the top. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html:has(.history :target)) { scroll-behavior: smooth; }
+    :global(html:has(.history :target)) {
+      scroll-behavior: smooth;
+    }
   }
 
   :global(.history .name-grid) {
@@ -265,8 +283,15 @@
     width: 360px;
     height: 360px;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, var(--planet-accent), var(--planet-color) 70%, #1a1a2e 110%);
-    box-shadow: 0 0 80px rgba(0,0,0,0.5), 0 0 120px rgba(122,162,255,0.1);
+    background: radial-gradient(
+      circle at 30% 30%,
+      var(--planet-accent),
+      var(--planet-color) 70%,
+      #1a1a2e 110%
+    );
+    box-shadow:
+      0 0 80px rgba(0, 0, 0, 0.5),
+      0 0 120px rgba(122, 162, 255, 0.1);
     opacity: 0.7;
     position: relative;
     animation: hero-drift 30s ease-in-out infinite;
@@ -280,17 +305,29 @@
     height: 32%;
     transform: translate(-50%, -50%) rotate(-18deg);
     border-radius: 50%;
-    border-top: 4px solid rgba(243,220,160,0.5);
-    border-bottom: 4px solid rgba(243,220,160,0.5);
+    border-top: 4px solid rgba(243, 220, 160, 0.5);
+    border-bottom: 4px solid rgba(243, 220, 160, 0.5);
   }
   @keyframes hero-drift {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(-15px, 10px); }
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(-15px, 10px);
+    }
   }
 
   @media (max-width: 800px) {
-    .hero-planet { width: 220px; height: 220px; opacity: 0.4; }
-    .hero-bg { padding-right: 0; justify-content: center; }
+    .hero-planet {
+      width: 220px;
+      height: 220px;
+      opacity: 0.4;
+    }
+    .hero-bg {
+      padding-right: 0;
+      justify-content: center;
+    }
   }
 
   .hero-content {
@@ -303,7 +340,7 @@
 
   .back-link {
     background: none;
-    border: 1px solid rgba(255,255,255,0.15);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     color: var(--tessera-text-light);
     padding: 0.4rem 0.85rem;
     border-radius: 999px;
@@ -311,9 +348,14 @@
     font-size: 0.8rem;
     cursor: pointer;
     margin-bottom: 1.5rem;
-    transition: color 0.15s, border-color 0.15s;
+    transition:
+      color 0.15s,
+      border-color 0.15s;
   }
-  .back-link:hover { color: var(--tessera-text); border-color: rgba(122,162,255,0.4); }
+  .back-link:hover {
+    color: var(--tessera-text);
+    border-color: rgba(122, 162, 255, 0.4);
+  }
 
   .hero h1 {
     font-size: clamp(3rem, 9vw, 6rem);
@@ -341,7 +383,7 @@
   }
   .hero-stat {
     padding: 0.75rem 0;
-    border-top: 1px solid rgba(122,162,255,0.2);
+    border-top: 1px solid rgba(122, 162, 255, 0.2);
   }
   .hero-stat-value {
     display: block;
@@ -363,10 +405,10 @@
     position: sticky;
     top: 0;
     z-index: 500;
-    background: rgba(5,6,14,0.85);
+    background: rgba(5, 6, 14, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(122,162,255,0.12);
+    border-bottom: 1px solid rgba(122, 162, 255, 0.12);
   }
   .chapter-nav-inner {
     max-width: 1100px;
@@ -378,9 +420,14 @@
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .chapter-nav-inner::-webkit-scrollbar { display: none; }
+  .chapter-nav-inner::-webkit-scrollbar {
+    display: none;
+  }
 
-  .chapter-nav li, .rail li { margin: 0; }
+  .chapter-nav li,
+  .rail li {
+    margin: 0;
+  }
 
   .pill {
     position: relative;
@@ -389,7 +436,7 @@
     align-items: center;
     gap: 0.5rem;
     background: transparent;
-    border: 1px solid rgba(122,162,255,0.18);
+    border: 1px solid rgba(122, 162, 255, 0.18);
     color: var(--tessera-text-light);
     padding: 0.4rem 0.85rem;
     border-radius: 999px;
@@ -397,13 +444,19 @@
     font-size: 0.85rem;
     cursor: pointer;
     white-space: nowrap;
-    transition: color 0.15s, border-color 0.15s, background 0.15s;
+    transition:
+      color 0.15s,
+      border-color 0.15s,
+      background 0.15s;
   }
-  .pill:hover { color: var(--tessera-text); border-color: rgba(122,162,255,0.4); }
+  .pill:hover {
+    color: var(--tessera-text);
+    border-color: rgba(122, 162, 255, 0.4);
+  }
   .pill.active {
     color: var(--tessera-text);
     border-color: var(--planet-accent);
-    background: rgba(255,255,255,0.04);
+    background: rgba(255, 255, 255, 0.04);
   }
   .pill-dot {
     width: 0.4rem;
@@ -412,17 +465,22 @@
     background: var(--planet-accent);
     opacity: 0.4;
   }
-  .pill.active .pill-dot { opacity: 1; box-shadow: 0 0 8px var(--planet-accent); }
+  .pill.active .pill-dot {
+    opacity: 1;
+    box-shadow: 0 0 8px var(--planet-accent);
+  }
   .pill.locked {
     opacity: 0.35;
     cursor: not-allowed;
-    border-color: rgba(122,162,255,0.08);
+    border-color: rgba(122, 162, 255, 0.08);
   }
   .pill.locked:hover {
     color: var(--tessera-text-light);
-    border-color: rgba(122,162,255,0.08);
+    border-color: rgba(122, 162, 255, 0.08);
   }
-  .pill.locked .pill-dot { opacity: 0.2; }
+  .pill.locked .pill-dot {
+    opacity: 0.2;
+  }
 
   @media (max-width: 540px) {
     .pill-text {
@@ -432,8 +490,13 @@
       overflow: hidden;
       clip-path: inset(50%);
     }
-    .pill { padding: 0.5rem; }
-    .pill-dot { width: 0.55rem; height: 0.55rem; }
+    .pill {
+      padding: 0.5rem;
+    }
+    .pill-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+    }
   }
 
   .layout {
@@ -465,8 +528,8 @@
   .rail-toggle {
     display: none;
     width: 100%;
-    background: rgba(122,162,255,0.05);
-    border: 1px solid rgba(122,162,255,0.2);
+    background: rgba(122, 162, 255, 0.05);
+    border: 1px solid rgba(122, 162, 255, 0.2);
     color: var(--tessera-text);
     padding: 0.65rem 0.9rem;
     border-radius: 8px;
@@ -477,8 +540,12 @@
     align-items: center;
     text-align: left;
   }
-  .rail-toggle-arrow { transition: transform 0.2s; }
-  .rail-toggle-arrow.rotated { transform: rotate(180deg); }
+  .rail-toggle-arrow {
+    transition: transform 0.2s;
+  }
+  .rail-toggle-arrow.rotated {
+    transform: rotate(180deg);
+  }
 
   .rail-inner {
     position: relative;
@@ -493,7 +560,12 @@
     bottom: 0.5rem;
     left: 0.4rem;
     width: 1px;
-    background: linear-gradient(180deg, transparent, rgba(122,162,255,0.35), transparent);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(122, 162, 255, 0.35),
+      transparent
+    );
   }
   .rail-item {
     text-decoration: none;
@@ -510,7 +582,9 @@
     font-family: inherit;
     position: relative;
     opacity: 0.5;
-    transition: color 0.2s, opacity 0.2s;
+    transition:
+      color 0.2s,
+      opacity 0.2s;
   }
   .rail-item::before {
     content: '';
@@ -522,13 +596,20 @@
     border-radius: 50%;
     background: var(--planet-accent);
     opacity: 0.4;
-    transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s, background 0.2s;
+    transition:
+      opacity 0.2s,
+      transform 0.2s,
+      box-shadow 0.2s,
+      background 0.2s;
   }
   .rail-item:hover {
     color: var(--tessera-text);
     opacity: 1;
   }
-  .rail-item:hover::before { opacity: 1; transform: scale(1.3); }
+  .rail-item:hover::before {
+    opacity: 1;
+    transform: scale(1.3);
+  }
 
   .rail-item.passed {
     opacity: 1;
@@ -540,7 +621,9 @@
 
   .rail-item.current::before {
     transform: scale(1.5);
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08), 0 0 12px var(--planet-accent);
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.08),
+      0 0 12px var(--planet-accent);
   }
   .rail-item.current .rail-year {
     color: #fff;
@@ -549,8 +632,13 @@
     opacity: 0.25;
     cursor: not-allowed;
   }
-  .rail-item.locked:hover { opacity: 0.25; color: var(--tessera-text-light); }
-  .rail-item.locked:hover::before { transform: none; }
+  .rail-item.locked:hover {
+    opacity: 0.25;
+    color: var(--tessera-text-light);
+  }
+  .rail-item.locked:hover::before {
+    transform: none;
+  }
 
   .rail-year {
     font-size: 0.8rem;
@@ -564,22 +652,33 @@
   }
 
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; gap: 1rem; }
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
     .rail {
       position: relative;
       top: auto;
       max-height: none;
       overflow: visible;
     }
-    .rail-toggle { display: flex; }
+    .rail-toggle {
+      display: flex;
+    }
     .rail-inner {
       max-height: 0;
       padding-right: 0.5rem;
       overflow: hidden;
       visibility: hidden;
-      transition: max-height 0.3s ease, visibility 0.3s;
+      transition:
+        max-height 0.3s ease,
+        visibility 0.3s;
     }
-    .rail.open .rail-inner { max-height: 1000px; padding-top: 0.75rem; visibility: visible; }
+    .rail.open .rail-inner {
+      max-height: 1000px;
+      padding-top: 0.75rem;
+      visibility: visible;
+    }
   }
 
   .footer {
@@ -587,7 +686,7 @@
     margin: 0 auto;
     padding: 3rem 1.5rem 5rem;
     text-align: center;
-    border-top: 1px solid rgba(122,162,255,0.1);
+    border-top: 1px solid rgba(122, 162, 255, 0.1);
   }
   .done p {
     margin: 0 0 2rem;
@@ -599,7 +698,10 @@
     font-size: 1.25rem;
     color: var(--tessera-text);
   }
-  .done-check { color: #4ade80; font-weight: 700; }
+  .done-check {
+    color: #4ade80;
+    font-weight: 700;
+  }
   .back-primary {
     background: var(--planet-color);
     color: #050a1c;
@@ -610,17 +712,23 @@
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
   }
   .back-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   }
   .cta {
     margin: 1.5rem 0 0;
     font-size: 0.9rem;
     color: var(--tessera-text-light);
   }
-  .cta strong { color: var(--solar-primary-light); }
-  .cta .rocket { margin-right: 0.4rem; }
+  .cta strong {
+    color: var(--solar-primary-light);
+  }
+  .cta .rocket {
+    margin-right: 0.4rem;
+  }
 </style>

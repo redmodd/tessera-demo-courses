@@ -28,7 +28,14 @@
     {#if bowtie}
       <path d="M20 27 L16.5 25.4 L16.5 28.6 Z" fill="#7a2f2f" />
       <path d="M20 27 L23.5 25.4 L23.5 28.6 Z" fill="#7a2f2f" />
-      <rect x="19.2" y="26.2" width="1.6" height="1.6" rx="0.4" fill="#5a2222" />
+      <rect
+        x="19.2"
+        y="26.2"
+        width="1.6"
+        height="1.6"
+        rx="0.4"
+        fill="#5a2222"
+      />
     {/if}
 
     <!-- arms -->
@@ -53,11 +60,38 @@
     <!-- face -->
     <circle cx="17" cy="19" r="1.3" fill="#3a3322" />
     <circle cx="23" cy="19" r="1.3" fill="#3a3322" />
-    <path d="M16.8 22.2 Q20 24.4 23.2 22.2" fill="none" stroke="#3a3322" stroke-width="1" stroke-linecap="round" />
+    <path
+      d="M16.8 22.2 Q20 24.4 23.2 22.2"
+      fill="none"
+      stroke="#3a3322"
+      stroke-width="1"
+      stroke-linecap="round"
+    />
     {#if glasses}
-      <circle cx="17" cy="19" r="2.2" fill="none" stroke="#2c2620" stroke-width="0.8" />
-      <circle cx="23" cy="19" r="2.2" fill="none" stroke="#2c2620" stroke-width="0.8" />
-      <line x1="19.2" y1="19" x2="20.8" y2="19" stroke="#2c2620" stroke-width="0.8" />
+      <circle
+        cx="17"
+        cy="19"
+        r="2.2"
+        fill="none"
+        stroke="#2c2620"
+        stroke-width="0.8"
+      />
+      <circle
+        cx="23"
+        cy="19"
+        r="2.2"
+        fill="none"
+        stroke="#2c2620"
+        stroke-width="0.8"
+      />
+      <line
+        x1="19.2"
+        y1="19"
+        x2="20.8"
+        y2="19"
+        stroke="#2c2620"
+        stroke-width="0.8"
+      />
     {/if}
 
     <!-- hat -->
@@ -76,14 +110,27 @@
 </svg>
 
 <style>
-  svg { display: block; }
-  .shadow { fill: rgba(0, 0, 0, 0.18); }
-  .figure { animation: idle 3s ease-in-out infinite; }
+  svg {
+    display: block;
+  }
+  .shadow {
+    fill: rgba(0, 0, 0, 0.18);
+  }
+  .figure {
+    animation: idle 3s ease-in-out infinite;
+  }
   @keyframes idle {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-0.6px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-0.6px);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .figure { animation: none; }
+    .figure {
+      animation: none;
+    }
   }
 </style>

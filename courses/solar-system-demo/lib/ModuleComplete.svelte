@@ -32,8 +32,8 @@
       <div class="emoji"><Icon name="firework" /></div>
       <h2>Module complete</h2>
       <p class="lede">
-        You've visited every planet in the solar system. {planets.length} worlds, one star,
-        and a few hundred years of human curiosity later: congratulations.
+        You've visited every planet in the solar system. {planets.length} worlds,
+        one star, and a few hundred years of human curiosity later: congratulations.
       </p>
       <p class="hint">
         Stay and keep exploring (the Cosmic Challenge always has something new),

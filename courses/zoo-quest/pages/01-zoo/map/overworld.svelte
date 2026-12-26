@@ -21,7 +21,13 @@
   import { bfs, camOffset } from '../../../lib/engine.js';
   import { penTiles, wanderStep, roamTiles } from '../../../lib/npc.js';
   import { PEOPLE } from '../../../lib/people.js';
-  import { ANIMALS, ENCOUNTERS, KEEPERS, readStore, onStoreChange } from '../../../lib/zoodex.js';
+  import {
+    ANIMALS,
+    ENCOUNTERS,
+    KEEPERS,
+    readStore,
+    onStoreChange,
+  } from '../../../lib/zoodex.js';
   import Explorer from '../../../components/Explorer.svelte';
   import Animal from '../../../components/Animal.svelte';
   import Keeper from '../../../components/Keeper.svelte';
@@ -51,7 +57,11 @@
   const PATRON_ROAM_RADIUS = 3;
 
   // A staff door is just a sign whose text turns you away.
-  const STAFF_ONLY = { title: 'Staff Only', body: 'Sorry, this area’s for zoo staff only!', icon: 'door' };
+  const STAFF_ONLY = {
+    title: 'Staff Only',
+    body: 'Sorry, this area’s for zoo staff only!',
+    icon: 'door',
+  };
 
   const MAP_LABELS = {
     plaza: 'Central Plaza',
@@ -63,10 +73,14 @@
   };
 
   const KEYDIR = {
-    arrowup: [-1, 0], w: [-1, 0],
-    arrowdown: [1, 0], s: [1, 0],
-    arrowleft: [0, -1], a: [0, -1],
-    arrowright: [0, 1], d: [0, 1],
+    arrowup: [-1, 0],
+    w: [-1, 0],
+    arrowdown: [1, 0],
+    s: [1, 0],
+    arrowleft: [0, -1],
+    a: [0, -1],
+    arrowright: [0, 1],
+    d: [0, 1],
   };
 
   const TILES = {
@@ -145,7 +159,15 @@
   const interior = $derived(WORLD.interiors.includes(mapId));
   const keepersOnMap = $derived(WORLD.enclosures[mapId] ?? []);
   const walking = $derived(heldActive || moving);
-  const busy = $derived(moving || crossing || !!encounter || !!keeper || !!talking || !!signInfo || !!exhibit);
+  const busy = $derived(
+    moving ||
+      crossing ||
+      !!encounter ||
+      !!keeper ||
+      !!talking ||
+      !!signInfo ||
+      !!exhibit,
+  );
 
   const reduceMotion =
     typeof window !== 'undefined' &&
@@ -154,7 +176,9 @@
   const tx = $derived(camOffset((pos.c + 0.5) * TILE, map.cols * TILE, winW));
   const ty = $derived(camOffset((pos.r + 0.5) * TILE, map.rows * TILE, winH));
 
-  const status = $derived(`${MAP_LABELS[mapId] ?? mapId} — row ${pos.r}, column ${pos.c}`);
+  const status = $derived(
+    `${MAP_LABELS[mapId] ?? mapId} — row ${pos.r}, column ${pos.c}`,
+  );
 
   const waterTiles = $derived(
     map.grid.flatMap((row, r) =>
@@ -162,15 +186,26 @@
     ),
   );
 
-  const TERRAIN_FILL = { ground: 'var(--ground-field)', path: 'var(--path)', grass: 'var(--tall-grass)' };
+  const TERRAIN_FILL = {
+    ground: 'var(--ground-field)',
+    path: 'var(--path)',
+    grass: 'var(--tall-grass)',
+  };
   // Seeding the water blob's displacement from the map name gives each pond its own shape.
-  const blobSeed = $derived([...mapId].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 100);
+  const blobSeed = $derived(
+    [...mapId].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 100,
+  );
 
   // The terrain a water tile mostly borders — that's the colour its shore is painted.
   function dominantShore(tiles) {
     const counts = {};
     for (const { r, c } of tiles) {
-      for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+      for (const [dr, dc] of [
+        [-1, 0],
+        [1, 0],
+        [0, -1],
+        [0, 1],
+      ]) {
         const cls = TILES[map.grid[r + dr]?.[c + dc]]?.cls;
         if (cls && TERRAIN_FILL[cls]) counts[cls] = (counts[cls] ?? 0) + 1;
       }
@@ -184,7 +219,8 @@
 
   const shoreFillByTile = $derived.by(() => {
     const m = new Map();
-    for (const t of waterTiles) m.set(`${t.r},${t.c}`, dominantShore([t]) ?? shoreFill);
+    for (const t of waterTiles)
+      m.set(`${t.r},${t.c}`, dominantShore([t]) ?? shoreFill);
     return m;
   });
 
@@ -200,24 +236,40 @@
   );
 
   const buildingsOnMap = $derived(
-    (WORLD.buildings?.[mapId] ?? []).map(({ label, style = 'shop', bounds, door }) => {
-      const w = (bounds.c1 - bounds.c0 + 1) * TILE;
-      const h = (bounds.r1 - bounds.r0 + 1) * TILE;
-      const doorX = (door.c - bounds.c0) * TILE;
-      const doorY = (door.r - bounds.r0) * TILE;
-      // Two windows, each centred between the door and its corner; the wall interior runs
-      // ~8px in from each side and the door occupies one tile at doorX.
-      const winW = 32;
-      const winH = 46;
-      const winY = 44 + (h - 44) / 2 - winH / 2;
-      const winXs = [
-        Math.round((8 + doorX) / 2 - winW / 2),
-        Math.round((doorX + TILE + (w - 8)) / 2 - winW / 2),
-      ];
-      const plankYs = [];
-      for (let py = 60; py < h - 8; py += 16) plankYs.push(py);
-      return { label, style, x: bounds.c0 * TILE, y: bounds.r0 * TILE, w, h, doorX, doorY, winW, winH, winY, winXs, plankYs };
-    }),
+    (WORLD.buildings?.[mapId] ?? []).map(
+      ({ label, style = 'shop', bounds, door }) => {
+        const w = (bounds.c1 - bounds.c0 + 1) * TILE;
+        const h = (bounds.r1 - bounds.r0 + 1) * TILE;
+        const doorX = (door.c - bounds.c0) * TILE;
+        const doorY = (door.r - bounds.r0) * TILE;
+        // Two windows, each centred between the door and its corner; the wall interior runs
+        // ~8px in from each side and the door occupies one tile at doorX.
+        const winW = 32;
+        const winH = 46;
+        const winY = 44 + (h - 44) / 2 - winH / 2;
+        const winXs = [
+          Math.round((8 + doorX) / 2 - winW / 2),
+          Math.round((doorX + TILE + (w - 8)) / 2 - winW / 2),
+        ];
+        const plankYs = [];
+        for (let py = 60; py < h - 8; py += 16) plankYs.push(py);
+        return {
+          label,
+          style,
+          x: bounds.c0 * TILE,
+          y: bounds.r0 * TILE,
+          w,
+          h,
+          doorX,
+          doorY,
+          winW,
+          winH,
+          winY,
+          winXs,
+          plankYs,
+        };
+      },
+    ),
   );
 
   // Interior walls are a band drawn on the outer edge of the floor tiles that face the void,
@@ -228,8 +280,10 @@
       const ch = map.grid[rr]?.[cc];
       return ch === undefined || ch === CH.VOID;
     };
-    const top = outside(r - 1, c), bot = outside(r + 1, c);
-    const left = outside(r, c - 1), right = outside(r, c + 1);
+    const top = outside(r - 1, c),
+      bot = outside(r + 1, c);
+    const left = outside(r, c - 1),
+      right = outside(r, c + 1);
     if (top && left) return 'we-tl';
     if (top && right) return 'we-tr';
     if (bot && left) return 'we-bl';
@@ -314,7 +368,12 @@
       const avail = new Set(patronRoamSets[p.id]);
       avail.delete(`${pos.r},${pos.c}`); // never step onto the avatar
       const np = wanderStep(avail, { r: p.r, c: p.c });
-      return { ...p, r: np.r, c: np.c, nextAt: now + p.wanderMs * (0.7 + Math.random() * 0.6) };
+      return {
+        ...p,
+        r: np.r,
+        c: np.c,
+        nextAt: now + p.wanderMs * (0.7 + Math.random() * 0.6),
+      };
     });
     if (changed) patrons = next;
   }
@@ -328,7 +387,13 @@
       changed = true;
       const np = wanderStep(penSets[cr.animal], { r: cr.r, c: cr.c });
       const facing = np.c < cr.c ? 'left' : np.c > cr.c ? 'right' : cr.facing;
-      return { ...cr, r: np.r, c: np.c, facing, nextAt: now + cr.wanderMs * (0.7 + Math.random() * 0.6) };
+      return {
+        ...cr,
+        r: np.r,
+        c: np.c,
+        facing,
+        nextAt: now + cr.wanderMs * (0.7 + Math.random() * 0.6),
+      };
     });
     if (changed) critters = next;
   }
@@ -459,7 +524,12 @@
       return 'arrived';
     }
     let best = null;
-    for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+    for (const [dr, dc] of [
+      [-1, 0],
+      [1, 0],
+      [0, -1],
+      [0, 1],
+    ]) {
       const t = { r: r + dr, c: c + dc };
       if (!walkable(map.grid, t.r, t.c)) continue;
       const path = bfs(map.grid, pos, t);
@@ -489,12 +559,14 @@
    */
   function targetAt(r, c) {
     const animalId = keeperAt(WORLD, mapId, { r, c });
-    if (animalId) return { open: () => (keeper = ANIMALS[animalId]), adjacentOnly: true };
+    if (animalId)
+      return { open: () => (keeper = ANIMALS[animalId]), adjacentOnly: true };
 
     const patron = patronAt(r, c);
     if (patron) return { open: () => (talking = patron), adjacentOnly: true };
 
-    if (isStaffDoor(map.grid, r, c)) return { open: () => (signInfo = STAFF_ONLY) };
+    if (isStaffDoor(map.grid, r, c))
+      return { open: () => (signInfo = STAFF_ONLY) };
 
     if (isSign(map.grid, r, c)) {
       const record = signAt(WORLD, mapId, { r, c });
@@ -541,7 +613,8 @@
   }
 
   function onCellClick(r, c) {
-    if (crossing || encounter || keeper || talking || signInfo || exhibit) return;
+    if (crossing || encounter || keeper || talking || signInfo || exhibit)
+      return;
     // A fresh click overrides an in-flight walk, so the new target is honoured from the
     // current tile instead of queueing behind the old path.
     if (moving) {
@@ -604,56 +677,118 @@
 
 <div
   class="stage"
-  class:interior={interior}
+  class:interior
   bind:this={stageEl}
   tabindex="-1"
   role="application"
   aria-label="Zoo overworld. Walk with the arrow keys or WASD, or press Tab to move between characters and Enter to talk to them."
 >
-  <div class="board area-{mapId}" class:interior class:smooth={!reduceMotion && !snap}
-    style="--step:{STEP_MS}ms; --water-shore:{shoreFill}; width:{map.cols * TILE}px; height:{map.rows * TILE}px;
-      transform: translate({tx}px, {ty}px);">
+  <div
+    class="board area-{mapId}"
+    class:interior
+    class:smooth={!reduceMotion && !snap}
+    style="--step:{STEP_MS}ms; --water-shore:{shoreFill}; width:{map.cols *
+      TILE}px; height:{map.rows * TILE}px;
+      transform: translate({tx}px, {ty}px);"
+  >
     {#each map.grid as row, r}
       {#each row as code, c}
         {@const t = TILES[code] ?? TILES[CH.PATH]}
-        {@const shore = t.cls === 'water' ? shoreFillByTile.get(`${r},${c}`) : null}
+        {@const shore =
+          t.cls === 'water' ? shoreFillByTile.get(`${r},${c}`) : null}
         <button
           class="cell {t.cls}{interior ? ' ' + wallEdge(r, c) : ''}"
-          style="left:{c * TILE}px; top:{r * TILE}px; width:{TILE}px; height:{TILE}px;
-            background-position:{-c * TILE}px {-r * TILE}px;{shore ? ` --water-shore:${shore};` : ''}"
+          style="left:{c * TILE}px; top:{r *
+            TILE}px; width:{TILE}px; height:{TILE}px;
+            background-position:{-c * TILE}px {-r * TILE}px;{shore
+            ? ` --water-shore:${shore};`
+            : ''}"
           onclick={() => onCellClick(r, c)}
           tabindex="-1"
           aria-hidden="true"
         >
-          {#if t.icon}<span class="glyph"><Icon name={t.icon === 'tree' && mapId === 'polar' ? 'tree-snow' : t.icon} /></span>{/if}
-          {#if t.cls === 'ground' && !interior && hasTuft(r, c)}<GrassTuft dry={mapId === 'savanna'} snow={mapId === 'polar'} />{/if}
+          {#if t.icon}<span class="glyph">
+              <Icon
+                name={t.icon === 'tree' && mapId === 'polar'
+                  ? 'tree-snow'
+                  : t.icon}
+              />
+            </span>{/if}
+          {#if t.cls === 'ground' && !interior && hasTuft(r, c)}<GrassTuft
+              dry={mapId === 'savanna'}
+              snow={mapId === 'polar'}
+            />{/if}
         </button>
       {/each}
     {/each}
 
     {#if waterTiles.length}
-      <svg class="water-layer" width={map.cols * TILE} height={map.rows * TILE}
-        viewBox="0 0 {map.cols * TILE} {map.rows * TILE}" aria-hidden="true">
+      <svg
+        class="water-layer"
+        width={map.cols * TILE}
+        height={map.rows * TILE}
+        viewBox="0 0 {map.cols * TILE} {map.rows * TILE}"
+        aria-hidden="true"
+      >
         <defs>
-          <filter id="water-noise-{mapId}" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.026 0.011"
-              numOctaves="2" seed="11" result="n" />
-            <feColorMatrix in="n" type="matrix"
-              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.5 0 0 0 -0.26" />
+          <filter
+            id="water-noise-{mapId}"
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.026 0.011"
+              numOctaves="2"
+              seed="11"
+              result="n"
+            />
+            <feColorMatrix
+              in="n"
+              type="matrix"
+              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.5 0 0 0 -0.26"
+            />
           </filter>
-          <filter id="water-blob-{mapId}" x="-20%" y="-20%" width="140%" height="140%">
+          <filter
+            id="water-blob-{mapId}"
+            x="-20%"
+            y="-20%"
+            width="140%"
+            height="140%"
+          >
             <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b" />
-            <feColorMatrix in="b" type="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -4.5" result="g" />
-            <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2"
-              seed={blobSeed} result="t" />
-            <feDisplacementMap in="g" in2="t" scale="20"
-              xChannelSelector="R" yChannelSelector="G" />
+            <feColorMatrix
+              in="b"
+              type="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -4.5"
+              result="g"
+            />
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.022"
+              numOctaves="2"
+              seed={blobSeed}
+              result="t"
+            />
+            <feDisplacementMap
+              in="g"
+              in2="t"
+              scale="20"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
           </filter>
           <mask id="water-mask-{mapId}">
             <g filter="url(#water-blob-{mapId})" fill="white">
               {#each waterTiles as w (w.r + ':' + w.c)}
-                <rect x={w.c * TILE} y={w.r * TILE} width={TILE} height={TILE} />
+                <rect
+                  x={w.c * TILE}
+                  y={w.r * TILE}
+                  width={TILE}
+                  height={TILE}
+                />
               {/each}
             </g>
           </mask>
@@ -666,63 +801,259 @@
     {/if}
 
     {#if enclosurePens.length}
-      <svg class="enclosure-layer" width={map.cols * TILE} height={map.rows * TILE}
-        viewBox="0 0 {map.cols * TILE} {map.rows * TILE}" aria-hidden="true">
+      <svg
+        class="enclosure-layer"
+        width={map.cols * TILE}
+        height={map.rows * TILE}
+        viewBox="0 0 {map.cols * TILE} {map.rows * TILE}"
+        aria-hidden="true"
+      >
         <defs>
           <filter id="pen-grass-{mapId}" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.03 0.04" numOctaves="2" seed="4" result="n" />
-            <feColorMatrix in="n" type="matrix"
-              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.4 0 0 0 -0.2" />
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.03 0.04"
+              numOctaves="2"
+              seed="4"
+              result="n"
+            />
+            <feColorMatrix
+              in="n"
+              type="matrix"
+              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.4 0 0 0 -0.2"
+            />
           </filter>
         </defs>
         {#each enclosurePens as p (p.animal)}
-          <rect x={p.x} y={p.y} width={p.w} height={p.h} filter="url(#pen-grass-{mapId})" />
+          <rect
+            x={p.x}
+            y={p.y}
+            width={p.w}
+            height={p.h}
+            filter="url(#pen-grass-{mapId})"
+          />
           {@const fx = p.x + TILE / 2}
           {@const fy = p.y + TILE / 2}
           {@const fw = p.w - TILE}
           {@const fh = p.h - TILE}
-          <rect x={fx} y={fy} width={fw} height={fh} rx="12" fill="none"
-            stroke="#5a4634" stroke-width="22" stroke-dasharray="9 47" />
-          <rect x={fx} y={fy} width={fw} height={fh} rx="12" fill="none"
-            stroke="#8a6a44" stroke-width="11" />
-          <rect x={fx} y={fy} width={fw} height={fh} rx="12" fill="none"
-            stroke="#a9844f" stroke-width="3" />
+          <rect
+            x={fx}
+            y={fy}
+            width={fw}
+            height={fh}
+            rx="12"
+            fill="none"
+            stroke="#5a4634"
+            stroke-width="22"
+            stroke-dasharray="9 47"
+          />
+          <rect
+            x={fx}
+            y={fy}
+            width={fw}
+            height={fh}
+            rx="12"
+            fill="none"
+            stroke="#8a6a44"
+            stroke-width="11"
+          />
+          <rect
+            x={fx}
+            y={fy}
+            width={fw}
+            height={fh}
+            rx="12"
+            fill="none"
+            stroke="#a9844f"
+            stroke-width="3"
+          />
         {/each}
       </svg>
     {/if}
 
     {#each buildingsOnMap as b (b.label)}
-      <div class="building" style="left:{b.x}px; top:{b.y}px; width:{b.w}px; height:{b.h}px;" aria-hidden="true">
+      <div
+        class="building"
+        style="left:{b.x}px; top:{b.y}px; width:{b.w}px; height:{b.h}px;"
+        aria-hidden="true"
+      >
         <svg class="facade" viewBox="0 0 {b.w} {b.h}" width={b.w} height={b.h}>
           {#if b.style === 'ranger'}
-            <rect x="6" y="44" width={b.w - 12} height={b.h - 44} fill="#e8dcc0" stroke="#7a6a4a" stroke-width="3" />
+            <rect
+              x="6"
+              y="44"
+              width={b.w - 12}
+              height={b.h - 44}
+              fill="#e8dcc0"
+              stroke="#7a6a4a"
+              stroke-width="3"
+            />
             {#each b.plankYs as py}
-              <line x1="8" y1={py} x2={b.w - 8} y2={py} stroke="#cdbd99" stroke-width="1.5" />
+              <line
+                x1="8"
+                y1={py}
+                x2={b.w - 8}
+                y2={py}
+                stroke="#cdbd99"
+                stroke-width="1.5"
+              />
             {/each}
-            <polygon points="0,50 {b.w},50 {b.w - 24},8 24,8" fill="#2f6b3f" stroke="#1d4528" stroke-width="3" stroke-linejoin="round" />
-            <rect x="26" y="11" width={b.w - 52} height="5" rx="2" fill="rgba(255,255,255,0.22)" />
+            <polygon
+              points="0,50 {b.w},50 {b.w - 24},8 24,8"
+              fill="#2f6b3f"
+              stroke="#1d4528"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <rect
+              x="26"
+              y="11"
+              width={b.w - 52}
+              height="5"
+              rx="2"
+              fill="rgba(255,255,255,0.22)"
+            />
             {#each b.winXs as wx}
-              <rect x={wx} y={b.winY} width={b.winW} height={b.winH} rx="3" fill="#bfe0ea" stroke="#5a4a30" stroke-width="3" />
-              <line x1={wx + b.winW / 2} y1={b.winY} x2={wx + b.winW / 2} y2={b.winY + b.winH} stroke="#5a4a30" stroke-width="2" />
-              <line x1={wx} y1={b.winY + b.winH / 3} x2={wx + b.winW} y2={b.winY + b.winH / 3} stroke="#5a4a30" stroke-width="2" />
-              <line x1={wx} y1={b.winY + (b.winH * 2) / 3} x2={wx + b.winW} y2={b.winY + (b.winH * 2) / 3} stroke="#5a4a30" stroke-width="2" />
+              <rect
+                x={wx}
+                y={b.winY}
+                width={b.winW}
+                height={b.winH}
+                rx="3"
+                fill="#bfe0ea"
+                stroke="#5a4a30"
+                stroke-width="3"
+              />
+              <line
+                x1={wx + b.winW / 2}
+                y1={b.winY}
+                x2={wx + b.winW / 2}
+                y2={b.winY + b.winH}
+                stroke="#5a4a30"
+                stroke-width="2"
+              />
+              <line
+                x1={wx}
+                y1={b.winY + b.winH / 3}
+                x2={wx + b.winW}
+                y2={b.winY + b.winH / 3}
+                stroke="#5a4a30"
+                stroke-width="2"
+              />
+              <line
+                x1={wx}
+                y1={b.winY + (b.winH * 2) / 3}
+                x2={wx + b.winW}
+                y2={b.winY + (b.winH * 2) / 3}
+                stroke="#5a4a30"
+                stroke-width="2"
+              />
             {/each}
-            <rect x={b.doorX + 5} y={b.doorY - 8} width={TILE - 10} height={TILE + 8} rx="5" fill="#4a3a26" />
-            <rect x={b.doorX + 11} y={b.doorY - 2} width={TILE - 22} height={TILE + 2} rx="3" fill="#8a7048" />
-            <circle cx={b.doorX + TILE - 17} cy={b.doorY + TILE / 2} r="3.2" fill="#f5d65b" />
+            <rect
+              x={b.doorX + 5}
+              y={b.doorY - 8}
+              width={TILE - 10}
+              height={TILE + 8}
+              rx="5"
+              fill="#4a3a26"
+            />
+            <rect
+              x={b.doorX + 11}
+              y={b.doorY - 2}
+              width={TILE - 22}
+              height={TILE + 2}
+              rx="3"
+              fill="#8a7048"
+            />
+            <circle
+              cx={b.doorX + TILE - 17}
+              cy={b.doorY + TILE / 2}
+              r="3.2"
+              fill="#f5d65b"
+            />
           {:else}
-            <rect x="6" y="44" width={b.w - 12} height={b.h - 44} fill="#dcc6a2" stroke="#8a6a44" stroke-width="3" />
-            <polygon points="0,50 {b.w},50 {b.w - 24},8 24,8" fill="#7a4d30" stroke="#543824" stroke-width="3" stroke-linejoin="round" />
-            <rect x="26" y="11" width={b.w - 52} height="5" rx="2" fill="rgba(255,255,255,0.18)" />
+            <rect
+              x="6"
+              y="44"
+              width={b.w - 12}
+              height={b.h - 44}
+              fill="#dcc6a2"
+              stroke="#8a6a44"
+              stroke-width="3"
+            />
+            <polygon
+              points="0,50 {b.w},50 {b.w - 24},8 24,8"
+              fill="#7a4d30"
+              stroke="#543824"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <rect
+              x="26"
+              y="11"
+              width={b.w - 52}
+              height="5"
+              rx="2"
+              fill="rgba(255,255,255,0.18)"
+            />
             {#each b.winXs as wx}
-              <rect x={wx} y={b.winY} width={b.winW} height={b.winH} rx="3" fill="#bfe0ea" stroke="#6f4630" stroke-width="3" />
-              <line x1={wx + b.winW / 2} y1={b.winY} x2={wx + b.winW / 2} y2={b.winY + b.winH} stroke="#6f4630" stroke-width="2" />
-              <line x1={wx} y1={b.winY + b.winH / 3} x2={wx + b.winW} y2={b.winY + b.winH / 3} stroke="#6f4630" stroke-width="2" />
-              <line x1={wx} y1={b.winY + (b.winH * 2) / 3} x2={wx + b.winW} y2={b.winY + (b.winH * 2) / 3} stroke="#6f4630" stroke-width="2" />
+              <rect
+                x={wx}
+                y={b.winY}
+                width={b.winW}
+                height={b.winH}
+                rx="3"
+                fill="#bfe0ea"
+                stroke="#6f4630"
+                stroke-width="3"
+              />
+              <line
+                x1={wx + b.winW / 2}
+                y1={b.winY}
+                x2={wx + b.winW / 2}
+                y2={b.winY + b.winH}
+                stroke="#6f4630"
+                stroke-width="2"
+              />
+              <line
+                x1={wx}
+                y1={b.winY + b.winH / 3}
+                x2={wx + b.winW}
+                y2={b.winY + b.winH / 3}
+                stroke="#6f4630"
+                stroke-width="2"
+              />
+              <line
+                x1={wx}
+                y1={b.winY + (b.winH * 2) / 3}
+                x2={wx + b.winW}
+                y2={b.winY + (b.winH * 2) / 3}
+                stroke="#6f4630"
+                stroke-width="2"
+              />
             {/each}
-            <rect x={b.doorX + 5} y={b.doorY - 8} width={TILE - 10} height={TILE + 8} rx="5" fill="#5a3a22" />
-            <rect x={b.doorX + 11} y={b.doorY - 2} width={TILE - 22} height={TILE + 2} rx="3" fill="#a06a3a" />
-            <circle cx={b.doorX + TILE - 17} cy={b.doorY + TILE / 2} r="3.2" fill="#f5d65b" />
+            <rect
+              x={b.doorX + 5}
+              y={b.doorY - 8}
+              width={TILE - 10}
+              height={TILE + 8}
+              rx="5"
+              fill="#5a3a22"
+            />
+            <rect
+              x={b.doorX + 11}
+              y={b.doorY - 2}
+              width={TILE - 22}
+              height={TILE + 2}
+              rx="3"
+              fill="#a06a3a"
+            />
+            <circle
+              cx={b.doorX + TILE - 17}
+              cy={b.doorY + TILE / 2}
+              r="3.2"
+              fill="#f5d65b"
+            />
           {/if}
         </svg>
       </div>
@@ -745,38 +1076,53 @@
     {/if}
 
     {#each keepersOnMap as e (e.animal)}
-      <button class="sprite keeper-sprite"
+      <button
+        class="sprite keeper-sprite"
         style="width:{TILE}px; height:{TILE}px;
-          transform: translate3d({e.keeper.c * TILE}px, {e.keeper.r * TILE}px, 0);"
+          transform: translate3d({e.keeper.c * TILE}px, {e.keeper.r *
+          TILE}px, 0);"
         onclick={() => onCellClick(e.keeper.r, e.keeper.c)}
-        aria-label={`Talk to the ${ANIMALS[e.animal].name} keeper`}>
+        aria-label={`Talk to the ${ANIMALS[e.animal].name} keeper`}
+      >
         <Keeper {...KEEPERS[e.animal]} />
       </button>
     {/each}
 
     {#each critters as cr (cr.id)}
-      <div class="sprite critter" class:smooth={!reduceMotion}
+      <div
+        class="sprite critter"
+        class:smooth={!reduceMotion}
         style="width:{TILE}px; height:{TILE}px; --cw:{cr.glideMs}ms;
           transform: translate3d({cr.c * TILE}px, {cr.r * TILE}px, 0);"
-        aria-hidden="true">
+        aria-hidden="true"
+      >
         <Animal kind={cr.animal} flip={cr.facing === 'left'} />
       </div>
     {/each}
 
     {#each patrons as p (p.id)}
-      <button class="sprite patron-sprite" class:smooth={!reduceMotion}
+      <button
+        class="sprite patron-sprite"
+        class:smooth={!reduceMotion}
         style="width:{TILE}px; height:{TILE}px; --pw:{p.glideMs}ms;
           transform: translate3d({p.c * TILE}px, {p.r * TILE}px, 0);"
         onclick={() => onCellClick(p.r, p.c)}
-        aria-label={`Talk to ${p.name}`}>
-        {#if p.sprite === 'keeper'}<Keeper {...p.look} />{:else}<Patron {...p.look} />{/if}
+        aria-label={`Talk to ${p.name}`}
+      >
+        {#if p.sprite === 'keeper'}<Keeper {...p.look} />{:else}<Patron
+            {...p.look}
+          />{/if}
       </button>
     {/each}
 
-    <div class="avatar" class:smooth={!reduceMotion && !snap}
-      style="--step:{STEP_MS}ms; --cycle:{STEP_MS * 2}ms; width:{TILE}px; height:{TILE}px;
+    <div
+      class="avatar"
+      class:smooth={!reduceMotion && !snap}
+      style="--step:{STEP_MS}ms; --cycle:{STEP_MS *
+        2}ms; width:{TILE}px; height:{TILE}px;
         transform: translate3d({pos.c * TILE}px, {pos.r * TILE}px, 0);"
-      aria-hidden="true">
+      aria-hidden="true"
+    >
       <Explorer {facing} {walking} />
     </div>
   </div>
@@ -785,7 +1131,12 @@
     <p class="hint"><strong>{MAP_LABELS[mapId] ?? mapId}</strong></p>
   </div>
 
-  <div class="fade" class:on={fading} style="--fade:{FADE_MS}ms;" aria-hidden="true"></div>
+  <div
+    class="fade"
+    class:on={fading}
+    style="--fade:{FADE_MS}ms;"
+    aria-hidden="true"
+  ></div>
 
   <p class="sr-status" aria-live="polite">{status}</p>
 </div>
@@ -795,7 +1146,11 @@
 {/if}
 
 {#if keeper}
-  <KeeperOverlay animal={keeper} collected={collected.includes(keeper.id)} onResolve={resolveKeeper} />
+  <KeeperOverlay
+    animal={keeper}
+    collected={collected.includes(keeper.id)}
+    onResolve={resolveKeeper}
+  />
 {/if}
 
 {#if talking}
@@ -819,7 +1174,11 @@
 {/if}
 
 {#if exhibit}
-  <ExhibitOverlay animal={exhibit.animal} display={exhibit.display} onResolve={resolveExhibit} />
+  <ExhibitOverlay
+    animal={exhibit.animal}
+    display={exhibit.display}
+    onResolve={resolveExhibit}
+  />
 {/if}
 
 <style>
@@ -875,12 +1234,23 @@
       var(--ground-field);
     background-size: 150px 120px;
   }
-  .cell.grass { background: var(--tall-grass); }
-  .cell.grass .glyph { color: #5f7a3e; }
-  .board.area-polar .cell.grass .glyph { color: #8f8259; }
-  .cell.path { background: var(--path); }
+  .cell.grass {
+    background: var(--tall-grass);
+  }
+  .cell.grass .glyph {
+    color: #5f7a3e;
+  }
+  .board.area-polar .cell.grass .glyph {
+    color: #8f8259;
+  }
+  .cell.path {
+    background: var(--path);
+  }
   /* The cell shows the shore colour; .water-layer paints the blue water over it. */
-  .cell.water { background: var(--water-shore, var(--zoo-water)); cursor: not-allowed; }
+  .cell.water {
+    background: var(--water-shore, var(--zoo-water));
+    cursor: not-allowed;
+  }
   .water-layer {
     position: absolute;
     top: 0;
@@ -888,9 +1258,15 @@
     z-index: 0;
     pointer-events: none;
   }
-  .cell.hedge { background: var(--zoo-hedge); cursor: not-allowed; }
+  .cell.hedge {
+    background: var(--zoo-hedge);
+    cursor: not-allowed;
+  }
   .cell.pen,
-  .cell.fence { background: var(--pen-floor); cursor: not-allowed; }
+  .cell.fence {
+    background: var(--pen-floor);
+    cursor: not-allowed;
+  }
   .enclosure-layer {
     position: absolute;
     top: 0;
@@ -908,29 +1284,83 @@
     inset: 0;
     display: block;
   }
-  .cell.keeper { background: var(--ground-earth); }
-  .cell.building { background: var(--ground-field); cursor: not-allowed; }
-  .cell.door { background: var(--ground-field); }
-  .cell.staff-door { background: var(--building-wall); cursor: pointer; }
-  .cell.desk { background: var(--desk-fill); cursor: not-allowed; }
-  .cell.shelf { background: var(--shelf-fill); cursor: not-allowed; }
-  .cell.sign { background: var(--ground-field); cursor: pointer; }
-  .cell.prop { cursor: default; }
-  .cell.display { background: var(--ground-field); cursor: pointer; }
-  .cell.void { background: transparent; box-shadow: none; cursor: default; }
+  .cell.keeper {
+    background: var(--ground-earth);
+  }
+  .cell.building {
+    background: var(--ground-field);
+    cursor: not-allowed;
+  }
+  .cell.door {
+    background: var(--ground-field);
+  }
+  .cell.staff-door {
+    background: var(--building-wall);
+    cursor: pointer;
+  }
+  .cell.desk {
+    background: var(--desk-fill);
+    cursor: not-allowed;
+  }
+  .cell.shelf {
+    background: var(--shelf-fill);
+    cursor: not-allowed;
+  }
+  .cell.sign {
+    background: var(--ground-field);
+    cursor: pointer;
+  }
+  .cell.prop {
+    cursor: default;
+  }
+  .cell.display {
+    background: var(--ground-field);
+    cursor: pointer;
+  }
+  .cell.void {
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+  }
 
-  .stage.interior { background: #2e2620; }
+  .stage.interior {
+    background: #2e2620;
+  }
 
   /* Interior walls: a band on the outer edge of the floor tiles that face the void. Every
      interior uses the same eight edges; only --wall changes. */
-  .we-top { box-shadow: inset 0 14px 0 var(--wall); }
-  .we-bottom { box-shadow: inset 0 -14px 0 var(--wall); }
-  .we-left { box-shadow: inset 14px 0 0 var(--wall); }
-  .we-right { box-shadow: inset -14px 0 0 var(--wall); }
-  .we-tl { box-shadow: inset 0 14px 0 var(--wall), inset 14px 0 0 var(--wall); }
-  .we-tr { box-shadow: inset 0 14px 0 var(--wall), inset -14px 0 0 var(--wall); }
-  .we-bl { box-shadow: inset 0 -14px 0 var(--wall), inset 14px 0 0 var(--wall); }
-  .we-br { box-shadow: inset 0 -14px 0 var(--wall), inset -14px 0 0 var(--wall); }
+  .we-top {
+    box-shadow: inset 0 14px 0 var(--wall);
+  }
+  .we-bottom {
+    box-shadow: inset 0 -14px 0 var(--wall);
+  }
+  .we-left {
+    box-shadow: inset 14px 0 0 var(--wall);
+  }
+  .we-right {
+    box-shadow: inset -14px 0 0 var(--wall);
+  }
+  .we-tl {
+    box-shadow:
+      inset 0 14px 0 var(--wall),
+      inset 14px 0 0 var(--wall);
+  }
+  .we-tr {
+    box-shadow:
+      inset 0 14px 0 var(--wall),
+      inset -14px 0 0 var(--wall);
+  }
+  .we-bl {
+    box-shadow:
+      inset 0 -14px 0 var(--wall),
+      inset 14px 0 0 var(--wall);
+  }
+  .we-br {
+    box-shadow:
+      inset 0 -14px 0 var(--wall),
+      inset -14px 0 0 var(--wall);
+  }
 
   /* Every interior is the same plank floor; only the wall and door line change. */
   .board.interior {
@@ -950,7 +1380,11 @@
   .board.interior .cell.rack,
   .board.interior .cell.display {
     background:
-      repeating-linear-gradient(0deg, var(--plank) 0 26px, var(--plank-seam) 26px 28px),
+      repeating-linear-gradient(
+        0deg,
+        var(--plank) 0 26px,
+        var(--plank-seam) 26px 28px
+      ),
       var(--plank);
     background-size: auto;
     box-shadow: none;
@@ -962,7 +1396,9 @@
     box-shadow: inset 0 0 0 2px var(--door-line);
   }
   .board.interior .cell.door .glyph,
-  .board.interior .cell.staff-door .glyph { display: none; }
+  .board.interior .cell.staff-door .glyph {
+    display: none;
+  }
 
   /* Gift-shop fittings — the only interior with furniture. */
   .board.area-centre .cell.desk {
@@ -993,16 +1429,28 @@
       radial-gradient(7px 7px at 78% 60%, #5aa86a, transparent 60%),
       linear-gradient(#c39a5e, #a87c3c);
     background-size: auto;
-    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.15), inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+    box-shadow:
+      inset 0 3px 0 rgba(255, 255, 255, 0.15),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.2);
   }
 
   .cell.connector {
     background: var(--ground-earth);
     box-shadow: inset 0 0 0 2px rgba(194, 118, 47, 0.6);
   }
-  .glyph { pointer-events: none; display: grid; place-items: center; }
-  .glyph :global(svg) { width: 36px; height: 36px; }
-  .cell.hedge .glyph :global(svg) { width: 54px; height: 54px; }
+  .glyph {
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+  }
+  .glyph :global(svg) {
+    width: 36px;
+    height: 36px;
+  }
+  .cell.hedge .glyph :global(svg) {
+    width: 54px;
+    height: 54px;
+  }
 
   .sprite {
     position: absolute;
@@ -1012,8 +1460,12 @@
     place-items: center;
     pointer-events: none;
   }
-  .critter { z-index: 1; }
-  .critter.smooth { transition: transform var(--cw, 600ms) linear; }
+  .critter {
+    z-index: 1;
+  }
+  .critter.smooth {
+    transition: transform var(--cw, 600ms) linear;
+  }
 
   .keeper-sprite,
   .patron-sprite {
@@ -1026,14 +1478,20 @@
     cursor: pointer;
   }
   .keeper-sprite:focus,
-  .patron-sprite:focus { outline: none; }
+  .patron-sprite:focus {
+    outline: none;
+  }
   .keeper-sprite:focus-visible,
   .patron-sprite:focus-visible {
     outline: none;
     border-radius: 8px;
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--zoo-accent-deep);
+    box-shadow:
+      0 0 0 3px #fff,
+      0 0 0 6px var(--zoo-accent-deep);
   }
-  .patron-sprite.smooth { transition: transform var(--pw, 380ms) linear; }
+  .patron-sprite.smooth {
+    transition: transform var(--pw, 380ms) linear;
+  }
 
   .toolbar {
     position: absolute;
@@ -1064,7 +1522,9 @@
     pointer-events: none;
     transition: opacity var(--fade, 200ms) ease;
   }
-  .fade.on { opacity: 1; }
+  .fade.on {
+    opacity: 1;
+  }
 
   .avatar {
     position: absolute;
@@ -1077,7 +1537,9 @@
     pointer-events: none;
     will-change: transform;
   }
-  .avatar.smooth { transition: transform var(--step, 130ms) linear; }
+  .avatar.smooth {
+    transition: transform var(--step, 130ms) linear;
+  }
 
   .sr-status {
     position: absolute;

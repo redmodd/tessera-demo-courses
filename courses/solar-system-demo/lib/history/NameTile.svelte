@@ -17,7 +17,10 @@
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(122, 162, 255, 0.18);
     border-radius: 12px;
-    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    transition:
+      border-color 0.2s,
+      transform 0.2s,
+      background 0.2s;
   }
   .tile:hover {
     border-color: var(--planet-accent);

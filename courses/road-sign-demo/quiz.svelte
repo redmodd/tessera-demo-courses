@@ -1,7 +1,16 @@
 <script>
   import { onDestroy, tick, untrack } from 'svelte';
-  import { useQuiz, useNavigation, usePersistence, useCourse } from 'tessera-learn';
-  import { generateRounds, setRounds, SIGNS_BY_ID } from './components/road-signs.js';
+  import {
+    useQuiz,
+    useNavigation,
+    usePersistence,
+    useCourse,
+  } from 'tessera-learn';
+  import {
+    generateRounds,
+    setRounds,
+    SIGNS_BY_ID,
+  } from './components/road-signs.js';
   import CountdownRing from './components/CountdownRing.svelte';
   import Leaderboard from './components/Leaderboard.svelte';
   import Confetti from './components/Confetti.svelte';
@@ -43,7 +52,9 @@
   const remainingMs = $derived(Math.max(0, totalRoundMs - elapsedMs));
   const totalQuestions = $derived(quiz.questions.length);
   const currentQuestion = $derived(quiz.questions[currentIndex]);
-  const correctCount = $derived(quiz.questions.reduce((s, q) => s + (q.correct ? 1 : 0), 0));
+  const correctCount = $derived(
+    quiz.questions.reduce((s, q) => s + (q.correct ? 1 : 0), 0),
+  );
   const passed = $derived(quiz.score >= quiz.passingScore);
   const moduleComplete = $derived(quiz.bestScore >= quiz.passingScore);
 
@@ -119,7 +130,8 @@
     const elapsed = performance.now() - roundStartedAt;
     const isCorrect = answer === round.target.id;
     const pts = isCorrect ? Math.max(100, Math.round(1000 - elapsed / 15)) : 0;
-    const streakBonus = isCorrect && streak >= 2 ? Math.min(streak * 25, 250) : 0;
+    const streakBonus =
+      isCorrect && streak >= 2 ? Math.min(streak * 25, 250) : 0;
     const total = pts + streakBonus;
 
     totalPoints += total;
@@ -213,31 +225,49 @@
   }
 </script>
 
-<div bind:this={host} class="game-shell" class:submitted={quiz.state === 'submitted'} role="region" aria-label="Road Sign Match game">
+<div
+  bind:this={host}
+  class="game-shell"
+  class:submitted={quiz.state === 'submitted'}
+  role="region"
+  aria-label="Road Sign Match game"
+>
   <h1 class="sr-only">Road Sign Match</h1>
   {#if quiz.state === 'answering' && round}
     <header class="game-header">
       <div class="header-left">
-        <span class="round-pill">Round {currentIndex + 1} / {totalQuestions}</span>
+        <span class="round-pill">
+          Round {currentIndex + 1} / {totalQuestions}
+        </span>
         <span class="tier-pill tier-{round.tier}">Tier {round.tier + 1}</span>
       </div>
       <div class="header-center">
-        <CountdownRing remainingMs={dwelling ? totalRoundMs : remainingMs} totalMs={totalRoundMs} />
+        <CountdownRing
+          remainingMs={dwelling ? totalRoundMs : remainingMs}
+          totalMs={totalRoundMs}
+        />
       </div>
       <div class="header-right">
         <div class="points-tally">
-          <span class="points-num" aria-hidden="true">{totalPoints.toLocaleString()}</span>
+          <span class="points-num" aria-hidden="true">
+            {totalPoints.toLocaleString()}
+          </span>
           <span class="points-label" aria-hidden="true">pts</span>
           <span class="sr-only" aria-live="polite" aria-atomic="true">
             {totalPoints.toLocaleString()} points
           </span>
         </div>
         {#if streak >= 2}
-          <span class="streak-pill" aria-label={`Streak bonus: ${streak} in a row`}>
+          <span
+            class="streak-pill"
+            aria-label={`Streak bonus: ${streak} in a row`}
+          >
             <span aria-hidden="true">🔥 {streak}</span>
           </span>
         {/if}
-        <button class="quit-link" type="button" onclick={quitToStart}>Quit to start</button>
+        <button class="quit-link" type="button" onclick={quitToStart}>
+          Quit to start
+        </button>
       </div>
     </header>
 
@@ -253,16 +283,28 @@
     </div>
 
     <Confetti trigger={confettiToken} />
-    <div class="sr-only" aria-live="polite" aria-atomic="true">{timeAnnouncement}</div>
+    <div class="sr-only" aria-live="polite" aria-atomic="true">
+      {timeAnnouncement}
+    </div>
   {:else if quiz.state === 'submitted'}
-    <div class="results" class:results-passed={passed} class:results-failed={!passed}>
-      <p class="results-eyebrow" class:complete={moduleComplete}>{moduleComplete ? 'Module complete' : 'Try again'}</p>
-      <h2 class="results-title">{passed ? 'You passed!' : 'Not quite. Give it another go.'}</h2>
+    <div
+      class="results"
+      class:results-passed={passed}
+      class:results-failed={!passed}
+    >
+      <p class="results-eyebrow" class:complete={moduleComplete}>
+        {moduleComplete ? 'Module complete' : 'Try again'}
+      </p>
+      <h2 class="results-title">
+        {passed ? 'You passed!' : 'Not quite. Give it another go.'}
+      </h2>
       <div class="score-row">
         <div class="score-block">
           <span class="score-num">{quiz.score}%</span>
           {#if !quiz.restored}
-            <span class="score-cap">{correctCount} of {totalQuestions} correct</span>
+            <span class="score-cap">
+              {correctCount} of {totalQuestions} correct
+            </span>
           {/if}
         </div>
         {#if !quiz.restored}
@@ -282,20 +324,54 @@
       <Leaderboard {entries} />
 
       <div class="results-actions">
-        <button class="rs-btn rs-btn--start" type="button" onclick={handleRetry}>Play again</button>
-        <button class="rs-btn rs-btn--neutral" type="button" onclick={quitToStart}>Back to start</button>
+        <button
+          class="rs-btn rs-btn--start"
+          type="button"
+          onclick={handleRetry}
+        >
+          Play again
+        </button>
+        <button
+          class="rs-btn rs-btn--neutral"
+          type="button"
+          onclick={quitToStart}
+        >
+          Back to start
+        </button>
         {#if course.canExit}
-          <button class="rs-btn rs-btn--neutral" type="button" onclick={() => confirmExit.showModal()}>Exit course</button>
+          <button
+            class="rs-btn rs-btn--neutral"
+            type="button"
+            onclick={() => confirmExit.showModal()}
+          >
+            Exit course
+          </button>
         {/if}
       </div>
 
       {#if course.canExit}
-        <dialog bind:this={confirmExit} class="exit-dialog" aria-labelledby="exit-title">
+        <dialog
+          bind:this={confirmExit}
+          class="exit-dialog"
+          aria-labelledby="exit-title"
+        >
           <h2 id="exit-title">Exit the course?</h2>
           <p>Your progress will be saved.</p>
           <div class="results-actions">
-            <button class="rs-btn rs-btn--neutral" type="button" onclick={() => confirmExit.close()}>Cancel</button>
-            <button class="rs-btn rs-btn--start" type="button" onclick={() => course.exit()}>Exit course</button>
+            <button
+              class="rs-btn rs-btn--neutral"
+              type="button"
+              onclick={() => confirmExit.close()}
+            >
+              Cancel
+            </button>
+            <button
+              class="rs-btn rs-btn--start"
+              type="button"
+              onclick={() => course.exit()}
+            >
+              Exit course
+            </button>
           </div>
         </dialog>
       {/if}
@@ -330,30 +406,54 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     margin-bottom: 1rem;
   }
-  .header-left, .header-right {
+  .header-left,
+  .header-right {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
-  .header-right { justify-content: flex-end; }
-  .round-pill, .tier-pill, .streak-pill {
+  .header-right {
+    justify-content: flex-end;
+  }
+  .round-pill,
+  .tier-pill,
+  .streak-pill {
     font-size: 0.8rem;
     font-weight: 600;
     padding: 0.25rem 0.6rem;
     border-radius: 999px;
     background: rgba(0, 0, 0, 0.05);
   }
-  .tier-0 { background: #dcfce7; color: #166534; }
-  .tier-1 { background: #fef3c7; color: #92400e; }
-  .tier-2 { background: #fee2e2; color: #991b1b; }
-  .streak-pill { background: #fef3c7; color: #b45309; }
+  .tier-0 {
+    background: #dcfce7;
+    color: #166534;
+  }
+  .tier-1 {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .tier-2 {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .streak-pill {
+    background: #fef3c7;
+    color: #b45309;
+  }
   .points-tally {
     text-align: right;
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }
-  .points-num { display: block; font-size: 1.6rem; font-weight: 700; }
-  .points-label { font-size: 0.75rem; color: #6b7280; }
+  .points-num {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .points-label {
+    font-size: 0.75rem;
+    color: #6b7280;
+  }
   .quit-link {
     background: none;
     border: none;
@@ -363,28 +463,55 @@
     text-decoration: underline;
     padding: 0.25rem;
   }
-  .quit-link:hover { color: #111; }
+  .quit-link:hover {
+    color: #111;
+  }
   .quit-link:focus-visible {
     outline: 2px solid #2563eb;
     outline-offset: 2px;
     border-radius: 2px;
   }
 
-  .rounds-stack { position: relative; }
-  .round-wrapper { display: none; }
-  .round-wrapper.active { display: block; }
+  .rounds-stack {
+    position: relative;
+  }
+  .round-wrapper {
+    display: none;
+  }
+  .round-wrapper.active {
+    display: block;
+  }
 
-  .flash-correct { animation: flash-correct 600ms ease-out; }
-  .flash-wrong   { animation: flash-wrong   400ms ease-out; }
+  .flash-correct {
+    animation: flash-correct 600ms ease-out;
+  }
+  .flash-wrong {
+    animation: flash-wrong 400ms ease-out;
+  }
   @keyframes flash-correct {
-    0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.0); }
-    30%  { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0.25); }
-    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    0% {
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+    30% {
+      box-shadow: 0 0 0 16px rgba(34, 197, 94, 0.25);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
   }
   @keyframes flash-wrong {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-6px); }
-    40%, 80% { transform: translateX(6px); }
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20%,
+    60% {
+      transform: translateX(-6px);
+    }
+    40%,
+    80% {
+      transform: translateX(6px);
+    }
   }
 
   .points-fly {
@@ -399,9 +526,18 @@
     animation: fly-up 1100ms ease-out forwards;
   }
   @keyframes fly-up {
-    0%   { transform: translate(-50%, 20px); opacity: 0; }
-    20%  { transform: translate(-50%, 0); opacity: 1; }
-    100% { transform: translate(-50%, -40px); opacity: 0; }
+    0% {
+      transform: translate(-50%, 20px);
+      opacity: 0;
+    }
+    20% {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -40px);
+      opacity: 0;
+    }
   }
 
   .results {
@@ -418,7 +554,9 @@
     font-weight: 700;
     color: var(--rs-warning-amber-deep);
   }
-  .results-eyebrow.complete { color: var(--rs-guide-green); }
+  .results-eyebrow.complete {
+    color: var(--rs-guide-green);
+  }
   .results-title {
     margin: 0 0 1.5rem;
     font-size: clamp(2rem, 5vw, 2.75rem);
@@ -426,24 +564,59 @@
     font-weight: 800;
     color: var(--rs-text);
   }
-  .results-passed .results-title { color: var(--rs-guide-green); }
-  .results-failed .results-title { color: var(--rs-warning-amber-deep); }
+  .results-passed .results-title {
+    color: var(--rs-guide-green);
+  }
+  .results-failed .results-title {
+    color: var(--rs-warning-amber-deep);
+  }
   .score-row {
-    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
     margin-bottom: 1.5rem;
   }
-  .score-block { display: flex; flex-direction: column; gap: 0.25rem; }
-  .score-num { font-size: 2.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-  .score-cap { font-size: 0.85rem; color: var(--rs-text-muted); }
-  .results-actions { display: flex; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+  .score-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .score-num {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .score-cap {
+    font-size: 0.85rem;
+    color: var(--rs-text-muted);
+  }
+  .results-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
   .exit-dialog {
     padding: 1.5rem 2rem;
     text-align: center;
   }
-  .exit-dialog h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
-  .exit-dialog p { margin: 0; color: var(--rs-text-muted); }
+  .exit-dialog h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+  }
+  .exit-dialog p {
+    margin: 0;
+    color: var(--rs-text-muted);
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .flash-correct, .flash-wrong, .points-fly { animation: none; }
+    .flash-correct,
+    .flash-wrong,
+    .points-fly {
+      animation: none;
+    }
   }
 </style>

@@ -1,7 +1,14 @@
 <script>
   let { trigger = 0, burst = false } = $props();
 
-  const COLORS = ['#f59e0b', '#dc2626', '#16a34a', '#2563eb', '#facc15', '#ec4899'];
+  const COLORS = [
+    '#f59e0b',
+    '#dc2626',
+    '#16a34a',
+    '#2563eb',
+    '#facc15',
+    '#ec4899',
+  ];
   const pieceCount = $derived(burst ? 80 : 24);
 
   // Re-key by `trigger` so the CSS animation replays each time the parent bumps it.
@@ -68,10 +75,18 @@
     transform-origin: center;
   }
   @keyframes fall {
-    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(400px) rotate(var(--rot)); opacity: 0; }
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(400px) rotate(var(--rot));
+      opacity: 0;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .confetti { display: none; }
+    .confetti {
+      display: none;
+    }
   }
 </style>

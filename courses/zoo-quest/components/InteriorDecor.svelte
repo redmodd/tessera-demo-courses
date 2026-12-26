@@ -69,7 +69,7 @@
     let g = `<ellipse cx="${cx + r * 0.12}" cy="${cy + r * 0.08}" rx="${r}" ry="${r * 0.84}" fill="#9aa3b0"/>`;
     g += `<circle cx="${cx - r * 0.7}" cy="${cy - r * 0.25}" r="${r * 0.46}" fill="#aab2bd"/>`; // ear
     g += `<path d="M${cx - r * 0.78} ${cy} c${-r * 0.15} ${r * 0.45} ${-r * 0.05} ${r * 0.8} ${r * 0.18} ${r}" stroke="#9aa3b0" stroke-width="${r * 0.3}" stroke-linecap="round" fill="none"/>`; // trunk
-      g += `<circle cx="${cx - r * 0.5}" cy="${cy - r * 0.18}" r="${r * 0.12}" fill="#2a2630"/>`;
+    g += `<circle cx="${cx - r * 0.5}" cy="${cy - r * 0.18}" r="${r * 0.12}" fill="#2a2630"/>`;
     return g;
   }
 
@@ -99,7 +99,9 @@
 
   function mapEasel(motif) {
     let g = easelFrame('#cfe3ef');
-    const [fill, stroke] = isPolar(motif) ? ['#f4f9fc', '#a9c6da'] : ['#d8c08a', '#a98a52'];
+    const [fill, stroke] = isPolar(motif)
+      ? ['#f4f9fc', '#a9c6da']
+      : ['#d8c08a', '#a98a52'];
     g += `<g transform="translate(28 18) scale(0.4)"><path d="M0 -18 C10 -18 14 -8 12 0 C16 8 10 18 2 19 C-6 20 -11 12 -8 4 C-14 -4 -8 -18 0 -18 Z" fill="${fill}" stroke="${stroke}" stroke-width="3"/></g>`;
     g += animalGlyph(motif, 28, 18, 6);
     return svgTile(g);
@@ -128,7 +130,8 @@
   }
 
   function bench(span) {
-    const w = span * tile, h = tile;
+    const w = span * tile,
+      h = tile;
     const seatY = h * 0.5;
     let g = `<rect x="4" y="${seatY}" width="${w - 8}" height="8" rx="2" fill="#9a7b50"/>`;
     g += `<rect x="4" y="${seatY - 8}" width="${w - 8}" height="6" rx="2" fill="#ad8a59"/>`;
@@ -138,7 +141,9 @@
   }
 
   function specimenCase(motif) {
-    const t = tile, cx = t / 2, cy = t / 2;
+    const t = tile,
+      cx = t / 2,
+      cy = t / 2;
     let g = `<rect x="9" y="6" width="${t - 18}" height="${t - 16}" rx="4" fill="#2b3540" stroke="#5a4634" stroke-width="3"/>`;
     g += `<rect x="13" y="10" width="${t - 26}" height="${t - 24}" rx="2" fill="#3d4d5a"/>`;
     g += `<path d="M16 6 L22 ${t - 12}" stroke="#cfe0ea" stroke-width="2" opacity="0.35"/>`; // glass glint
@@ -165,8 +170,12 @@
 
   function touchscreen(motif) {
     const t = tile;
-    const sw = t - 18, sh = t - 24;
-    const panelX = 13, panelY = 9, panelW = sw - 8, panelH = sh - 16;
+    const sw = t - 18,
+      sh = t - 24;
+    const panelX = 13,
+      panelY = 9,
+      panelW = sw - 8,
+      panelH = sh - 16;
     const panelMidY = panelY + panelH / 2;
     let g = `<rect x="9" y="5" width="${sw}" height="${sh}" rx="5" fill="#1f2a30" stroke="#566069" stroke-width="3"/>`;
     g += `<rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="2" fill="#9fe0c0" opacity="0.92"/>`;
@@ -178,10 +187,19 @@
   }
 
   function rack(span) {
-    const w = span * tile, h = tile;
-    const colours = ['#5aa86a', '#d05b4a', '#4a78d0', '#e0a93f', '#c060a0', '#5aa86a'];
+    const w = span * tile,
+      h = tile;
+    const colours = [
+      '#5aa86a',
+      '#d05b4a',
+      '#4a78d0',
+      '#e0a93f',
+      '#c060a0',
+      '#5aa86a',
+    ];
     const n = span * 2;
-    const railY = 12, hemY = h - 8;
+    const railY = 12,
+      hemY = h - 8;
     let g = `<rect x="2" y="${railY - 2}" width="${w - 4}" height="4" rx="2" fill="#9a8a78"/>`;
     g += `<rect x="4" y="${railY}" width="4" height="${h - railY - 4}" fill="#857560"/>`;
     g += `<rect x="${w - 8}" y="${railY}" width="4" height="${h - railY - 4}" fill="#857560"/>`;
@@ -237,7 +255,11 @@
 
 <div class="interior-decor" aria-hidden="true">
   {#each items as p (p.kind + p.r + '-' + p.c)}
-    <div class="decor" style="left:{p.c * tile + (p.dx ?? 0)}px; top:{p.r * tile + (p.dy ?? 0)}px;">
+    <div
+      class="decor"
+      style="left:{p.c * tile + (p.dx ?? 0)}px; top:{p.r * tile +
+        (p.dy ?? 0)}px;"
+    >
       {#if p.kind === 'poster'}
         {@html posterEasel(p.motif)}
       {:else if p.kind === 'map'}
@@ -271,17 +293,38 @@
         </svg>
       {:else if p.kind === 'plush-lion'}
         <svg width="30" height="30" viewBox="0 0 30 30">
-          <circle cx="6" cy="9" r="4" fill="#c98a3f" /><circle cx="24" cy="9" r="4" fill="#c98a3f" />
+          <circle cx="6" cy="9" r="4" fill="#c98a3f" /><circle
+            cx="24"
+            cy="9"
+            r="4"
+            fill="#c98a3f"
+          />
           <ellipse cx="15" cy="16" rx="11" ry="10" fill="#d79a4a" />
           <circle cx="15" cy="15" r="6.5" fill="#e7b96f" />
-          <circle cx="12.5" cy="14" r="1.2" fill="#2a2018" /><circle cx="17.5" cy="14" r="1.2" fill="#2a2018" />
-          <path d="M13.5 17.5h3" stroke="#2a2018" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="12.5" cy="14" r="1.2" fill="#2a2018" /><circle
+            cx="17.5"
+            cy="14"
+            r="1.2"
+            fill="#2a2018"
+          />
+          <path
+            d="M13.5 17.5h3"
+            stroke="#2a2018"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
         </svg>
       {:else if p.kind === 'plush-eleph'}
         <svg width="30" height="30" viewBox="0 0 30 30">
           <ellipse cx="16" cy="16" rx="11" ry="10" fill="#9aa3b0" />
           <circle cx="8" cy="11" r="5" fill="#aab2bd" />
-          <path d="M7 14c-1 4-1 8 1 11" stroke="#9aa3b0" stroke-width="3" stroke-linecap="round" fill="none" />
+          <path
+            d="M7 14c-1 4-1 8 1 11"
+            stroke="#9aa3b0"
+            stroke-width="3"
+            stroke-linecap="round"
+            fill="none"
+          />
           <circle cx="9" cy="11" r="1.2" fill="#2a2630" />
         </svg>
       {/if}

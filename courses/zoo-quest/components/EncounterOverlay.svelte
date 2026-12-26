@@ -65,7 +65,9 @@
       <button class="continue" onclick={reveal}>Continue →</button>
     {/if}
   {/if}
-  <button class="zoo-modal-close" aria-label="Exit" onclick={() => dlg.close()}>✕</button>
+  <button class="zoo-modal-close" aria-label="Exit" onclick={() => dlg.close()}>
+    ✕
+  </button>
 </dialog>
 
 <style>
