@@ -1,6 +1,7 @@
 node_modules
 dist
 a11y-report.json
+test-results
 .DS_Store
 *.log
 .env
