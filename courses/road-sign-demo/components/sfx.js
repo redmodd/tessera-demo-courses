@@ -22,7 +22,6 @@ const CUES = {
 };
 
 const elements = {};
-let unlocked = false;
 let muted = false;
 let lastTickAt = 0;
 
@@ -64,7 +63,6 @@ function tick() {
 }
 
 function unlock() {
-  unlocked = true;
 }
 
 function setMuted(value) {

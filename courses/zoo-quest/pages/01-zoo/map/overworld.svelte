@@ -4,7 +4,7 @@
 
 <script>
   import { onMount, onDestroy, tick, untrack } from 'svelte';
-  import { useNavigation, usePersistence } from 'tessera-learn';
+  import { usePersistence } from 'tessera-learn';
   import {
     WORLD,
     TILE as CH,
@@ -92,7 +92,6 @@
     [CH.PROP]: { cls: 'prop' },
   };
 
-  const nav = useNavigation();
   const store = usePersistence('zoodex');
   const rivalStore = usePersistence('rivals');
 

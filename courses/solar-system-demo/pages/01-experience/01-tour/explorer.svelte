@@ -157,7 +157,7 @@
             <span class="visited-badge partial" style="--progress: {(opened / total) * 100}%;"></span>
           {/if}
           <span class="planet-label" class:show={hovered === p.slug}>
-            {p.name}{#if visited.has(p.slug)}<span class="label-check" aria-hidden="true"> ✓</span>{:else if sections[p.slug]}{' '}<span aria-hidden="true">·</span> {sections[p.slug].join(' of ')}{/if}
+            {p.name}{#if visited.has(p.slug)}<span class="label-check" aria-hidden="true"> ✓</span>{:else if sections[p.slug]}&nbsp;<span aria-hidden="true">·</span> {sections[p.slug].join(' of ')}{/if}
           </span>
         </button>
       </div>

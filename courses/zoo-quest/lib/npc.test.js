@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { penTiles, wanderStep, roamTiles } from './npc.js';
+import { penTiles, wanderStep } from './npc.js';
 
 // A 2×2 pen ringed by fence.
 const grid = [
