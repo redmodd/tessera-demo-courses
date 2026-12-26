@@ -43,6 +43,8 @@ test('answering every round correctly passes, and the score survives a reload', 
   await page.clock.install();
   await page.goto('/');
   await page.getByRole('button', { name: 'Enter the module' }).click();
+  // Rounds are timed, so stop the clock: only runFor moves it from here.
+  await page.clock.pauseAt(Date.now() + 60_000);
   await page.getByRole('button', { name: 'Start the game' }).click();
 
   for (let n = 1; n <= 15; n++) {
