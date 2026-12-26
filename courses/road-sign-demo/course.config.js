@@ -6,4 +6,5 @@ export default {
   completion: { mode: "quiz" },
   scoring: { passingScore: 70 },
   export: { standard: "cmi5" },
+  a11y: { level: "error" },
 };

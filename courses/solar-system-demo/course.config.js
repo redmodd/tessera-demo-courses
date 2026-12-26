@@ -7,4 +7,5 @@ export default {
   completion: { mode: "manual" },
   scoring: { passingScore: 0 },
   export: { standard: "web" },
+  a11y: { level: "error" },
 };
