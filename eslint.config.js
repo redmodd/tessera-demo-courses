@@ -10,6 +10,10 @@ export default [
   prettier,
   ...svelte.configs.prettier,
   {
+    files: ['e2e/**', 'playwright.config.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     languageOptions: { globals: globals.browser },
     rules: {
       'no-unused-vars': ['error', { ignoreRestSiblings: true }],
