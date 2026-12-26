@@ -47,7 +47,14 @@
         <!-- safari hat -->
         <ellipse cx="20" cy="13.2" rx="13" ry="3.3" class="hat-brim" />
         <ellipse cx="20" cy="10" rx="7.6" ry="6" class="hat-dome" />
-        <rect x="12.4" y="11.4" width="15.2" height="2.2" rx="1.1" class="hat-band" />
+        <rect
+          x="12.4"
+          y="11.4"
+          width="15.2"
+          height="2.2"
+          rx="1.1"
+          class="hat-band"
+        />
       </g>
     </g>
   </svg>
@@ -110,18 +117,35 @@
   }
 
   @keyframes swingA {
-    0% { transform: rotate(18deg); }
-    50% { transform: rotate(-18deg); }
-    100% { transform: rotate(18deg); }
+    0% {
+      transform: rotate(18deg);
+    }
+    50% {
+      transform: rotate(-18deg);
+    }
+    100% {
+      transform: rotate(18deg);
+    }
   }
   @keyframes swingB {
-    0% { transform: rotate(-18deg); }
-    50% { transform: rotate(18deg); }
-    100% { transform: rotate(-18deg); }
+    0% {
+      transform: rotate(-18deg);
+    }
+    50% {
+      transform: rotate(18deg);
+    }
+    100% {
+      transform: rotate(-18deg);
+    }
   }
   @keyframes bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-1.3px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-1.3px);
+    }
   }
 
   /* Arms swing opposite their same-side leg. */

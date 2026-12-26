@@ -6,9 +6,11 @@
 
   function formatDate(ts) {
     const d = new Date(ts);
-    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
-      + ' · '
-      + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    return (
+      d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) +
+      ' · ' +
+      d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+    );
   }
 
   function rankLabel(i) {
@@ -95,7 +97,9 @@
     box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.25);
   }
   .lb-row.latest:not(.best) {
-    box-shadow: 0 0 0 2px var(--rs-warning-amber), var(--rs-card-shadow);
+    box-shadow:
+      0 0 0 2px var(--rs-warning-amber),
+      var(--rs-card-shadow);
   }
 
   .rank {
@@ -105,7 +109,9 @@
     color: var(--rs-text-muted);
     font-variant-numeric: tabular-nums;
   }
-  .lb-row.best .rank { font-size: 1.6rem; }
+  .lb-row.best .rank {
+    font-size: 1.6rem;
+  }
 
   .meta {
     display: flex;
@@ -136,8 +142,12 @@
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }
-  .pts.pass { color: var(--rs-correct); }
-  .pts.fail { color: var(--rs-text-muted); }
+  .pts.pass {
+    color: var(--rs-correct);
+  }
+  .pts.fail {
+    color: var(--rs-text-muted);
+  }
   .pts-label {
     font-size: 0.7rem;
     font-weight: 600;

@@ -15,34 +15,49 @@
   <ul class="rules">
     <li>
       <span class="ic" aria-hidden="true"><Icon name="gamepad" /></span>
-      <span><strong>Walk</strong> with the arrow keys or <kbd>WASD</kbd> — or click a
-        tile to walk there.</span>
+      <span>
+        <strong>Walk</strong> with the arrow keys or <kbd>WASD</kbd> — or click a
+        tile to walk there.
+      </span>
     </li>
     <li>
       <span class="ic" aria-hidden="true"><Icon name="door" /></span>
-      <span>Step onto an <strong>enclosure gate</strong> to meet an animal and
-        <strong>add its card</strong> to your Zoodex.</span>
+      <span>
+        Step onto an <strong>enclosure gate</strong> to meet an animal and
+        <strong>add its card</strong> to your Zoodex.
+      </span>
     </li>
     <li>
       <span class="ic" aria-hidden="true"><Icon name="leaf" /></span>
-      <span>Cross the <strong>tall grass</strong> and a critter might appear — say
-        hello and learn something.</span>
+      <span>
+        Cross the <strong>tall grass</strong> and a critter might appear — say hello
+        and learn something.
+      </span>
     </li>
     <li>
       <span class="ic" aria-hidden="true"><Icon name="badge" /></span>
-      <span>Find the <strong>keeper</strong> in each region and pass their challenge to
-        earn a <strong>badge</strong>.</span>
+      <span>
+        Find the <strong>keeper</strong> in each region and pass their challenge
+        to earn a <strong>badge</strong>.
+      </span>
     </li>
     <li>
       <span class="ic" aria-hidden="true"><Icon name="notebook" /></span>
-      <span>Open your <strong>Zoodex</strong> any time to review the cards and badges
-        you've collected.</span>
+      <span>
+        Open your <strong>Zoodex</strong> any time to review the cards and badges
+        you've collected.
+      </span>
     </li>
   </ul>
 
-  <p class="goal">Goal: collect all <strong>{TOTAL_ANIMALS} animal cards</strong> to complete Zoo Quest.</p>
+  <p class="goal">
+    Goal: collect all <strong>{TOTAL_ANIMALS} animal cards</strong> to complete Zoo
+    Quest.
+  </p>
 
-  <button class="go" onclick={() => nav.goTo('overworld')}>Start exploring →</button>
+  <button class="go" onclick={() => nav.goTo('overworld')}>
+    Start exploring →
+  </button>
 </main>
 
 <style>

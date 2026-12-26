@@ -67,7 +67,14 @@
   }
 </script>
 
-<dialog bind:this={dlg} use:zooDialog class="keeper zoo-modal" tabindex="-1" aria-labelledby="keeper-title" onclose={() => onResolve()}>
+<dialog
+  bind:this={dlg}
+  use:zooDialog
+  class="keeper zoo-modal"
+  tabindex="-1"
+  aria-labelledby="keeper-title"
+  onclose={() => onResolve()}
+>
   {#if phase === 'quiz'}
     {@const q = questions[qIndex]}
     <div class="who" aria-hidden="true"><Keeper {...KEEPERS[animal.id]} /></div>
@@ -100,14 +107,20 @@
       </button>
     {/if}
   {:else}
-    <p class="who" aria-hidden="true"><Icon name={collected ? 'notebook' : 'party'} /></p>
+    <p class="who" aria-hidden="true">
+      <Icon name={collected ? 'notebook' : 'party'} />
+    </p>
     <h2 id="keeper-title">
-      {collected ? `${animal.name} is in your Zoodex` : `${animal.name} added to your Zoodex!`}
+      {collected
+        ? `${animal.name} is in your Zoodex`
+        : `${animal.name} added to your Zoodex!`}
     </h2>
     <ZoodexCard {animal} />
     <button class="continue" onclick={() => dlg.close()}>Continue →</button>
   {/if}
-  <button class="zoo-modal-close" aria-label="Exit" onclick={() => dlg.close()}>✕</button>
+  <button class="zoo-modal-close" aria-label="Exit" onclick={() => dlg.close()}>
+    ✕
+  </button>
 </dialog>
 
 <style>

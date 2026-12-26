@@ -53,14 +53,16 @@
         <circle cx="155" cy="120" r="5" class="moon" />
         <circle cx="120" cy="55" r="5" class="planet" />
         <circle cx="120" cy="120" r="14" class="earth" />
-        <text x="120" y="124" text-anchor="middle" class="centre-label">Earth</text>
+        <text x="120" y="124" text-anchor="middle" class="centre-label">
+          Earth
+        </text>
       </svg>
     </div>
     <div class="callouts">
       <p class="callout">
-        <strong>Earth at the centre.</strong> Everything (Sun, Moon, planets, the sphere
-        of stars) turned around it. Ptolemy's elaborate version explained the visible
-        motions well enough to dominate astronomy for nearly 1,400 years.
+        <strong>Earth at the centre.</strong> Everything (Sun, Moon, planets, the
+        sphere of stars) turned around it. Ptolemy's elaborate version explained the
+        visible motions well enough to dominate astronomy for nearly 1,400 years.
       </p>
     </div>
   </div>
@@ -80,13 +82,16 @@
         <circle cx="190" cy="120" r="6" class="earth" />
         <circle cx="120" cy="15" r="5" class="planet" />
         <circle cx="120" cy="120" r="14" class="sun" />
-        <text x="120" y="124" text-anchor="middle" class="centre-label">Sun</text>
+        <text x="120" y="124" text-anchor="middle" class="centre-label">
+          Sun
+        </text>
       </svg>
     </div>
     <div class="callouts">
       <p class="callout">
-        <strong>The Sun at the centre.</strong> Copernicus put Earth into orbit in 1543.
-        Kepler's laws (1609–19), Galileo's telescope, and Newton's <em>Principia</em>
+        <strong>The Sun at the centre.</strong> Copernicus put Earth into orbit
+        in 1543. Kepler's laws (1609–19), Galileo's telescope, and Newton's
+        <em>Principia</em>
         (1687) made the new picture impossible to ignore.
       </p>
     </div>
@@ -120,9 +125,15 @@
     cursor: pointer;
     font-family: inherit;
     text-align: left;
-    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    transition:
+      border-color 0.15s,
+      color 0.15s,
+      background 0.15s;
   }
-  .tab:hover { color: var(--tessera-text); border-color: rgba(122,162,255,0.35); }
+  .tab:hover {
+    color: var(--tessera-text);
+    border-color: rgba(122, 162, 255, 0.35);
+  }
   .tab.active {
     color: var(--tessera-text);
     border-color: var(--planet-accent);
@@ -135,7 +146,10 @@
     color: var(--planet-accent);
     opacity: 0.85;
   }
-  .tab-name { font-size: 1rem; font-weight: 500; }
+  .tab-name {
+    font-size: 1rem;
+    font-weight: 500;
+  }
 
   .diagrams {
     position: relative;
@@ -147,16 +161,27 @@
     width: 220px;
     height: 220px;
   }
-  .orbit-out, .orbit-mid, .orbit-in {
+  .orbit-out,
+  .orbit-mid,
+  .orbit-in {
     fill: none;
     stroke: rgba(122, 162, 255, 0.25);
     stroke-width: 1;
     stroke-dasharray: 2 3;
   }
-  .sun { fill: #f5d97a; filter: drop-shadow(0 0 6px rgba(245, 217, 122, 0.6)); }
-  .earth { fill: var(--planet-accent); }
-  .moon { fill: rgba(255,255,255,0.7); }
-  .planet { fill: rgba(122, 162, 255, 0.7); }
+  .sun {
+    fill: #f5d97a;
+    filter: drop-shadow(0 0 6px rgba(245, 217, 122, 0.6));
+  }
+  .earth {
+    fill: var(--planet-accent);
+  }
+  .moon {
+    fill: rgba(255, 255, 255, 0.7);
+  }
+  .planet {
+    fill: rgba(122, 162, 255, 0.7);
+  }
   .centre-label {
     fill: #050a1c;
     font-size: 9px;
@@ -164,16 +189,23 @@
     letter-spacing: 0.04em;
   }
 
-  .callouts { margin-top: 1rem; }
+  .callouts {
+    margin-top: 1rem;
+  }
   .callout {
     margin: 0;
     font-size: 0.95rem;
     line-height: 1.6;
     color: var(--tessera-text-light);
   }
-  .callout strong { color: var(--tessera-text); font-weight: 500; }
+  .callout strong {
+    color: var(--tessera-text);
+    font-weight: 500;
+  }
 
   @media (max-width: 540px) {
-    .tabs { flex-direction: column; }
+    .tabs {
+      flex-direction: column;
+    }
   }
 </style>

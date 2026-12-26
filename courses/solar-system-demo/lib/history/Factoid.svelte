@@ -11,8 +11,12 @@
   .factoid {
     margin: 2rem 0;
     padding: 1.5rem;
-    background: linear-gradient(135deg, rgba(122,162,255,0.07), rgba(255,255,255,0.02));
-    border: 1px solid rgba(122,162,255,0.18);
+    background: linear-gradient(
+      135deg,
+      rgba(122, 162, 255, 0.07),
+      rgba(255, 255, 255, 0.02)
+    );
+    border: 1px solid rgba(122, 162, 255, 0.18);
     border-radius: 12px;
     text-align: center;
   }

@@ -14,7 +14,9 @@
   });
 
   const currentSlug = $derived(nav.currentPage?.slug ?? '');
-  const isChromeless = $derived(currentSlug === 'splash' || currentSlug === 'play');
+  const isChromeless = $derived(
+    currentSlug === 'splash' || currentSlug === 'play',
+  );
   const showFooter = $derived(!isChromeless && currentSlug !== 'how-to-play');
 
   function toggleMute() {
@@ -56,7 +58,9 @@
 
 {#if showFooter}
   <footer class="course-footer">
-    <button disabled={!nav.canGoPrev} onclick={() => nav.prev()}>Previous</button>
+    <button disabled={!nav.canGoPrev} onclick={() => nav.prev()}>
+      Previous
+    </button>
     <button disabled={!nav.canGoNext} onclick={() => nav.next()}>Next</button>
   </footer>
 {/if}
@@ -77,7 +81,11 @@
     color: var(--rs-warning-amber-deep);
     font-weight: 700;
   }
-  .header-tools { display: flex; align-items: center; gap: 1rem; }
+  .header-tools {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
 
   .mute-btn {
     background: rgba(0, 0, 0, 0.05);
@@ -89,7 +97,9 @@
     font-size: 1rem;
     transition: background 150ms ease;
   }
-  .mute-btn:hover { background: rgba(0, 0, 0, 0.1); }
+  .mute-btn:hover {
+    background: rgba(0, 0, 0, 0.1);
+  }
   .mute-btn:focus-visible {
     outline: 3px solid #2563eb;
     outline-offset: 2px;
@@ -104,8 +114,12 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   }
 
-  .course-main { padding: 1.5rem; }
-  .course-main.chromeless { padding: 0; }
+  .course-main {
+    padding: 1.5rem;
+  }
+  .course-main.chromeless {
+    padding: 0;
+  }
 
   .course-footer {
     display: flex;
@@ -120,7 +134,10 @@
     background: white;
     cursor: pointer;
   }
-  .course-footer button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .course-footer button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
   .course-footer button:focus-visible {
     outline: 3px solid #2563eb;
     outline-offset: 2px;

@@ -1,11 +1,18 @@
 <script module>
-  export const pageConfig = { title: "Saturn" };
+  export const pageConfig = { title: 'Saturn' };
 </script>
 
 <script>
   import { getPlanet } from '../../../lib/planets.js';
   import {
-    HistoryShell, RevealChapter, PullQuote, Factoid, Figure, FigureCard, MissionCard, DeepDive,
+    HistoryShell,
+    RevealChapter,
+    PullQuote,
+    Factoid,
+    Figure,
+    FigureCard,
+    MissionCard,
+    DeepDive,
     NameTile,
   } from '../../../lib/history/index.js';
   import { useChapterReveal } from '../../../lib/history/useChapterReveal.svelte.js';
@@ -24,29 +31,95 @@
   ];
 
   const keyDates = [
-    { year: '497 BCE', event: 'Temple of Saturn dedicated in Rome', anchor: 'date-temple', chapterIndex: 0 },
-    { year: '1610', event: "Galileo: \"Saturn appears tripled\"", anchor: 'date-galileo', chapterIndex: 1 },
-    { year: '1655', event: "Huygens resolves the rings; discovers Titan", anchor: 'date-huygens', chapterIndex: 1 },
-    { year: '1675', event: 'Cassini Division between the rings', anchor: 'date-cassini', chapterIndex: 1 },
-    { year: '1859', event: 'Maxwell proves rings are particles, not solid', anchor: 'date-maxwell', chapterIndex: 1 },
-    { year: '1979–81', event: 'Pioneer 11 and Voyagers visit', anchor: 'date-voyagers', chapterIndex: 2 },
-    { year: '2004–17', event: 'Cassini–Huygens explores the system', anchor: 'date-cassini-mission', chapterIndex: 2 },
-    { year: '2005', event: 'Huygens probe lands on Titan', anchor: 'date-titan-landing', chapterIndex: 2 },
-    { year: '2034', event: 'Dragonfly arrives at Titan', anchor: 'date-dragonfly', chapterIndex: 3 },
+    {
+      year: '497 BCE',
+      event: 'Temple of Saturn dedicated in Rome',
+      anchor: 'date-temple',
+      chapterIndex: 0,
+    },
+    {
+      year: '1610',
+      event: 'Galileo: "Saturn appears tripled"',
+      anchor: 'date-galileo',
+      chapterIndex: 1,
+    },
+    {
+      year: '1655',
+      event: 'Huygens resolves the rings; discovers Titan',
+      anchor: 'date-huygens',
+      chapterIndex: 1,
+    },
+    {
+      year: '1675',
+      event: 'Cassini Division between the rings',
+      anchor: 'date-cassini',
+      chapterIndex: 1,
+    },
+    {
+      year: '1859',
+      event: 'Maxwell proves rings are particles, not solid',
+      anchor: 'date-maxwell',
+      chapterIndex: 1,
+    },
+    {
+      year: '1979–81',
+      event: 'Pioneer 11 and Voyagers visit',
+      anchor: 'date-voyagers',
+      chapterIndex: 2,
+    },
+    {
+      year: '2004–17',
+      event: 'Cassini–Huygens explores the system',
+      anchor: 'date-cassini-mission',
+      chapterIndex: 2,
+    },
+    {
+      year: '2005',
+      event: 'Huygens probe lands on Titan',
+      anchor: 'date-titan-landing',
+      chapterIndex: 2,
+    },
+    {
+      year: '2034',
+      event: 'Dragonfly arrives at Titan',
+      anchor: 'date-dragonfly',
+      chapterIndex: 3,
+    },
   ];
 
   const nameTiles = [
-    { word: 'Lubadsagush', language: 'Babylonian', meaning: '"the oldest of the old"' },
-    { word: 'Kronos', language: 'Greek', meaning: 'Titan father of Zeus, devourer of his children' },
-    { word: 'Saturn', language: 'Roman', meaning: 'god of agriculture, time, the golden age' },
-    { word: 'Shani', language: 'Sanskrit', meaning: 'sombre taskmaster of fortune' },
+    {
+      word: 'Lubadsagush',
+      language: 'Babylonian',
+      meaning: '"the oldest of the old"',
+    },
+    {
+      word: 'Kronos',
+      language: 'Greek',
+      meaning: 'Titan father of Zeus, devourer of his children',
+    },
+    {
+      word: 'Saturn',
+      language: 'Roman',
+      meaning: 'god of agriculture, time, the golden age',
+    },
+    {
+      word: 'Shani',
+      language: 'Sanskrit',
+      meaning: 'sombre taskmaster of fortune',
+    },
   ];
 
   const reveal = useChapterReveal(chapters);
   const total = chapters.length;
 </script>
 
-<HistoryShell {planet} {chapters} {keyDates} revealedCount={reveal.revealedCount}>
+<HistoryShell
+  {planet}
+  {chapters}
+  {keyDates}
+  revealedCount={reveal.revealedCount}
+>
   <RevealChapter
     index={0}
     {reveal}
@@ -61,21 +134,23 @@
 
     <div class="drop-cap">
       <p>
-        Saturn is the most distant of the planets visible to the naked eye, and for most of history
-        it marked the edge of the known cosmos.
+        Saturn is the most distant of the planets visible to the naked eye, and
+        for most of history it marked the edge of the known cosmos.
       </p>
     </div>
 
     <p>
-      To the unaided eye it is unmistakable, a steady, golden-yellow point that drifts slowly
-      through the zodiac, taking 29 years to complete a single circuit.
+      To the unaided eye it is unmistakable, a steady, golden-yellow point that
+      drifts slowly through the zodiac, taking 29 years to complete a single
+      circuit.
     </p>
 
     <h3 class="sub">A planet of time</h3>
 
     <PullQuote>
-      Saturn's slow, ponderous motion across the sky helped cement the association: this was the
-      planet of long cycles, of seasons, of inheritance and decay.
+      Saturn's slow, ponderous motion across the sky helped cement the
+      association: this was the planet of long cycles, of seasons, of
+      inheritance and decay.
     </PullQuote>
 
     <div class="name-grid">
@@ -85,8 +160,9 @@
     </div>
 
     <p id="date-temple">
-      In Rome, the god Saturn had a temple at the foot of the Capitoline Hill, traditionally said
-      to have been dedicated in 497 BCE. It later housed the state treasury.
+      In Rome, the god Saturn had a temple at the foot of the Capitoline Hill,
+      traditionally said to have been dedicated in 497 BCE. It later housed the
+      state treasury.
     </p>
 
     <Figure
@@ -99,8 +175,9 @@
     />
 
     <p>
-      The midwinter festival of <em>Saturnalia</em>, which inverted social order and gave gifts,
-      eventually fed into Christmas. Across cultures, Saturn was rarely a friendly god.
+      The midwinter festival of <em>Saturnalia</em>, which inverted social order
+      and gave gifts, eventually fed into Christmas. Across cultures, Saturn was
+      rarely a friendly god.
     </p>
   </RevealChapter>
 
@@ -118,15 +195,15 @@
 
     <div class="drop-cap">
       <p id="date-galileo">
-        <strong>Galileo Galilei</strong> turned his telescope on Saturn in July 1610 and saw
-        something he could not explain.
+        <strong>Galileo Galilei</strong> turned his telescope on Saturn in July 1610
+        and saw something he could not explain.
       </p>
     </div>
 
     <p>
-      The planet wasn't a clean disc but seemed to have two strange protrusions, "I have observed
-      the highest planet to be tripled," he wrote in a famous anagram. He thought Saturn had ears,
-      or two companion bodies.
+      The planet wasn't a clean disc but seemed to have two strange protrusions,
+      "I have observed the highest planet to be tripled," he wrote in a famous
+      anagram. He thought Saturn had ears, or two companion bodies.
     </p>
 
     <PullQuote attribution="Galileo, 1612">
@@ -134,10 +211,10 @@
     </PullQuote>
 
     <p>
-      The strangest thing was that two years later the protrusions had vanished, and the planet
-      looked round again. The "disappearances" were the moments when the rings turned edge-on to
-      Earth, becoming nearly invisible, but Galileo's telescope couldn't resolve what they
-      actually were.
+      The strangest thing was that two years later the protrusions had vanished,
+      and the planet looked round again. The "disappearances" were the moments
+      when the rings turned edge-on to Earth, becoming nearly invisible, but
+      Galileo's telescope couldn't resolve what they actually were.
     </p>
 
     <span id="date-huygens" class="rail-anchor"></span>
@@ -146,15 +223,19 @@
       teaser="From Galileo's anagram to Huygens's elegant reveal."
     >
       <p>
-        In <strong>1655</strong>, the Dutch astronomer <strong>Christiaan Huygens</strong>, using
-        a long refractor he had ground himself, finally resolved the truth: Saturn was surrounded
-        by <em>"a thin, flat ring, nowhere touching, and inclined to the ecliptic."</em>
+        In <strong>1655</strong>, the Dutch astronomer
+        <strong>Christiaan Huygens</strong>, using a long refractor he had
+        ground himself, finally resolved the truth: Saturn was surrounded by
+        <em>
+          "a thin, flat ring, nowhere touching, and inclined to the ecliptic."
+        </em>
       </p>
       <p>
-        The same year, Huygens discovered <strong>Titan</strong>, Saturn's largest moon, the first
-        new moon found around any planet since Galileo's discovery of the Galilean moons. Huygens,
-        like Galileo, first announced the ring discovery in an anagram, eventually published as
-        the line above.
+        The same year, Huygens discovered <strong>Titan</strong>, Saturn's
+        largest moon, the first new moon found around any planet since Galileo's
+        discovery of the Galilean moons. Huygens, like Galileo, first announced
+        the ring discovery in an anagram, eventually published as the line
+        above.
       </p>
     </DeepDive>
 
@@ -167,20 +248,22 @@
     <h3 class="sub">Cassini's gap</h3>
 
     <p id="date-cassini">
-      In 1675 the Italian-French astronomer <strong>Giovanni Cassini</strong> (then director of
-      the Paris Observatory) discovered the dark gap between the two main rings, now called the
-      <strong>Cassini Division</strong>. Over the next decade he found four more Saturnian moons:
-      Iapetus, Rhea, Tethys, and Dione.
+      In 1675 the Italian-French astronomer <strong>Giovanni Cassini</strong>
+      (then director of the Paris Observatory) discovered the dark gap between the
+      two main rings, now called the
+      <strong>Cassini Division</strong>. Over the next decade he found four more
+      Saturnian moons: Iapetus, Rhea, Tethys, and Dione.
     </p>
 
     <h3 class="sub">Maxwell does the math</h3>
 
     <p id="date-maxwell">
-      In 1859 the Scottish physicist <strong>James Clerk Maxwell</strong> proved mathematically
-      that the rings could not be solid, they would tear themselves apart, and must instead be
-      made of countless small particles. Spectroscopy in the 1890s confirmed it: the rings are
-      almost entirely <strong>water ice</strong> (with a small fraction of rocky dust),
-      ranging from sand-grain-sized motes to chunks the size of houses, all orbiting in a band
+      In 1859 the Scottish physicist <strong>James Clerk Maxwell</strong> proved
+      mathematically that the rings could not be solid, they would tear
+      themselves apart, and must instead be made of countless small particles.
+      Spectroscopy in the 1890s confirmed it: the rings are almost entirely
+      <strong>water ice</strong> (with a small fraction of rocky dust), ranging from
+      sand-grain-sized motes to chunks the size of houses, all orbiting in a band
       only tens of metres thick.
     </p>
   </RevealChapter>
@@ -199,15 +282,16 @@
 
     <div class="drop-cap">
       <p id="date-voyagers">
-        Saturn was visited briefly by <strong>Pioneer 11</strong> in September 1979 and then more
-        thoroughly by <strong>Voyager 1</strong> (November 1980) and <strong>Voyager 2</strong>
+        Saturn was visited briefly by <strong>Pioneer 11</strong> in September
+        1979 and then more thoroughly by <strong>Voyager 1</strong> (November
+        1980) and <strong>Voyager 2</strong>
         (August 1981).
       </p>
     </div>
 
     <p>
-      Together they discovered new rings, new moons, and the first hint of complex organic
-      chemistry on Titan.
+      Together they discovered new rings, new moons, and the first hint of
+      complex organic chemistry on Titan.
     </p>
 
     <p>But the great Saturnian mission was still to come.</p>
@@ -229,9 +313,9 @@
       summary="One of the most successful planetary missions ever flown, 13 years of looping through the Saturn system."
     >
       <p>
-        For thirteen years Cassini looped through the Saturn system, performing dozens of flybys
-        of Titan, Enceladus, and the smaller moons. Its highlights are too many to list, but the
-        most striking are below.
+        For thirteen years Cassini looped through the Saturn system, performing
+        dozens of flybys of Titan, Enceladus, and the smaller moons. Its
+        highlights are too many to list, but the most striking are below.
       </p>
     </MissionCard>
 
@@ -243,10 +327,11 @@
       summary="First soft landing on a moon other than our own, descended through Titan's orange atmosphere."
     >
       <p>
-        The European-built Huygens probe detached from Cassini, descended through Titan's thick
-        orange atmosphere, and made the first soft landing on a moon other than our own. Its
-        photographs showed pebble-strewn ground that looked uncannily like a desert riverbed,
-        except the "rocks" were water ice and the rivers, when they flow, run with liquid methane.
+        The European-built Huygens probe detached from Cassini, descended
+        through Titan's thick orange atmosphere, and made the first soft landing
+        on a moon other than our own. Its photographs showed pebble-strewn
+        ground that looked uncannily like a desert riverbed, except the "rocks"
+        were water ice and the rivers, when they flow, run with liquid methane.
       </p>
     </MissionCard>
 
@@ -258,21 +343,22 @@
     />
 
     <Factoid value="270+ moons">
-      Saturn's confirmed moon count, including 128 newly-recognised moons added in 2025, reclaiming
-      the title of "moon king" from Jupiter.
+      Saturn's confirmed moon count, including 128 newly-recognised moons added
+      in 2025, reclaiming the title of "moon king" from Jupiter.
     </Factoid>
 
     <h3 class="sub">Plumes from Enceladus</h3>
 
     <p>
-      In 2005, Cassini discovered enormous geyser-like plumes erupting from the south pole of
+      In 2005, Cassini discovered enormous geyser-like plumes erupting from the
+      south pole of
       <strong>Enceladus</strong>, a small icy moon.
     </p>
 
     <p>
-      The plumes are jets of water from a global subsurface ocean, salty and chemically rich
-      enough that Enceladus is now considered one of the most promising places to look for life
-      beyond Earth.
+      The plumes are jets of water from a global subsurface ocean, salty and
+      chemically rich enough that Enceladus is now considered one of the most
+      promising places to look for life beyond Earth.
     </p>
 
     <Figure
@@ -285,14 +371,16 @@
     <h3 class="sub">The Grand Finale</h3>
 
     <p>
-      The mission ended on 15 September 2017 with the <strong>Grand Finale</strong>: a deliberate,
-      planned plunge into Saturn's atmosphere.
+      The mission ended on 15 September 2017 with the <strong>
+        Grand Finale
+      </strong>: a deliberate, planned plunge into Saturn's atmosphere.
     </p>
 
     <p>
-      Cassini was running low on fuel, and mission planners chose destruction over the risk of an
-      uncontrolled future crash that could contaminate the potentially habitable moons. Cassini
-      transmitted data on the way down until the moment it broke up.
+      Cassini was running low on fuel, and mission planners chose destruction
+      over the risk of an uncontrolled future crash that could contaminate the
+      potentially habitable moons. Cassini transmitted data on the way down
+      until the moment it broke up.
     </p>
   </RevealChapter>
 
@@ -307,8 +395,8 @@
     <h3 class="sub">A drone for Titan</h3>
 
     <p>
-      There is no Saturn mission currently flying or formally approved, but a remarkable one is in
-      development.
+      There is no Saturn mission currently flying or formally approved, but a
+      remarkable one is in development.
     </p>
 
     <span id="date-dragonfly" class="rail-anchor"></span>
@@ -319,9 +407,10 @@
       summary="A nuclear-powered, octocopter drone designed to fly across Titan's surface, hopping between sites."
     >
       <p>
-        Dragonfly will sample the prebiotic chemistry that may resemble the conditions in which
-        life on Earth began. Long-term proposals also include dedicated Enceladus orbiters and even
-        sample-return missions from its plumes, direct chemical hunts for life.
+        Dragonfly will sample the prebiotic chemistry that may resemble the
+        conditions in which life on Earth began. Long-term proposals also
+        include dedicated Enceladus orbiters and even sample-return missions
+        from its plumes, direct chemical hunts for life.
       </p>
     </MissionCard>
   </RevealChapter>

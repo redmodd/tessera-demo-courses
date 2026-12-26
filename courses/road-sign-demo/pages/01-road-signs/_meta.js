@@ -1,1 +1,1 @@
-export default { title: "Road Signs" };
+export default { title: 'Road Signs' };

@@ -31,10 +31,7 @@
   <main>{@render page()}</main>
 
   {#if showChallenge}
-    <button
-      class="fab challenge-btn"
-      onclick={() => (challengeOpen = true)}
-    >
+    <button class="fab challenge-btn" onclick={() => (challengeOpen = true)}>
       <span class="rocket"><Icon name="rocket" /></span>
       <span class="label">
         <span class="title">Cosmic Challenge</span>
@@ -46,10 +43,7 @@
   {/if}
 
   {#if showCompleteBtn}
-    <button
-      class="fab complete-btn"
-      onclick={() => (completeOpen = true)}
-    >
+    <button class="fab complete-btn" onclick={() => (completeOpen = true)}>
       <span class="trophy"><Icon name="trophy" /></span>
       <span class="label">
         <span class="title">Module complete</span>
@@ -85,9 +79,13 @@
     color: var(--tessera-text);
     cursor: pointer;
     font-family: inherit;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
   }
-  .fab:hover { transform: translateY(-2px); }
+  .fab:hover {
+    transform: translateY(-2px);
+  }
   .fab .label {
     display: flex;
     flex-direction: column;
@@ -104,18 +102,30 @@
     margin-top: 2px;
   }
   @media (max-width: 540px) {
-    .fab .title { font-size: 0.85rem; }
-    .fab { padding: 0.6rem 0.9rem; }
+    .fab .title {
+      font-size: 0.85rem;
+    }
+    .fab {
+      padding: 0.6rem 0.9rem;
+    }
   }
 
   .challenge-btn {
     right: 1.5rem;
-    border: 1px solid rgba(122,162,255,0.4);
-    background: linear-gradient(135deg, rgba(122,162,255,0.18), rgba(74,222,128,0.12));
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 24px rgba(122,162,255,0.15);
+    border: 1px solid rgba(122, 162, 255, 0.4);
+    background: linear-gradient(
+      135deg,
+      rgba(122, 162, 255, 0.18),
+      rgba(74, 222, 128, 0.12)
+    );
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.4),
+      0 0 24px rgba(122, 162, 255, 0.15);
   }
   .challenge-btn:hover {
-    box-shadow: 0 12px 28px rgba(0,0,0,0.5), 0 0 32px rgba(122,162,255,0.3);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.5),
+      0 0 32px rgba(122, 162, 255, 0.3);
   }
   .challenge-btn .rocket {
     font-size: 1.4rem;
@@ -123,23 +133,42 @@
     animation: rocket-pulse 2.4s ease-in-out infinite;
   }
   @keyframes rocket-pulse {
-    0%, 100% { transform: translateY(0) rotate(-12deg); }
-    50% { transform: translateY(-3px) rotate(-8deg); }
+    0%,
+    100% {
+      transform: translateY(0) rotate(-12deg);
+    }
+    50% {
+      transform: translateY(-3px) rotate(-8deg);
+    }
   }
 
   .complete-btn {
     left: 1.5rem;
     border: 1px solid rgba(74, 222, 128, 0.5);
-    background: linear-gradient(135deg, rgba(74,222,128,0.18), rgba(122,162,255,0.12));
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 24px rgba(74,222,128,0.2);
+    background: linear-gradient(
+      135deg,
+      rgba(74, 222, 128, 0.18),
+      rgba(122, 162, 255, 0.12)
+    );
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.4),
+      0 0 24px rgba(74, 222, 128, 0.2);
     animation: complete-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   @keyframes complete-pop {
-    from { transform: translateY(8px) scale(0.9); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
+    from {
+      transform: translateY(8px) scale(0.9);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
   }
   .complete-btn:hover {
-    box-shadow: 0 12px 28px rgba(0,0,0,0.5), 0 0 32px rgba(74,222,128,0.4);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.5),
+      0 0 32px rgba(74, 222, 128, 0.4);
   }
   .complete-btn .trophy {
     font-size: 1.4rem;

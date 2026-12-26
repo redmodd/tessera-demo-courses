@@ -69,7 +69,12 @@
   .chapter-divider span:last-child {
     flex: 1;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(122,162,255,0.3), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(122, 162, 255, 0.3),
+      transparent
+    );
   }
   .chapter-divider .dot {
     width: 0.4rem;

@@ -5,14 +5,12 @@
   // sign chosen at runtime resolve to a hashed, build-bundled URL rather
   // than a raw string the browser would 404 on.
   const SIGN_URLS = import.meta.glob('../assets/signs/*.svg', {
-    eager: true, query: '?url', import: 'default',
+    eager: true,
+    query: '?url',
+    import: 'default',
   });
 
-  let {
-    symbol,
-    size = 'md',
-    decorative = false,
-  } = $props();
+  let { symbol, size = 'md', decorative = false } = $props();
 
   const sign = $derived(SIGNS_BY_ID[symbol]);
   const src = $derived(sign ? SIGN_URLS[`../assets/signs/${sign.file}`] : '');
@@ -37,7 +35,16 @@
     user-select: none;
     -webkit-user-drag: none;
   }
-  .sign-card-img--sm { max-width: 96px; max-height: 96px; }
-  .sign-card-img--md { max-width: 160px; max-height: 160px; }
-  .sign-card-img--lg { max-width: 220px; max-height: 220px; }
+  .sign-card-img--sm {
+    max-width: 96px;
+    max-height: 96px;
+  }
+  .sign-card-img--md {
+    max-width: 160px;
+    max-height: 160px;
+  }
+  .sign-card-img--lg {
+    max-width: 220px;
+    max-height: 220px;
+  }
 </style>

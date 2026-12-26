@@ -1,5 +1,5 @@
 <script module>
-  export const pageConfig = { title: "Splash" };
+  export const pageConfig = { title: 'Splash' };
 </script>
 
 <script>

@@ -1,6 +1,6 @@
 # Tessera Demo Courses
 
-An example [Tessera](https://tesseralearn.dev) **workspace**: 
+An example [Tessera](https://tesseralearn.dev) **workspace**:
 a reference project showing what courses built on the framework can look like. It
 holds demo courses under `courses/`.
 
@@ -12,7 +12,7 @@ at `node_modules/tessera-learn/AGENTS.md` (also linked from `CLAUDE.md`).
 
 ## The courses
 
-The demos being added to this repo are deliberately different, so that collectively they 
+The demos being added to this repo are deliberately different, so that collectively they
 exercise most of the framework, navigation modes, completion modes, export targets, custom layouts
 and quiz shells, custom question widgets, persistence, theming, and accessibility.
 More demos will be added over time.

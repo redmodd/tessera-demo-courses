@@ -1,4 +1,3 @@
-
 import { walkable } from './worldmap.js';
 
 const STEPS = [

@@ -1,5 +1,5 @@
 <script module>
-  export const pageConfig = { title: "Introduction" };
+  export const pageConfig = { title: 'Introduction' };
 </script>
 
 <script>
@@ -17,27 +17,30 @@
     <h1>How this works</h1>
 
     <p class="lede">
-      Our solar system is one star and the worlds that fall under its gravity. Eight planets, dozens of moons,
-      and, around the edge, a long, slow drift of icy bodies most of us will never see.
+      Our solar system is one star and the worlds that fall under its gravity.
+      Eight planets, dozens of moons, and, around the edge, a long, slow drift
+      of icy bodies most of us will never see.
     </p>
 
     <p>
-      In a moment you'll meet all eight planets in a single view. 
-      Just <em>click any planet to learn about it</em>, and open
-      its history page for the full story. Visit all planets to complete the module!
+      In a moment you'll meet all eight planets in a single view. Just <em>
+        click any planet to learn about it
+      </em>, and open its history page for the full story. Visit all planets to
+      complete the module!
     </p>
 
     <p>
       Some planets we've known about for thousands of years. Others were found
       with telescopes, and one of them was discovered through pure mathematics
-      before anyone ever saw it. Wherever you start, follow what catches your eye.
+      before anyone ever saw it. Wherever you start, follow what catches your
+      eye.
     </p>
 
     <div class="hint">
       <span class="dot"></span>
-      The Cosmic Challenge button appears once you reach the explorer page.
-      Tap it any time for ten random questions drawn from across the eight planets
-      to earn your Cosmic Challenge badge!
+      The Cosmic Challenge button appears once you reach the explorer page. Tap it
+      any time for ten random questions drawn from across the eight planets to earn
+      your Cosmic Challenge badge!
     </div>
 
     <button class="continue" onclick={() => nav.next()}>
@@ -72,8 +75,14 @@
   }
 
   @keyframes rise {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .eyebrow {
@@ -107,7 +116,7 @@
   em {
     color: var(--solar-primary-light);
     font-style: normal;
-    background: linear-gradient(transparent 65%, rgba(122,162,255,0.18) 65%);
+    background: linear-gradient(transparent 65%, rgba(122, 162, 255, 0.18) 65%);
     padding: 0 0.15em;
   }
 
@@ -117,7 +126,7 @@
     gap: 0.75rem;
     margin: 2rem 0;
     padding: 0.95rem 1.1rem;
-    background: rgba(122,162,255,0.05);
+    background: rgba(122, 162, 255, 0.05);
     border-left: 3px solid var(--tessera-primary);
     border-radius: 6px;
     font-size: 0.95rem;
@@ -135,8 +144,13 @@
     animation: blink 2s ease-in-out infinite;
   }
   @keyframes blink {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
   }
 
   .continue {
@@ -153,13 +167,20 @@
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    transition:
+      background 0.2s,
+      transform 0.2s,
+      box-shadow 0.2s;
   }
   .continue:hover {
     background: var(--tessera-primary-hover);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(122,162,255,0.35);
+    box-shadow: 0 8px 24px rgba(122, 162, 255, 0.35);
   }
-  .continue .arrow { transition: transform 0.2s; }
-  .continue:hover .arrow { transform: translateX(4px); }
+  .continue .arrow {
+    transition: transform 0.2s;
+  }
+  .continue:hover .arrow {
+    transform: translateX(4px);
+  }
 </style>

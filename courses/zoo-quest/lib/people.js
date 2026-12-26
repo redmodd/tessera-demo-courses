@@ -35,7 +35,13 @@ export const PEOPLE = {
       name: 'Pip',
       home: { r: 2, c: 7 },
       roam: true,
-      look: { skin: '#e8c49a', hair: '#3a2a1a', hairStyle: 'bun', shirt: '#4a7a8a', trousers: '#4a5060' },
+      look: {
+        skin: '#e8c49a',
+        hair: '#3a2a1a',
+        hairStyle: 'bun',
+        shirt: '#4a7a8a',
+        trousers: '#4a5060',
+      },
     },
     {
       id: 'nora',
@@ -43,7 +49,14 @@ export const PEOPLE = {
       name: 'Nora',
       home: { r: 2, c: 22 },
       roam: false,
-      look: { skin: '#c47a4a', hair: '#1a150f', hairStyle: 'ponytail', shirt: '#d06040', trousers: '#3a3a44', hat: 'sun' },
+      look: {
+        skin: '#c47a4a',
+        hair: '#1a150f',
+        hairStyle: 'ponytail',
+        shirt: '#d06040',
+        trousers: '#3a3a44',
+        hat: 'sun',
+      },
     },
     {
       id: 'lena',
@@ -51,7 +64,14 @@ export const PEOPLE = {
       name: 'Lena',
       home: { r: 6, c: 8 },
       roam: false,
-      look: { skin: '#d4a074', hair: '#8a6030', hairStyle: 'ponytail', shirt: '#e8d040', trousers: '#4a5a4a', hat: 'cap' },
+      look: {
+        skin: '#d4a074',
+        hair: '#8a6030',
+        hairStyle: 'ponytail',
+        shirt: '#e8d040',
+        trousers: '#4a5a4a',
+        hat: 'cap',
+      },
       lines: [
         'Scoops, sundaes, and our special Savanna Swirl — perfect for a hot day!',
         'Try the Elephant Tracks — chocolate chunks and peanut butter swirls. A crowd favourite.',
@@ -65,7 +85,13 @@ export const PEOPLE = {
       name: 'Rosa',
       home: { r: 6, c: 23 },
       roam: false,
-      look: { skin: '#e8b080', hair: '#4a2a10', hairStyle: 'ponytail', shirt: '#5ab84a', trousers: '#3a4048' },
+      look: {
+        skin: '#e8b080',
+        hair: '#4a2a10',
+        hairStyle: 'ponytail',
+        shirt: '#5ab84a',
+        trousers: '#3a4048',
+      },
       lines: [
         'Fresh-squeezed lemonade, iced tea, and our famous Jungle Punch — get yours!',
         'The Jungle Punch has mango, passionfruit, and a secret ingredient. Very popular!',
@@ -79,12 +105,18 @@ export const PEOPLE = {
       name: 'Ed',
       home: { r: 13, c: 23 },
       roam: false,
-      look: { skin: '#c8785a', hair: '#2a1810', hairStyle: 'short', shirt: '#4a5ab4', trousers: '#3a3844' },
+      look: {
+        skin: '#c8785a',
+        hair: '#2a1810',
+        hairStyle: 'short',
+        shirt: '#4a5ab4',
+        trousers: '#3a3844',
+      },
       lines: [
         'Plush lions, elephant keychains, snow globes — perfect souvenirs!',
         'The stuffed lion is our best seller. Honestly, I want one myself.',
         'Looking for a gift? The elephant keychain is cute and fits any budget.',
-        'Everything here is zoo-exclusive — you can\'t get these anywhere else!',
+        "Everything here is zoo-exclusive — you can't get these anywhere else!",
       ],
     },
     {
@@ -93,7 +125,14 @@ export const PEOPLE = {
       name: 'Felix',
       home: { r: 6, c: 20 },
       roam: true,
-      look: { skin: '#b07840', hair: '#1a1510', hairStyle: 'short', shirt: '#e04020', trousers: '#3a3040', hat: 'cap' },
+      look: {
+        skin: '#b07840',
+        hair: '#1a1510',
+        hairStyle: 'short',
+        shirt: '#e04020',
+        trousers: '#3a3040',
+        hat: 'cap',
+      },
       lines: [
         'Balloons! Lion, elephant, giraffe — pick your favourite animal!',
         'Get a balloon before they float away! I only have so many.',
@@ -107,12 +146,18 @@ export const PEOPLE = {
       name: 'Cleo',
       home: { r: 7, c: 21 },
       roam: false,
-      look: { skin: '#a06840', hair: '#2a1a0a', hairStyle: 'bun', shirt: '#506a8a', trousers: '#3a3038' },
+      look: {
+        skin: '#a06840',
+        hair: '#2a1a0a',
+        hairStyle: 'bun',
+        shirt: '#506a8a',
+        trousers: '#3a3038',
+      },
       lines: [
-        'The light by the fountain is gorgeous right now. I\'ve already taken two hundred shots.',
-        'I\'m the official zoo photographer. Smile and I might feature you in the newsletter!',
+        "The light by the fountain is gorgeous right now. I've already taken two hundred shots.",
+        "I'm the official zoo photographer. Smile and I might feature you in the newsletter!",
         'The trick to a great animal photo? Patience. I once waited three hours for a lion to yawn.',
-        'Tip from a pro: crouch down to the animal\'s eye level. Changes everything.',
+        "Tip from a pro: crouch down to the animal's eye level. Changes everything.",
       ],
     },
     {
@@ -121,7 +166,13 @@ export const PEOPLE = {
       name: 'Raj',
       home: { r: 11, c: 6 },
       roam: true,
-      look: { skin: '#7a4a28', hair: '#100c08', hairStyle: 'short', shirt: '#3a6a4a', trousers: '#3a3a4a' },
+      look: {
+        skin: '#7a4a28',
+        hair: '#100c08',
+        hairStyle: 'short',
+        shirt: '#3a6a4a',
+        trousers: '#3a3a4a',
+      },
     },
     {
       id: 'jen',
@@ -129,12 +180,19 @@ export const PEOPLE = {
       name: 'Jen',
       home: { r: 8, c: 8 },
       roam: false,
-      look: { skin: '#d8a07a', hair: '#2a1810', hairStyle: 'short', shirt: '#e07030', trousers: '#4a3a28', hat: 'cap' },
+      look: {
+        skin: '#d8a07a',
+        hair: '#2a1810',
+        hairStyle: 'short',
+        shirt: '#e07030',
+        trousers: '#4a3a28',
+        hat: 'cap',
+      },
       lines: [
         'Pretzels, popcorn, fruit cups — proper fuel for a full day at the zoo!',
         'The caramel popcorn is fresh. Still warm!',
-        'Cheesy pretzel or plain? Both are good, but the cheese is better. I\'m just saying.',
-        'Keep your energy up — there\'s a lot of zoo left to explore!',
+        "Cheesy pretzel or plain? Both are good, but the cheese is better. I'm just saying.",
+        "Keep your energy up — there's a lot of zoo left to explore!",
       ],
     },
     {
@@ -143,33 +201,70 @@ export const PEOPLE = {
       name: 'Walt',
       home: { r: 17, c: 14 },
       roam: false,
-      look: { skin: '#b8845a', hair: '#8a8074', hairStyle: 'short', shirt: '#8a7a4a', trousers: '#4a4438', hat: 'cap' },
+      look: {
+        skin: '#b8845a',
+        hair: '#8a8074',
+        hairStyle: 'short',
+        shirt: '#8a7a4a',
+        trousers: '#4a4438',
+        hat: 'cap',
+      },
       intro:
-        'Forty years I kept animals at this zoo. Forty years. Now I watch tourists wander past without a clue. You think you know animals? Let\'s find out.',
+        "Forty years I kept animals at this zoo. Forty years. Now I watch tourists wander past without a clue. You think you know animals? Let's find out.",
       quiz: [
         {
-          question: "A lion yawns wide and bares its teeth at a rival. What's it communicating?",
-          options: ["It's tired", "It's hungry", 'A threat or dominance display', 'A friendly greeting'],
+          question:
+            "A lion yawns wide and bares its teeth at a rival. What's it communicating?",
+          options: [
+            "It's tired",
+            "It's hungry",
+            'A threat or dominance display',
+            'A friendly greeting',
+          ],
           correct: 2,
         },
         {
-          question: 'An elephant keeps splashing mud on its back at the water hole. What\'s the main reason?',
-          options: ['It enjoys playing in water', 'Mud acts as sunscreen and repels insects', "It's marking its territory", "It's trying to attract a mate"],
+          question:
+            "An elephant keeps splashing mud on its back at the water hole. What's the main reason?",
+          options: [
+            'It enjoys playing in water',
+            'Mud acts as sunscreen and repels insects',
+            "It's marking its territory",
+            "It's trying to attract a mate",
+          ],
           correct: 1,
         },
         {
-          question: "A lion cub keeps batting and pouncing at its mother's tail. What is this?",
-          options: ['Aggression toward the mother', 'A sign of hunger', 'Play — how cubs develop hunting skills', 'Asking to be groomed'],
+          question:
+            "A lion cub keeps batting and pouncing at its mother's tail. What is this?",
+          options: [
+            'Aggression toward the mother',
+            'A sign of hunger',
+            'Play — how cubs develop hunting skills',
+            'Asking to be groomed',
+          ],
           correct: 2,
         },
         {
-          question: 'An elephant in the enclosure keeps rocking and swaying the same way, over and over. What does this signal?',
-          options: ['Excitement and happiness', "It's about to charge", "It's preparing to sleep", 'Stress or boredom — a behaviour called stereotypy'],
+          question:
+            'An elephant in the enclosure keeps rocking and swaying the same way, over and over. What does this signal?',
+          options: [
+            'Excitement and happiness',
+            "It's about to charge",
+            "It's preparing to sleep",
+            'Stress or boredom — a behaviour called stereotypy',
+          ],
           correct: 3,
         },
         {
-          question: "At the morning feed you notice an elephant standing apart from its herd. As a keeper, what's your first concern?",
-          options: ['Give it extra food', 'Call the vet — social separation often signals illness or injury', 'Leave it alone to rest', 'Move it to a different enclosure'],
+          question:
+            "At the morning feed you notice an elephant standing apart from its herd. As a keeper, what's your first concern?",
+          options: [
+            'Give it extra food',
+            'Call the vet — social separation often signals illness or injury',
+            'Leave it alone to rest',
+            'Move it to a different enclosure',
+          ],
           correct: 1,
         },
       ],
@@ -187,7 +282,7 @@ export const PEOPLE = {
         ],
         lost: [
           "Still haven't cracked a book, I see.",
-          'The animals could tell you if you\'d just watch them.',
+          "The animals could tell you if you'd just watch them.",
           "Don't waste my time unless you're ready to learn.",
         ],
       },
@@ -201,7 +296,14 @@ export const PEOPLE = {
       name: 'Maya',
       home: { r: 10, c: 4 },
       roam: false,
-      look: { skin: '#e0b48c', hair: '#5a3a22', hairStyle: 'ponytail', shirt: '#4a6f8a', trousers: '#46506b', hat: 'sun' },
+      look: {
+        skin: '#e0b48c',
+        hair: '#5a3a22',
+        hairStyle: 'ponytail',
+        shirt: '#4a6f8a',
+        trousers: '#46506b',
+        hat: 'sun',
+      },
     },
     {
       id: 'theo',
@@ -209,7 +311,14 @@ export const PEOPLE = {
       name: 'Theo',
       home: { r: 12, c: 6 },
       roam: true,
-      look: { skin: '#8a5a3c', hair: '#1b1712', hairStyle: 'short', shirt: '#9a4b3f', trousers: '#3a3a44', hat: 'cap' },
+      look: {
+        skin: '#8a5a3c',
+        hair: '#1b1712',
+        hairStyle: 'short',
+        shirt: '#9a4b3f',
+        trousers: '#3a3a44',
+        hat: 'cap',
+      },
     },
     {
       id: 'ada',
@@ -217,7 +326,13 @@ export const PEOPLE = {
       name: 'Ada',
       home: { r: 16, c: 6 },
       roam: true,
-      look: { skin: '#c98a5a', hair: '#2a2018', hairStyle: 'bun', shirt: '#4e7a52', trousers: '#5a4634' },
+      look: {
+        skin: '#c98a5a',
+        hair: '#2a2018',
+        hairStyle: 'bun',
+        shirt: '#4e7a52',
+        trousers: '#5a4634',
+      },
     },
     {
       id: 'sam',
@@ -225,7 +340,13 @@ export const PEOPLE = {
       name: 'Sam',
       home: { r: 11, c: 22 },
       roam: false,
-      look: { skin: '#6b4a30', hair: '#15110d', hairStyle: 'short', shirt: '#6b5a8a', trousers: '#3a3a44' },
+      look: {
+        skin: '#6b4a30',
+        hair: '#15110d',
+        hairStyle: 'short',
+        shirt: '#6b5a8a',
+        trousers: '#3a3a44',
+      },
     },
     {
       id: 'vendor',
@@ -233,7 +354,14 @@ export const PEOPLE = {
       name: 'Marco',
       home: { r: 17, c: 24 },
       roam: false,
-      look: { skin: '#c8813a', hair: '#2a1810', hairStyle: 'short', shirt: '#d4821a', trousers: '#4a3a28', hat: 'cap' },
+      look: {
+        skin: '#c8813a',
+        hair: '#2a1810',
+        hairStyle: 'short',
+        shirt: '#d4821a',
+        trousers: '#4a3a28',
+        hat: 'cap',
+      },
       lines: [
         'Samosas, peanuts, iced drinks — all local recipes! Help yourself.',
         'The mango lemonade is our top seller. Perfect for a hot savanna day.',
@@ -247,12 +375,22 @@ export const PEOPLE = {
       name: 'Professor Quibble',
       home: { r: 12, c: 15 },
       roam: false,
-      look: { skin: '#cda07a', hair: '#8a8378', hairStyle: 'short', shirt: '#6e3b3b', trousers: '#2e2a26', hat: 'bowler', glasses: true, bowtie: true },
+      look: {
+        skin: '#cda07a',
+        hair: '#8a8378',
+        hairStyle: 'short',
+        shirt: '#6e3b3b',
+        trousers: '#2e2a26',
+        hat: 'bowler',
+        glasses: true,
+        bowtie: true,
+      },
       intro:
         'Ah, a novice! I am Professor Quibble, and I know EVERYTHING about these beasts. I doubt you can answer even one of my questions.',
       quiz: [
         {
-          question: 'When a lion walks, which part of its foot touches the ground?',
+          question:
+            'When a lion walks, which part of its foot touches the ground?',
           options: ['Its heels', 'Its toes', 'Its knees', 'Its tail'],
           correct: 1,
         },
@@ -262,18 +400,29 @@ export const PEOPLE = {
           correct: 0,
         },
         {
-          question: 'A group of elephants is sometimes called a what, besides a herd?',
+          question:
+            'A group of elephants is sometimes called a what, besides a herd?',
           options: ['A parade', 'A pack', 'A pride', 'A flock'],
           correct: 0,
         },
         {
           question: "A lion's tongue is so rough it can do what?",
-          options: ['Scrape meat off bones', 'Cut paper', 'Glow in the dark', 'Whistle'],
+          options: [
+            'Scrape meat off bones',
+            'Cut paper',
+            'Glow in the dark',
+            'Whistle',
+          ],
           correct: 0,
         },
         {
           question: 'How can elephants sense rumbles from far away?',
-          options: ['By feeling vibrations through their feet and trunk', 'By smelling them', 'By tasting them', 'They cannot'],
+          options: [
+            'By feeling vibrations through their feet and trunk',
+            'By smelling them',
+            'By tasting them',
+            'They cannot',
+          ],
           correct: 0,
         },
       ],
@@ -306,7 +455,14 @@ export const PEOPLE = {
       name: 'Gus',
       home: { r: 7, c: 9 },
       roam: false,
-      look: { skin: '#8a5a3c', hair: '#15110d', hairStyle: 'short', shirt: '#9a4b3f', trousers: '#46506b', hat: 'cap' },
+      look: {
+        skin: '#8a5a3c',
+        hair: '#15110d',
+        hairStyle: 'short',
+        shirt: '#9a4b3f',
+        trousers: '#46506b',
+        hat: 'cap',
+      },
       lines: [
         'Welcome to the gift shop! Plush lions are our best sellers.',
         'Every postcard helps support the animals — take two!',
@@ -325,7 +481,14 @@ export const PEOPLE = {
       home: { r: 6, c: 8 },
       roam: false,
       sprite: 'keeper',
-      look: { skin: '#e0b48c', hair: '#5a3a22', hairStyle: 'ponytail', shirt: '#3f6b4a', trousers: '#4f4030', cap: '#33523a' },
+      look: {
+        skin: '#e0b48c',
+        hair: '#5a3a22',
+        hairStyle: 'ponytail',
+        shirt: '#3f6b4a',
+        trousers: '#4f4030',
+        cap: '#33523a',
+      },
       lines: [
         'Welcome to the Savanna Discovery Center! Have a look around to learn all about our animals.',
         'Welcome in! Every display here teaches you something about the savanna’s animals — explore them all.',
@@ -345,7 +508,14 @@ export const PEOPLE = {
       home: { r: 19, c: 20 },
       roam: false,
       sprite: 'keeper',
-      look: { skin: '#d9b48f', hair: '#4a4038', hairStyle: 'short', shirt: '#2f5f8a', trousers: '#33414f', cap: '#24455f' },
+      look: {
+        skin: '#d9b48f',
+        hair: '#4a4038',
+        hairStyle: 'short',
+        shirt: '#2f5f8a',
+        trousers: '#33414f',
+        cap: '#24455f',
+      },
       lines: [
         'This tent is our field camp. We watch the weather from here — and the ice itself tells us the rest.',
         'That mast with the spinning cups measures the wind and the cold, day and night, even when nobody is out here.',
@@ -359,7 +529,14 @@ export const PEOPLE = {
       name: 'Nina',
       home: { r: 10, c: 4 },
       roam: false,
-      look: { skin: '#e0b48c', hair: '#5a3a22', hairStyle: 'bun', shirt: '#3a6ea5', trousers: '#3a3a4a', hat: 'cap' },
+      look: {
+        skin: '#e0b48c',
+        hair: '#5a3a22',
+        hairStyle: 'bun',
+        shirt: '#3a6ea5',
+        trousers: '#3a3a4a',
+        hat: 'cap',
+      },
     },
     {
       id: 'omar',
@@ -367,7 +544,14 @@ export const PEOPLE = {
       name: 'Omar',
       home: { r: 12, c: 5 },
       roam: true,
-      look: { skin: '#8a5a3c', hair: '#1b1712', hairStyle: 'short', shirt: '#b23b3b', trousers: '#2e3a4a', hat: 'cap' },
+      look: {
+        skin: '#8a5a3c',
+        hair: '#1b1712',
+        hairStyle: 'short',
+        shirt: '#b23b3b',
+        trousers: '#2e3a4a',
+        hat: 'cap',
+      },
     },
     {
       id: 'yuki',
@@ -375,7 +559,13 @@ export const PEOPLE = {
       name: 'Yuki',
       home: { r: 16, c: 10 },
       roam: true,
-      look: { skin: '#e8c49a', hair: '#2a2018', hairStyle: 'ponytail', shirt: '#4e8a72', trousers: '#3a4658' },
+      look: {
+        skin: '#e8c49a',
+        hair: '#2a2018',
+        hairStyle: 'ponytail',
+        shirt: '#4e8a72',
+        trousers: '#3a4658',
+      },
     },
     {
       id: 'ben',
@@ -383,7 +573,14 @@ export const PEOPLE = {
       name: 'Ben',
       home: { r: 8, c: 18 },
       roam: false,
-      look: { skin: '#6b4a30', hair: '#15110d', hairStyle: 'short', shirt: '#5a5a8a', trousers: '#34405a', hat: 'cap' },
+      look: {
+        skin: '#6b4a30',
+        hair: '#15110d',
+        hairStyle: 'short',
+        shirt: '#5a5a8a',
+        trousers: '#34405a',
+        hat: 'cap',
+      },
     },
     {
       id: 'vendor-polar',
@@ -393,7 +590,14 @@ export const PEOPLE = {
       // There is no sign here — her lines are the hut's introduction.
       home: { r: 21, c: 7 },
       roam: false,
-      look: { skin: '#d49a6a', hair: '#3a2418', hairStyle: 'ponytail', shirt: '#c0392b', trousers: '#3a3a4a', hat: 'cap' },
+      look: {
+        skin: '#d49a6a',
+        hair: '#3a2418',
+        hairStyle: 'ponytail',
+        shirt: '#c0392b',
+        trousers: '#3a3a4a',
+        hat: 'cap',
+      },
       lines: [
         'Hot cocoa, cinnamon buns, maple toffee — everything to warm you up!',
         'The cocoa has a marshmallow snowman on top. Cutest drink in the zoo.',
@@ -407,7 +611,16 @@ export const PEOPLE = {
       name: 'Madame Glacier',
       home: { r: 15, c: 23 },
       roam: false,
-      look: { skin: '#d8c0b0', hair: '#cdd6de', hairStyle: 'bun', shirt: '#2e5a8a', trousers: '#2a2e3a', hat: 'bowler', glasses: true, bowtie: true },
+      look: {
+        skin: '#d8c0b0',
+        hair: '#cdd6de',
+        hairStyle: 'bun',
+        shirt: '#2e5a8a',
+        trousers: '#2a2e3a',
+        hat: 'bowler',
+        glasses: true,
+        bowtie: true,
+      },
       intro:
         'A wanderer on MY ice? I am Madame Glacier, and the poles hold no secret from me. I wager you can’t answer a single question correctly.',
       quiz: [
@@ -432,8 +645,14 @@ export const PEOPLE = {
           correct: 2,
         },
         {
-          question: 'Penguins and polar bears live at opposite poles. Which lives in the NORTH?',
-          options: ['The penguin', 'The polar bear', 'Both of them', 'Neither of them'],
+          question:
+            'Penguins and polar bears live at opposite poles. Which lives in the NORTH?',
+          options: [
+            'The penguin',
+            'The polar bear',
+            'Both of them',
+            'Neither of them',
+          ],
           correct: 1,
         },
       ],
@@ -466,7 +685,14 @@ export const PEOPLE = {
       home: { r: 6, c: 8 },
       roam: false,
       sprite: 'keeper',
-      look: { skin: '#8a5a3c', hair: '#15110d', hairStyle: 'short', shirt: '#3a6ea5', trousers: '#2e3a4a', cap: '#28455f' },
+      look: {
+        skin: '#8a5a3c',
+        hair: '#15110d',
+        hairStyle: 'short',
+        shirt: '#3a6ea5',
+        trousers: '#2e3a4a',
+        cap: '#28455f',
+      },
       lines: [
         'Welcome to the Polar Research Station! Have a look around to learn all about our animals.',
         'Welcome in! Every display here teaches you something about the penguins and polar bears — explore them all.',

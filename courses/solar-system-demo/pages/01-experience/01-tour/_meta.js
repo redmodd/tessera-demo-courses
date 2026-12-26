@@ -1,4 +1,4 @@
 export default {
-  title: "Tour",
-  pages: ["splash", "introduction", "explorer"],
+  title: 'Tour',
+  pages: ['splash', 'introduction', 'explorer'],
 };

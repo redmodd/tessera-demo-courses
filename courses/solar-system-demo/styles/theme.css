@@ -25,7 +25,8 @@
   --planet-neptune: #4a6fc7;
 }
 
-html, body {
+html,
+body {
   background: radial-gradient(ellipse at top, #0a1030 0%, #05060e 70%);
   color: var(--tessera-text);
   font-family: var(--tessera-font-family);
@@ -50,28 +51,41 @@ button {
   font-family: inherit;
 }
 
-.btn-primary, .btn-ghost {
+.btn-primary,
+.btn-ghost {
   width: 100%;
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: 999px;
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s,
+    opacity 0.15s;
 }
 .btn-primary {
   background: var(--tessera-primary);
   color: var(--tessera-on-primary);
   font-weight: 600;
 }
-.btn-primary:hover:not(:disabled) { background: var(--tessera-primary-hover); }
-.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary:hover:not(:disabled) {
+  background: var(--tessera-primary-hover);
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 .btn-ghost {
   background: transparent;
   color: var(--tessera-text-light);
   border: 1px solid rgba(122, 162, 255, 0.3);
 }
-.btn-ghost:hover { color: var(--tessera-text); border-color: var(--tessera-primary); }
+.btn-ghost:hover {
+  color: var(--tessera-text);
+  border-color: var(--tessera-primary);
+}
 
 ::selection {
   background: rgba(122, 162, 255, 0.4);
@@ -79,7 +93,10 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after, *::backdrop {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;

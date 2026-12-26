@@ -43,7 +43,9 @@
     {#if revealed}
       <p class="answer">{@html display.answer}</p>
     {:else}
-      <button class="reveal" onclick={() => (revealed = true)}>Reveal answer</button>
+      <button class="reveal" onclick={() => (revealed = true)}>
+        Reveal answer
+      </button>
     {/if}
   {:else}
     {#if display.intro}<p class="intro">{@html display.intro}</p>{/if}
@@ -55,7 +57,13 @@
   {/if}
 
   <button class="continue" onclick={() => dlg.close()}>Got it</button>
-  <button class="zoo-modal-close" aria-label="Close" onclick={() => dlg.close()}>✕</button>
+  <button
+    class="zoo-modal-close"
+    aria-label="Close"
+    onclick={() => dlg.close()}
+  >
+    ✕
+  </button>
 </dialog>
 
 <style>

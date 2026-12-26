@@ -3,7 +3,13 @@
   // uncollected ones as a silhouette.
   import { onMount } from 'svelte';
   import { usePersistence } from 'tessera-learn';
-  import { readStore, onStoreChange, ALL_CARDS, TOTAL_ANIMALS, REGIONS } from '../lib/zoodex.js';
+  import {
+    readStore,
+    onStoreChange,
+    ALL_CARDS,
+    TOTAL_ANIMALS,
+    REGIONS,
+  } from '../lib/zoodex.js';
   import ZoodexCard from './ZoodexCard.svelte';
   import Animal from './Animal.svelte';
   import Icon from './Icon.svelte';
@@ -43,27 +49,43 @@
   bind:this={dlg}
   class="zoodex zoo-modal"
   tabindex="-1"
-  aria-label={phase === 'detail' && selected ? `${selected.name} details` : 'Zoodex'}
+  aria-label={phase === 'detail' && selected
+    ? `${selected.name} details`
+    : 'Zoodex'}
   onclose={() => (phase = 'list')}
 >
   {#if phase === 'detail' && selected}
     <div class="bar">
       <button class="back" onclick={() => (phase = 'list')}>← Back</button>
-      <button class="close" aria-label="Close Zoodex" onclick={() => dlg.close()}>✕</button>
+      <button
+        class="close"
+        aria-label="Close Zoodex"
+        onclick={() => dlg.close()}
+      >
+        ✕
+      </button>
     </div>
     <ZoodexCard animal={selected} />
   {:else}
     <header class="bar">
       <h2>Zoodex</h2>
       <span class="count">{collected.size}/{TOTAL_ANIMALS}</span>
-      <button class="close" aria-label="Close Zoodex" onclick={() => dlg.close()}>✕</button>
+      <button
+        class="close"
+        aria-label="Close Zoodex"
+        onclick={() => dlg.close()}
+      >
+        ✕
+      </button>
     </header>
 
     <ul class="badges">
       {#each Object.values(REGIONS) as region}
         {@const earned = badges.has(region.id)}
         <li class="badge" class:earned>
-          <span class="badge-icon" aria-hidden="true"><Icon name="badge" /></span>
+          <span class="badge-icon" aria-hidden="true">
+            <Icon name="badge" />
+          </span>
           <span>{region.badgeLabel}</span>
           <span class="badge-state">{earned ? 'Earned' : 'Locked'}</span>
         </li>
@@ -74,13 +96,20 @@
       {#each ALL_CARDS as card}
         {#if collected.has(card.id)}
           <button class="tile" onclick={() => openDetail(card.id)}>
-            <span class="emoji" aria-hidden="true"><Animal kind={card.id} /></span>
+            <span class="emoji" aria-hidden="true">
+              <Animal kind={card.id} />
+            </span>
             <span class="dex">#{card.dex}</span>
             <span class="name">{card.name}</span>
           </button>
         {:else}
-          <div class="tile locked" aria-label="Animal #{card.dex}, not yet collected">
-            <span class="emoji silhouette" aria-hidden="true"><Animal kind={card.id} /></span>
+          <div
+            class="tile locked"
+            aria-label="Animal #{card.dex}, not yet collected"
+          >
+            <span class="emoji silhouette" aria-hidden="true">
+              <Animal kind={card.id} />
+            </span>
             <span class="dex">#{card.dex}</span>
             <span class="name">??????</span>
           </div>

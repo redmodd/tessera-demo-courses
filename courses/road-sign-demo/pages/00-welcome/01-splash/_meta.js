@@ -1,1 +1,1 @@
-export default { title: "Splash" };
+export default { title: 'Splash' };

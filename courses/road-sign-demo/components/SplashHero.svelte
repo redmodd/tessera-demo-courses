@@ -1,7 +1,6 @@
 <script>
   import { useNavigation, usePersistence } from 'tessera-learn';
   import SignCard from './SignCard.svelte';
-  import { sfx } from './sfx.js';
 
   const nav = useNavigation();
   const leaderboardStore = usePersistence('roadsign-leaderboard');
@@ -10,13 +9,21 @@
   const personalBest = entries.reduce((m, e) => Math.max(m, e.points ?? 0), 0);
 
   const driftingSigns = [
-    'stop', 'yield', 'speed_limit', 'curve', 'school_zone',
-    'pedestrian', 'merge', 'do_not_enter', 'railroad_crossing', 'gas',
-    'turn', 'hospital',
+    'stop',
+    'yield',
+    'speed_limit',
+    'curve',
+    'school_zone',
+    'pedestrian',
+    'merge',
+    'do_not_enter',
+    'railroad_crossing',
+    'gas',
+    'turn',
+    'hospital',
   ];
 
   function enter() {
-    sfx.unlock();
     nav.next();
   }
 </script>
@@ -32,14 +39,22 @@
 
   <div class="splash-card">
     <p class="splash-eyebrow">Road Sign Match</p>
-    <h1 id="splash-title" class="splash-title">Know your signs.<br />Beat the clock.</h1>
-    <p class="splash-tag">A fifteen-round road-sign match game. Answer fast for more points.</p>
+    <h1 id="splash-title" class="splash-title">
+      Know your signs.<br />Beat the clock.
+    </h1>
+    <p class="splash-tag">
+      A fifteen-round road-sign match game. Answer fast for more points.
+    </p>
 
     {#if personalBest > 0}
-      <p class="best">Personal best: <strong>{personalBest.toLocaleString()}</strong> pts</p>
+      <p class="best">
+        Personal best: <strong>{personalBest.toLocaleString()}</strong> pts
+      </p>
     {/if}
 
-    <button class="rs-btn rs-btn--enter" type="button" onclick={enter}>Enter the module</button>
+    <button class="rs-btn rs-btn--enter" type="button" onclick={enter}>
+      Enter the module
+    </button>
   </div>
 </section>
 
@@ -66,23 +81,83 @@
     opacity: 0.18;
     animation: drift 28s linear infinite;
   }
-  .drift-sign--0  { top:  5%; left:  6%; animation-duration: 32s; }
-  .drift-sign--1  { top: 12%; left: 70%; animation-duration: 38s; animation-direction: reverse; }
-  .drift-sign--2  { top: 25%; left: 30%; animation-duration: 42s; }
-  .drift-sign--3  { top: 38%; left: 84%; animation-duration: 30s; animation-direction: reverse; }
-  .drift-sign--4  { top: 55%; left: 12%; animation-duration: 36s; }
-  .drift-sign--5  { top: 62%; left: 60%; animation-duration: 44s; animation-direction: reverse; }
-  .drift-sign--6  { top: 78%; left: 22%; animation-duration: 34s; }
-  .drift-sign--7  { top: 84%; left: 75%; animation-duration: 40s; animation-direction: reverse; }
-  .drift-sign--8  { top: 18%; left: 50%; animation-duration: 46s; }
-  .drift-sign--9  { top: 70%; left: 42%; animation-duration: 38s; animation-direction: reverse; }
-  .drift-sign--10 { top: 45%; left: 55%; animation-duration: 50s; }
-  .drift-sign--11 { top: 90%; left:  8%; animation-duration: 28s; animation-direction: reverse; }
+  .drift-sign--0 {
+    top: 5%;
+    left: 6%;
+    animation-duration: 32s;
+  }
+  .drift-sign--1 {
+    top: 12%;
+    left: 70%;
+    animation-duration: 38s;
+    animation-direction: reverse;
+  }
+  .drift-sign--2 {
+    top: 25%;
+    left: 30%;
+    animation-duration: 42s;
+  }
+  .drift-sign--3 {
+    top: 38%;
+    left: 84%;
+    animation-duration: 30s;
+    animation-direction: reverse;
+  }
+  .drift-sign--4 {
+    top: 55%;
+    left: 12%;
+    animation-duration: 36s;
+  }
+  .drift-sign--5 {
+    top: 62%;
+    left: 60%;
+    animation-duration: 44s;
+    animation-direction: reverse;
+  }
+  .drift-sign--6 {
+    top: 78%;
+    left: 22%;
+    animation-duration: 34s;
+  }
+  .drift-sign--7 {
+    top: 84%;
+    left: 75%;
+    animation-duration: 40s;
+    animation-direction: reverse;
+  }
+  .drift-sign--8 {
+    top: 18%;
+    left: 50%;
+    animation-duration: 46s;
+  }
+  .drift-sign--9 {
+    top: 70%;
+    left: 42%;
+    animation-duration: 38s;
+    animation-direction: reverse;
+  }
+  .drift-sign--10 {
+    top: 45%;
+    left: 55%;
+    animation-duration: 50s;
+  }
+  .drift-sign--11 {
+    top: 90%;
+    left: 8%;
+    animation-duration: 28s;
+    animation-direction: reverse;
+  }
 
   @keyframes drift {
-    from { transform: translate(0, 0) rotate(0deg); }
-    50%  { transform: translate(30px, -20px) rotate(8deg); }
-    to   { transform: translate(0, 0) rotate(0deg); }
+    from {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(30px, -20px) rotate(8deg);
+    }
+    to {
+      transform: translate(0, 0) rotate(0deg);
+    }
   }
 
   .splash-card {
@@ -123,11 +198,20 @@
     color: var(--rs-warning-amber-deep);
   }
   @keyframes splash-rise {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .drift-sign, .splash-card { animation: none; }
+    .drift-sign,
+    .splash-card {
+      animation: none;
+    }
   }
 </style>

@@ -6,10 +6,16 @@
   const fraction = $derived(Math.max(0, Math.min(1, remainingMs / totalMs)));
   const offset = $derived(circ * (1 - fraction));
   const seconds = $derived(Math.max(0, Math.ceil(remainingMs / 1000)));
-  const tone = $derived(fraction < 0.2 ? 'danger' : fraction < 0.5 ? 'warn' : 'safe');
+  const tone = $derived(
+    fraction < 0.2 ? 'danger' : fraction < 0.5 ? 'warn' : 'safe',
+  );
 </script>
 
-<div class="countdown-ring countdown-ring--{tone}" style="--ring-size: {size}px;" aria-hidden="true">
+<div
+  class="countdown-ring countdown-ring--{tone}"
+  style="--ring-size: {size}px;"
+  aria-hidden="true"
+>
   <svg width={size} height={size}>
     <circle
       class="ring-track"
@@ -51,8 +57,12 @@
     stroke: var(--ring-fill, #4ade80);
     transition: stroke 0.3s ease;
   }
-  .countdown-ring--warn .ring-fill { stroke: var(--ring-fill-warn, #f59e0b); }
-  .countdown-ring--danger .ring-fill { stroke: var(--ring-fill-danger, #ef4444); }
+  .countdown-ring--warn .ring-fill {
+    stroke: var(--ring-fill-warn, #f59e0b);
+  }
+  .countdown-ring--danger .ring-fill {
+    stroke: var(--ring-fill-danger, #ef4444);
+  }
   .ring-label {
     position: absolute;
     font-weight: 700;

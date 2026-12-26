@@ -27,8 +27,8 @@
     bottom: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%) translateY(4px);
-    background: rgba(8,12,28,0.98);
-    border: 1px solid rgba(122,162,255,0.3);
+    background: rgba(8, 12, 28, 0.98);
+    border: 1px solid rgba(122, 162, 255, 0.3);
     color: var(--tessera-text);
     padding: 0.5rem 0.75rem;
     border-radius: 6px;
@@ -38,7 +38,9 @@
     max-width: 280px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.15s, transform 0.15s;
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
     z-index: 100;
     text-align: left;
     font-style: normal;

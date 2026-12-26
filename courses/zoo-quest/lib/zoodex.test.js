@@ -186,7 +186,10 @@ describe('adversary questions stay separate from keeper banks', () => {
     const quibble = PEOPLE.savanna.find((p) => p.kind === 'rival');
     expect(quibble.quiz).toHaveLength(5);
     for (const q of quibble.quiz) {
-      expect(bankQuestions.has(q.question), `overlaps a keeper question: ${q.question}`).toBe(false);
+      expect(
+        bankQuestions.has(q.question),
+        `overlaps a keeper question: ${q.question}`,
+      ).toBe(false);
     }
   });
 });

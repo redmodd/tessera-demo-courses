@@ -1,5 +1,5 @@
 <script module>
-  export const pageConfig = { title: "Splash" };
+  export const pageConfig = { title: 'Splash' };
 </script>
 
 <script>
@@ -27,7 +27,12 @@
     position: fixed;
     inset: 0;
     overflow: hidden;
-    background: radial-gradient(ellipse at center, #1a2050 0%, #060818 50%, #02030a 100%);
+    background: radial-gradient(
+      ellipse at center,
+      #1a2050 0%,
+      #060818 50%,
+      #02030a 100%
+    );
     display: flex;
     align-items: center;
     justify-content: center;
@@ -42,8 +47,14 @@
   }
 
   @keyframes drift-in {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .title {
@@ -80,7 +91,11 @@
     font-size: 1.05rem;
     cursor: pointer;
     backdrop-filter: blur(4px);
-    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    transition:
+      background 0.2s,
+      border-color 0.2s,
+      transform 0.2s,
+      box-shadow 0.2s;
   }
 
   .begin:hover {
@@ -93,5 +108,7 @@
   .begin .arrow {
     transition: transform 0.2s;
   }
-  .begin:hover .arrow { transform: translateX(4px); }
+  .begin:hover .arrow {
+    transform: translateX(4px);
+  }
 </style>

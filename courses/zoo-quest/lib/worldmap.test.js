@@ -1,5 +1,13 @@
 import { describe, test, expect } from 'vitest';
-import { walkable, resolveLink, keeperAt, isStaffDoor, isDisplay, exhibitAt, WORLD } from './worldmap.js';
+import {
+  walkable,
+  resolveLink,
+  keeperAt,
+  isStaffDoor,
+  isDisplay,
+  exhibitAt,
+  WORLD,
+} from './worldmap.js';
 import { bfs } from './engine.js';
 
 // grid: '.' path, '#' wall, '~' water, 'F' fence, 'p' pen, 'K' keeper, '>' connector
@@ -45,7 +53,12 @@ const world = {
   },
   enclosures: {
     savanna: [
-      { animal: 'lion', bounds: { r0: 1, r1: 1, c0: 1, c1: 1 }, keeper: { r: 2, c: 2 }, count: 1 },
+      {
+        animal: 'lion',
+        bounds: { r0: 1, r1: 1, c0: 1, c1: 1 },
+        keeper: { r: 2, c: 2 },
+        count: 1,
+      },
     ],
   },
 };
@@ -87,8 +100,16 @@ describe('savanna walkway to keepers', () => {
   });
 
   test('a walkable tile sits beside each keeper, reachable from the entry', () => {
-    for (const keeper of [{ r: 8, c: 26 }, { r: 19, c: 29 }]) {
-      const beside = [[-1, 0], [1, 0], [0, -1], [0, 1]]
+    for (const keeper of [
+      { r: 8, c: 26 },
+      { r: 19, c: 29 },
+    ]) {
+      const beside = [
+        [-1, 0],
+        [1, 0],
+        [0, -1],
+        [0, 1],
+      ]
         .map(([dr, dc]) => ({ r: keeper.r + dr, c: keeper.c + dc }))
         .filter((t) => walkable(savanna, t.r, t.c));
       expect(beside.length).toBeGreaterThan(0);

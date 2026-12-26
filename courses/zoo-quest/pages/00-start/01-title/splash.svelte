@@ -8,7 +8,14 @@
   const nav = useNavigation();
 
   // Every collectable sprite, savanna and polar alternating.
-  const cast = ['lion', 'penguin', 'elephant', 'polar-bear', 'squirrel', 'snowy-owl'];
+  const cast = [
+    'lion',
+    'penguin',
+    'elephant',
+    'polar-bear',
+    'squirrel',
+    'snowy-owl',
+  ];
 </script>
 
 <main class="splash">
@@ -17,7 +24,9 @@
   </div>
   <h1 class="title">Zoo&nbsp;Quest</h1>
   <p class="subtitle">Explore the zoo. Fill your Zoodex.</p>
-  <button class="start" onclick={() => nav.goTo('how-to-play')}>Press Start</button>
+  <button class="start" onclick={() => nav.goTo('how-to-play')}>
+    Press Start
+  </button>
 </main>
 
 <style>
@@ -31,8 +40,11 @@
     gap: 1rem;
     padding: 1.5rem;
     text-align: center;
-    background:
-      radial-gradient(circle at 50% 30%, var(--zoo-grass), var(--tessera-bg) 70%);
+    background: radial-gradient(
+      circle at 50% 30%,
+      var(--zoo-grass),
+      var(--tessera-bg) 70%
+    );
     color: var(--zoo-ink);
   }
   .marquee {

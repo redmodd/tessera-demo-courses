@@ -1,11 +1,11 @@
 <script module>
   export const pageConfig = {
-    title: "Road Sign Match",
+    title: 'Road Sign Match',
     quiz: {
       graded: true,
       maxAttempts: Infinity,
-      retryMode: "full",
-      feedbackMode: "immediate",
+      retryMode: 'full',
+      feedbackMode: 'immediate',
       draw: 15,
       shuffle: true,
     },

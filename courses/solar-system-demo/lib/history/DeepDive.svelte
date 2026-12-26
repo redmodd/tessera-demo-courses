@@ -5,7 +5,12 @@
 </script>
 
 <div class="deep" class:open>
-  <button class="trigger" onclick={() => (open = !open)} aria-expanded={open} aria-controls={panelId}>
+  <button
+    class="trigger"
+    onclick={() => (open = !open)}
+    aria-expanded={open}
+    aria-controls={panelId}
+  >
     <span class="badge">Deep dive</span>
     <span class="title">{title}</span>
     <span class="teaser">{teaser}</span>
@@ -21,9 +26,9 @@
 <style>
   .deep {
     margin: 2rem 0;
-    border: 1px solid rgba(122,162,255,0.2);
+    border: 1px solid rgba(122, 162, 255, 0.2);
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(122,162,255,0.04), transparent);
+    background: linear-gradient(135deg, rgba(122, 162, 255, 0.04), transparent);
   }
   .trigger {
     width: 100%;
@@ -38,13 +43,15 @@
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-areas:
-      "badge title cta"
-      "teaser teaser teaser";
+      'badge title cta'
+      'teaser teaser teaser';
     gap: 0.5rem 0.85rem;
     align-items: center;
     transition: background 0.15s;
   }
-  .trigger:hover { background: rgba(122,162,255,0.06); }
+  .trigger:hover {
+    background: rgba(122, 162, 255, 0.06);
+  }
   .badge {
     grid-area: badge;
     display: inline-block;
@@ -75,14 +82,21 @@
   }
   .body {
     padding: 1rem 1.25rem 1.25rem;
-    border-top: 1px solid rgba(122,162,255,0.15);
+    border-top: 1px solid rgba(122, 162, 255, 0.15);
     font-size: 0.95rem;
     line-height: 1.65;
   }
-  .body :global(p) { margin: 0 0 0.85rem; }
-  .body :global(p:last-child) { margin-bottom: 0; }
+  .body :global(p) {
+    margin: 0 0 0.85rem;
+  }
+  .body :global(p:last-child) {
+    margin-bottom: 0;
+  }
 
   @media (max-width: 540px) {
-    .trigger { grid-template-areas: "badge cta" "title title" "teaser teaser"; grid-template-columns: 1fr auto; }
+    .trigger {
+      grid-template-areas: 'badge cta' 'title title' 'teaser teaser';
+      grid-template-columns: 1fr auto;
+    }
   }
 </style>

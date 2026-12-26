@@ -1,5 +1,15 @@
 import { describe, test, expect } from 'vitest';
-import { WORLD, TILE, walkable, resolveLink, keeperAt, isStaffDoor, isDisplay, exhibitAt, pickEncounter } from './worldmap.js';
+import {
+  WORLD,
+  TILE,
+  walkable,
+  resolveLink,
+  keeperAt,
+  isStaffDoor,
+  isDisplay,
+  exhibitAt,
+  pickEncounter,
+} from './worldmap.js';
 import { bfs } from './engine.js';
 import { ANIMALS } from './zoodex.js';
 
@@ -50,10 +60,16 @@ describe('WORLD data invariants', () => {
         expect(walkable(grid, e.keeper.r, e.keeper.c)).toBe(false); // can't stand on the keeper
         expect(grid[e.keeper.r][e.keeper.c]).toBe(TILE.KEEPER);
         expect(keeperAt(WORLD, mapId, e.keeper)).toBe(e.animal);
-        const hasSpot = [[-1, 0], [1, 0], [0, -1], [0, 1]].some(([dr, dc]) =>
-          walkable(grid, e.keeper.r + dr, e.keeper.c + dc),
-        );
-        expect(hasSpot, `keeper ${e.animal} has no walkable neighbour to talk from`).toBe(true);
+        const hasSpot = [
+          [-1, 0],
+          [1, 0],
+          [0, -1],
+          [0, 1],
+        ].some(([dr, dc]) => walkable(grid, e.keeper.r + dr, e.keeper.c + dc));
+        expect(
+          hasSpot,
+          `keeper ${e.animal} has no walkable neighbour to talk from`,
+        ).toBe(true);
       }
     }
   });
@@ -63,9 +79,14 @@ describe('WORLD data invariants', () => {
       for (const e of encs) {
         const animal = ANIMALS[e.animal];
         expect(animal, `animal ${e.animal}`).toBeDefined();
-        expect(Array.isArray(animal.quizBank) && animal.quizBank.length > 0).toBe(true);
+        expect(
+          Array.isArray(animal.quizBank) && animal.quizBank.length > 0,
+        ).toBe(true);
         for (const q of animal.quizBank) {
-          expect(q.options[q.correct], `correct index for ${e.animal}`).toBeDefined();
+          expect(
+            q.options[q.correct],
+            `correct index for ${e.animal}`,
+          ).toBeDefined();
         }
       }
     }
@@ -76,7 +97,12 @@ describe('WORLD data invariants', () => {
       grid.forEach((row, r) =>
         row.forEach((ch, c) => {
           if (ch !== TILE.PEN) return;
-          for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+          for (const [dr, dc] of [
+            [-1, 0],
+            [1, 0],
+            [0, -1],
+            [0, 1],
+          ]) {
             const n = grid[r + dr]?.[c + dc];
             expect(
               n === TILE.PEN || n === TILE.FENCE,
@@ -92,14 +118,18 @@ describe('WORLD data invariants', () => {
     for (const mapId of Object.keys(WORLD.encounters)) {
       const grid = WORLD.maps[mapId].grid;
       const hasGrass = grid.some((row) => row.includes(TILE.GRASS));
-      expect(hasGrass, `map ${mapId} declares an encounter but has no grass`).toBe(true);
+      expect(
+        hasGrass,
+        `map ${mapId} declares an encounter but has no grass`,
+      ).toBe(true);
     }
   });
 
   // The arrival tile for a map: WORLD.start for the starting map, otherwise the entry of
   // the first inbound link that targets it.
   function arrivalTile(mapId) {
-    if (mapId === WORLD.start.map) return { r: WORLD.start.r, c: WORLD.start.c };
+    if (mapId === WORLD.start.map)
+      return { r: WORLD.start.r, c: WORLD.start.c };
     for (const links of Object.values(WORLD.links)) {
       const inbound = links.find((l) => l.to === mapId);
       if (inbound) return inbound.entry;
@@ -112,7 +142,12 @@ describe('WORLD data invariants', () => {
       const from = arrivalTile(mapId);
       // A keeper is "reachable" if a walkable tile beside it is reachable.
       for (const e of WORLD.enclosures[mapId] ?? []) {
-        const beside = [[-1, 0], [1, 0], [0, -1], [0, 1]]
+        const beside = [
+          [-1, 0],
+          [1, 0],
+          [0, -1],
+          [0, 1],
+        ]
           .map(([dr, dc]) => ({ r: e.keeper.r + dr, c: e.keeper.c + dc }))
           .filter((t) => walkable(grid, t.r, t.c));
         expect(
@@ -155,17 +190,32 @@ describe('WORLD data invariants', () => {
     });
   });
 
-  const DISPLAY_TYPES = new Set(['poster', 'diet', 'size', 'touchscreen', 'specimen', 'map']);
+  const DISPLAY_TYPES = new Set([
+    'poster',
+    'diet',
+    'size',
+    'touchscreen',
+    'specimen',
+    'map',
+  ]);
 
   test('every display station is a blocked display tile that resolves, bumps, and is reachable', () => {
     for (const [mapId, stations] of Object.entries(WORLD.exhibits ?? {})) {
       const { grid } = WORLD.maps[mapId];
       const from = arrivalTile(mapId);
       for (const { at, ...station } of stations) {
-        expect(isDisplay(grid, at.r, at.c), `display ${mapId} (${at.r},${at.c})`).toBe(true);
+        expect(
+          isDisplay(grid, at.r, at.c),
+          `display ${mapId} (${at.r},${at.c})`,
+        ).toBe(true);
         expect(walkable(grid, at.r, at.c)).toBe(false);
         expect(exhibitAt(WORLD, mapId, at)).toMatchObject(station);
-        const beside = [[-1, 0], [1, 0], [0, -1], [0, 1]]
+        const beside = [
+          [-1, 0],
+          [1, 0],
+          [0, -1],
+          [0, 1],
+        ]
           .map(([dr, dc]) => ({ r: at.r + dr, c: at.c + dc }))
           .filter((t) => walkable(grid, t.r, t.c));
         expect(
@@ -183,7 +233,10 @@ describe('WORLD data invariants', () => {
         row.forEach((ch, c) => {
           if (ch !== TILE.DISPLAY) return;
           const station = exhibitAt(WORLD, id, { r, c });
-          expect(station, `orphan display tile ${id} (${r},${c}) has no station`).not.toBeNull();
+          expect(
+            station,
+            `orphan display tile ${id} (${r},${c}) has no station`,
+          ).not.toBeNull();
         }),
       );
     }
@@ -196,12 +249,22 @@ describe('WORLD data invariants', () => {
         expect(animal, `animal ${s.animal}`).toBeDefined();
         const display = animal.exhibit?.displays?.[s.key];
         expect(display, `display ${s.animal}/${s.key}`).toBeDefined();
-        expect(DISPLAY_TYPES.has(display.type), `type ${display.type}`).toBe(true);
-        expect(typeof display.title === 'string' && display.title.length > 0).toBe(true);
+        expect(DISPLAY_TYPES.has(display.type), `type ${display.type}`).toBe(
+          true,
+        );
+        expect(
+          typeof display.title === 'string' && display.title.length > 0,
+        ).toBe(true);
         // Each display carries readable content: a fact list, or a touchscreen Q&A.
-        const hasFacts = Array.isArray(display.facts) && display.facts.length > 0;
-        const hasQA = typeof display.question === 'string' && typeof display.answer === 'string';
-        expect(hasFacts || hasQA, `display ${s.animal}/${s.key} has no content`).toBe(true);
+        const hasFacts =
+          Array.isArray(display.facts) && display.facts.length > 0;
+        const hasQA =
+          typeof display.question === 'string' &&
+          typeof display.answer === 'string';
+        expect(
+          hasFacts || hasQA,
+          `display ${s.animal}/${s.key} has no content`,
+        ).toBe(true);
       }
     }
   });
@@ -224,9 +287,10 @@ describe('WORLD data invariants', () => {
       const { grid } = WORLD.maps[id];
       grid.forEach((row, r) =>
         row.forEach((ch, c) => {
-          expect(ch, `${id} (${r},${c}) is a blocked wall tile that looks like floor`).not.toBe(
-            TILE.BUILDING,
-          );
+          expect(
+            ch,
+            `${id} (${r},${c}) is a blocked wall tile that looks like floor`,
+          ).not.toBe(TILE.BUILDING);
         }),
       );
     }
@@ -239,16 +303,27 @@ describe('WORLD data invariants', () => {
       grid.forEach((row, r) =>
         row.forEach((ch, c) => {
           if (ch !== TILE.PATH) return;
-          const bordersOutside = [[-1, 0], [1, 0], [0, -1], [0, 1]].some(([dr, dc]) => {
+          const bordersOutside = [
+            [-1, 0],
+            [1, 0],
+            [0, -1],
+            [0, 1],
+          ].some(([dr, dc]) => {
             const n = grid[r + dr]?.[c + dc];
             return n === undefined || n === TILE.VOID;
           });
           if (bordersOutside) edgeFloor.push({ r, c });
         }),
       );
-      expect(edgeFloor.length, `${id} has floor on its outer ring`).toBeGreaterThan(0);
+      expect(
+        edgeFloor.length,
+        `${id} has floor on its outer ring`,
+      ).toBeGreaterThan(0);
       for (const t of edgeFloor) {
-        expect(walkable(grid, t.r, t.c), `${id} edge floor ${JSON.stringify(t)}`).toBe(true);
+        expect(
+          walkable(grid, t.r, t.c),
+          `${id} edge floor ${JSON.stringify(t)}`,
+        ).toBe(true);
       }
     }
   });
@@ -264,10 +339,15 @@ describe('WORLD data invariants', () => {
     expect(found, 'centre has a staff-only door').not.toBeNull();
     expect(walkable(grid, found.r, found.c)).toBe(false);
     expect(isStaffDoor(grid, found.r, found.c)).toBe(true);
-    const hasSpot = [[-1, 0], [1, 0], [0, -1], [0, 1]].some(([dr, dc]) =>
-      walkable(grid, found.r + dr, found.c + dc),
+    const hasSpot = [
+      [-1, 0],
+      [1, 0],
+      [0, -1],
+      [0, 1],
+    ].some(([dr, dc]) => walkable(grid, found.r + dr, found.c + dc));
+    expect(hasSpot, 'staff door has no walkable neighbour to bump from').toBe(
+      true,
     );
-    expect(hasSpot, 'staff door has no walkable neighbour to bump from').toBe(true);
   });
 });
 

@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { penTiles, wanderStep, roamTiles } from './npc.js';
+import { penTiles, wanderStep } from './npc.js';
 
 // A 2×2 pen ringed by fence.
 const grid = [
@@ -49,7 +49,9 @@ describe('wanderStep', () => {
     const pos = { r: 1, c: 1 };
     for (const v of [0, 0.3, 0.6, 0.99]) {
       const next = wanderStep(set, pos, () => v);
-      expect(Math.abs(next.r - pos.r) + Math.abs(next.c - pos.c)).toBeLessThanOrEqual(1);
+      expect(
+        Math.abs(next.r - pos.r) + Math.abs(next.c - pos.c),
+      ).toBeLessThanOrEqual(1);
     }
   });
 
