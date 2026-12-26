@@ -7,5 +7,5 @@ export default {
   completion: { mode: 'manual' },
   scoring: { passingScore: 70 },
   export: { standard: 'web' },
-  a11y: { level: 'warn', standard: 'wcag2aa' },
+  a11y: { level: 'error' },
 };
