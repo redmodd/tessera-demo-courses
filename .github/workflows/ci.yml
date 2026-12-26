@@ -19,6 +19,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
       - run: pnpm exec vitest run
       - run: pnpm exec playwright install --with-deps chromium
       - name: Validate, audit and export every course
