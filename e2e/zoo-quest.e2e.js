@@ -8,14 +8,15 @@ test('walk, enter a building, open an exhibit, and resume there', async ({
 }) => {
   const status = page.locator('.sr-status');
   // Tiles are aria-hidden and unlabelled, so find them by position in the grid.
-  const clickTile = (map, r, c, options) =>
+  const clickTile = (map, r, c) =>
     page
       .locator('.cell')
       .nth(r * WORLD.maps[map].cols + c)
-      .click(options);
+      .click();
 
   // Patrons wander at random and can block a path; a high roll keeps them in place.
   await page.addInitScript(() => (Math.random = () => 0.999));
+  await page.clock.install();
   await page.goto('/');
   await page.getByRole('button', { name: 'Press Start' }).click();
   await page.getByRole('button', { name: 'Start exploring' }).click();
@@ -32,20 +33,14 @@ test('walk, enter a building, open an exhibit, and resume there', async ({
   await clickTile('plaza', 10, 31);
   await expect(status).toContainText('Savanna');
 
-  // Clicks are ignored while a map fades in, so retry the first one on each map. A click that
-  // worked late makes the tile unclickable, so check for that first and don't wait long.
-  await expect(async () => {
-    if (!(await status.textContent()).includes('Discovery Center'))
-      await clickTile('savanna', 6, 8, { timeout: 1000 });
-    await expect(status).toContainText('Discovery Center', { timeout: 500 });
-  }).toPass();
+  // Clicks are ignored while a map fades in, so run the clock past the fade.
+  await page.clock.runFor(1000);
+  await clickTile('savanna', 6, 8);
+  await expect(status).toContainText('Discovery Center');
 
+  await page.clock.runFor(1000);
+  await clickTile('discovery', 2, 2);
   const exhibit = page.getByRole('dialog');
-  await expect(async () => {
-    if (!(await exhibit.isVisible()))
-      await clickTile('discovery', 2, 2, { timeout: 1000 });
-    await expect(exhibit).toBeVisible({ timeout: 500 });
-  }).toPass();
   await exhibit.getByRole('button', { name: 'Got it' }).click();
   await expect(exhibit).toBeHidden();
 

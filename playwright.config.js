@@ -6,7 +6,6 @@ export default defineConfig({
   testDir: 'e2e',
   // Not .test.js or .spec.js, which Vitest would also pick up.
   testMatch: '*.e2e.js',
-  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   use: {
     viewport: { width: 1280, height: 960 },

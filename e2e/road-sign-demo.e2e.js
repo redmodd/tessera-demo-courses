@@ -1,30 +1,23 @@
-import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { SIGNS } from '../courses/road-sign-demo/components/road-signs.js';
 
 test.use({ baseURL: `http://localhost:${process.env.ROAD_SIGN_DEMO_PORT}` });
 
-// Vite inlines small SVGs, so signs are matched by content rather than filename.
-const normalize = (svg) => svg.replaceAll('"', "'").replace(/\s+/g, '');
-const svgOf = (sign) =>
-  normalize(
-    readFileSync(
-      new URL(
-        `../courses/road-sign-demo/assets/signs/${sign.file}`,
-        import.meta.url,
-      ),
-      'utf8',
-    ),
-  );
-
 async function answerFor(round) {
-  const prompt = (await round.locator('.prompt p').innerText()).trim();
+  const prompt = await round.locator('.prompt p').innerText();
   const sign = round.locator('.prompt img');
   if (await sign.count()) {
-    const svg = normalize(
-      await sign.evaluate(async (img) => (await fetch(img.src)).text()),
+    // Vite inlines small SVGs, so ask the dev server for each sign's URL.
+    const urls = await round.page().evaluate(
+      (files) =>
+        Promise.all(
+          files.map(
+            async (f) => (await import(`/assets/signs/${f}?url`)).default,
+          ),
+        ),
+      SIGNS.map((s) => s.file),
     );
-    return SIGNS.find((s) => svgOf(s) === svg).name;
+    return SIGNS[urls.indexOf(await sign.getAttribute('src'))].name;
   }
   const match = SIGNS.find((s) => s.name === prompt || s.scenario === prompt);
   if (match) return match.name;
