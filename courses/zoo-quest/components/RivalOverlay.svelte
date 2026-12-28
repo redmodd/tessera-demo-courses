@@ -73,7 +73,7 @@
 
 <dialog
   bind:this={dlg}
-  use:zooDialog
+  {@attach zooDialog}
   class="rival zoo-modal"
   tabindex="-1"
   aria-labelledby="rival-title"
@@ -90,7 +90,7 @@
     <p class="prompt intro">{patron.intro}</p>
     <button class="continue" onclick={startQuiz}>I’m ready →</button>
   {:else if phase === 'quiz'}
-    {@const q = questions[qIndex]}
+    {const q = $derived(questions[qIndex])}
     <h2 id="rival-title">{patron.name}</h2>
     <p class="prompt">
       <span class="count">Question {qIndex + 1} of {questions.length}</span>
@@ -100,10 +100,14 @@
     <div class="choices">
       {#each q.options as opt, i}
         <button
-          class="choice"
-          class:picked={picks[qIndex] === i}
-          class:right={revealed && i === q.correct}
-          class:wrong={revealed && picks[qIndex] === i && i !== q.correct}
+          class={[
+            'choice',
+            {
+              picked: picks[qIndex] === i,
+              right: revealed && i === q.correct,
+              wrong: revealed && picks[qIndex] === i && i !== q.correct,
+            },
+          ]}
           aria-pressed={picks[qIndex] === i}
           disabled={revealed}
           onclick={() => choose(i)}
@@ -114,7 +118,7 @@
     </div>
 
     {#if revealed}
-      {@const right = picks[qIndex] === q.correct}
+      {const right = $derived(picks[qIndex] === q.correct)}
       <p class="fb {right ? 'right' : 'wrong'}" role="status">
         {right ? reactions.right : reactions.wrong}
       </p>

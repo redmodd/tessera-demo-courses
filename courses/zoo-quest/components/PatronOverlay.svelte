@@ -16,7 +16,7 @@
 
 <dialog
   bind:this={dlg}
-  use:zooDialog
+  {@attach zooDialog}
   class="patron zoo-modal"
   tabindex="-1"
   aria-labelledby="patron-title"

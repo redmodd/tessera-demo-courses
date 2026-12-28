@@ -6,8 +6,7 @@
 
 {#if children}
   <button
-    class="card expandable"
-    class:open
+    class={['card expandable', { open }]}
     onclick={() => (open = !open)}
     aria-expanded={open}
     aria-controls={panelId}
@@ -23,7 +22,7 @@
       </div>
       {#if summary}<p class="summary">{summary}</p>{/if}
     </div>
-    <span class="chev" class:rotated={open} aria-hidden="true">▾</span>
+    <span class={['chev', { rotated: open }]} aria-hidden="true">▾</span>
   </button>
   {#if open}
     <div class="expanded" id={panelId}>

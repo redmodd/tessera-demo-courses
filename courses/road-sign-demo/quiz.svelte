@@ -227,8 +227,7 @@
 
 <div
   bind:this={host}
-  class="game-shell"
-  class:submitted={quiz.state === 'submitted'}
+  class={['game-shell', { submitted: quiz.state === 'submitted' }]}
   role="region"
   aria-label="Road Sign Match game"
 >
@@ -273,7 +272,7 @@
 
     <div class="rounds-stack {flashKind ? `flash-${flashKind}` : ''}">
       {#each quiz.questions as q, i (q.id)}
-        <div class="round-wrapper" class:active={i === currentIndex}>
+        <div class={['round-wrapper', { active: i === currentIndex }]}>
           {#if q.render}{@render q.render()}{/if}
         </div>
       {/each}
@@ -288,11 +287,12 @@
     </div>
   {:else if quiz.state === 'submitted'}
     <div
-      class="results"
-      class:results-passed={passed}
-      class:results-failed={!passed}
+      class={[
+        'results',
+        { 'results-passed': passed, 'results-failed': !passed },
+      ]}
     >
-      <p class="results-eyebrow" class:complete={moduleComplete}>
+      <p class={['results-eyebrow', { complete: moduleComplete }]}>
         {moduleComplete ? 'Module complete' : 'Try again'}
       </p>
       <h2 class="results-title">

@@ -4,7 +4,7 @@
   const panelId = `deep-dive-${Math.random().toString(36).slice(2, 9)}`;
 </script>
 
-<div class="deep" class:open>
+<div class={['deep', { open }]}>
   <button
     class="trigger"
     onclick={() => (open = !open)}

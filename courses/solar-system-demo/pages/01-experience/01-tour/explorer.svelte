@@ -112,8 +112,7 @@
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <div
-    class="system-stage"
-    class:dragging
+    class={['system-stage', { dragging }]}
     role="application"
     aria-label="Solar system view. Drag with the mouse, or use arrow keys to pan and Home to reset."
     tabindex="0"
@@ -124,8 +123,7 @@
     onkeydown={onStageKeydown}
   >
     <div
-      class="system"
-      class:dimmed={selected !== null}
+      class={['system', { dimmed: selected !== null }]}
       style="--pan-x: {panX}px; --pan-y: {panY}px;"
       role="group"
       aria-label="Interactive solar system"
@@ -151,9 +149,10 @@
         "
         >
           <button
-            class="planet"
-            class:visited={visited.has(p.slug)}
-            class:active={selected === p.slug}
+            class={[
+              'planet',
+              { visited: visited.has(p.slug), active: selected === p.slug },
+            ]}
             style="
             --planet-size: {p.size}px;
             --planet-color: {p.color};
@@ -166,17 +165,17 @@
             onblur={() => (hovered = null)}
             aria-label={`Open ${p.name}${progressLabel(p.slug)}`}
           >
-            <span class="planet-body" class:rings={p.hasRings}></span>
+            <span class={['planet-body', { rings: p.hasRings }]}></span>
             {#if visited.has(p.slug)}
               <span class="visited-badge" aria-hidden="true">✓</span>
             {:else if sections[p.slug]}
-              {@const [opened, total] = sections[p.slug]}
+              {const [opened, total] = $derived(sections[p.slug])}
               <span
                 class="visited-badge partial"
                 style="--progress: {(opened / total) * 100}%;"
               ></span>
             {/if}
-            <span class="planet-label" class:show={hovered === p.slug}>
+            <span class={['planet-label', { show: hovered === p.slug }]}>
               {p.name}{#if visited.has(p.slug)}<span
                   class="label-check"
                   aria-hidden="true"
@@ -232,7 +231,8 @@
         class="hero-art"
         style="--planet-color: {selectedPlanet.color}; --planet-accent: {selectedPlanet.accent};"
       >
-        <span class="hero-planet" class:rings={selectedPlanet.hasRings}></span>
+        <span class={['hero-planet', { rings: selectedPlanet.hasRings }]}
+        ></span>
       </div>
       <h2 id="panel-title">{selectedPlanet.name}</h2>
       <p class="subtitle">{selectedPlanet.subtitle}</p>

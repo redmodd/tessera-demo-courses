@@ -17,8 +17,7 @@
         id={panelId(i)}
         role="tabpanel"
         aria-labelledby={tabId(i)}
-        class="frame"
-        class:visible={i === activeIndex}
+        class={['frame', { visible: i === activeIndex }]}
         aria-hidden={i !== activeIndex}
       >
         <figure class="frame-figure">
@@ -51,8 +50,7 @@
       <button
         type="button"
         id={tabId(i)}
-        class="thumb"
-        class:active={i === activeIndex}
+        class={['thumb', { active: i === activeIndex }]}
         role="tab"
         aria-selected={i === activeIndex}
         aria-controls={panelId(i)}

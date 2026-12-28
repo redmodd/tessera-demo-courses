@@ -81,8 +81,8 @@
 
     <ul class="badges">
       {#each Object.values(REGIONS) as region}
-        {@const earned = badges.has(region.id)}
-        <li class="badge" class:earned>
+        {const earned = $derived(badges.has(region.id))}
+        <li class={['badge', { earned }]}>
           <span class="badge-icon" aria-hidden="true">
             <Icon name="badge" />
           </span>

@@ -69,14 +69,14 @@
 
 <dialog
   bind:this={dlg}
-  use:zooDialog
+  {@attach zooDialog}
   class="keeper zoo-modal"
   tabindex="-1"
   aria-labelledby="keeper-title"
   onclose={() => onResolve()}
 >
   {#if phase === 'quiz'}
-    {@const q = questions[qIndex]}
+    {const q = $derived(questions[qIndex])}
     <div class="who" aria-hidden="true"><Keeper {...KEEPERS[animal.id]} /></div>
     <h2 id="keeper-title">The {animal.name} Keeper</h2>
     <p class="prompt">
@@ -87,8 +87,7 @@
     <div class="choices">
       {#each q.options as opt, i}
         <button
-          class="choice"
-          class:picked={picks[qIndex] === i}
+          class={['choice', { picked: picks[qIndex] === i }]}
           aria-pressed={picks[qIndex] === i}
           disabled={feedback === 'correct'}
           onclick={() => choose(i)}

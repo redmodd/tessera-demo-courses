@@ -52,7 +52,7 @@
   </button>
 {/if}
 
-<main class="course-main" class:chromeless={isChromeless}>
+<main class={['course-main', { chromeless: isChromeless }]}>
   {@render page()}
 </main>
 

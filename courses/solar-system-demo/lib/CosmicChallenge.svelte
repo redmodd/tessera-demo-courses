@@ -232,8 +232,8 @@
 <Modal bind:open label="Cosmic Challenge" onclose={resetPhase}>
   {#snippet children({ close })}
     {#if phase === 'playing'}
-      {@const q = questions[index]}
-      {@const kind = q.kind ?? 'mc'}
+      {const q = $derived(questions[index])}
+      {const kind = $derived(q.kind ?? 'mc')}
       {#key index}
         <ChallengeInteractionReporter
           question={q}
@@ -252,10 +252,14 @@
         <div class="options">
           {#each q.options as opt, i}
             <button
-              class="opt"
-              class:correct={answered && i === q.correct}
-              class:wrong={answered && i === mcSelected && i !== q.correct}
-              class:dim={answered && i !== q.correct && i !== mcSelected}
+              class={[
+                'opt',
+                {
+                  correct: answered && i === q.correct,
+                  wrong: answered && i === mcSelected && i !== q.correct,
+                  dim: answered && i !== q.correct && i !== mcSelected,
+                },
+              ]}
               disabled={answered}
               onclick={() => pickOption(i)}
             >
@@ -270,10 +274,10 @@
         </p>
         <ol class="seq">
           {#each seqOrder as item, i (item)}
-            {@const correctIdx = q.items.indexOf(item)}
-            {@const placed = answered && correctIdx === i}
-            {@const misplaced = answered && correctIdx !== i}
-            <li class="seq-item" class:placed class:misplaced>
+            {const correctIdx = $derived(q.items.indexOf(item))}
+            {const placed = $derived(answered && correctIdx === i)}
+            {const misplaced = $derived(answered && correctIdx !== i)}
+            <li class={['seq-item', { placed, misplaced }]}>
               <span class="seq-pos">{i + 1}</span>
               <span class="seq-label">{item}</span>
               {#if answered}
@@ -315,16 +319,22 @@
         <div class="match-grid">
           <ul class="match-col">
             {#each q.pairs as p (p.left)}
-              {@const assigned = matchAssignments[p.left]}
-              {@const ok = answered && assigned === p.right}
-              {@const bad = answered && assigned && assigned !== p.right}
+              {const assigned = $derived(matchAssignments[p.left])}
+              {const ok = $derived(answered && assigned === p.right)}
+              {const bad = $derived(
+                answered && assigned && assigned !== p.right,
+              )}
               <li>
                 <button
-                  class="match-pill match-left"
-                  class:armed={matchArmedLeft === p.left}
-                  class:assigned={!!assigned && !answered}
-                  class:correct={ok}
-                  class:wrong={bad}
+                  class={[
+                    'match-pill match-left',
+                    {
+                      armed: matchArmedLeft === p.left,
+                      assigned: !!assigned && !answered,
+                      correct: ok,
+                      wrong: bad,
+                    },
+                  ]}
                   disabled={answered}
                   aria-pressed={matchArmedLeft === p.left}
                   onclick={() => pickLeft(p.left)}
@@ -339,23 +349,31 @@
           </ul>
           <ul class="match-col">
             {#each matchRightOrder as r (r)}
-              {@const usedBy = Object.keys(matchAssignments).find(
-                (l) => matchAssignments[l] === r,
+              {const usedBy = $derived(
+                Object.keys(matchAssignments).find(
+                  (l) => matchAssignments[l] === r,
+                ),
               )}
-              {@const ok =
+              {const ok = $derived(
                 answered &&
-                usedBy &&
-                q.pairs.find((p) => p.left === usedBy)?.right === r}
-              {@const bad =
+                  usedBy &&
+                  q.pairs.find((p) => p.left === usedBy)?.right === r,
+              )}
+              {const bad = $derived(
                 answered &&
-                usedBy &&
-                q.pairs.find((p) => p.left === usedBy)?.right !== r}
+                  usedBy &&
+                  q.pairs.find((p) => p.left === usedBy)?.right !== r,
+              )}
               <li>
                 <button
-                  class="match-pill match-right"
-                  class:assigned={!!usedBy && !answered}
-                  class:correct={ok}
-                  class:wrong={bad}
+                  class={[
+                    'match-pill match-right',
+                    {
+                      assigned: !!usedBy && !answered,
+                      correct: ok,
+                      wrong: bad,
+                    },
+                  ]}
                   disabled={answered}
                   onclick={() => pickRight(r)}
                 >
@@ -376,8 +394,10 @@
           </div>
         {/if}
       {:else if kind === 'slider'}
-        {@const correctPct = ((q.correct - q.min) / (q.max - q.min)) * 100}
-        {@const tolPct = (q.tolerance / (q.max - q.min)) * 100}
+        {const correctPct = $derived(
+          ((q.correct - q.min) / (q.max - q.min)) * 100,
+        )}
+        {const tolPct = $derived((q.tolerance / (q.max - q.min)) * 100)}
         <div class="slider-wrap">
           <div class="slider-readout">
             <span class="slider-value">{fmtSliderValue(sliderValue, q)}</span>
@@ -438,8 +458,7 @@
             {#if answered}
               {#each Array.isArray(q.target) ? q.target : [q.target] as zone}
                 <span
-                  class="hotspot-target"
-                  class:hit={lastCorrect}
+                  class={['hotspot-target', { hit: lastCorrect }]}
                   style="left:{zone.cx}%; top:{zone.cy}%; width:{zone.r *
                     2}%; padding-bottom:{zone.r * 2}%;"
                 ></span>
@@ -500,7 +519,7 @@
         </button>
       {/if}
     {:else if phase === 'finished'}
-      {@const band = scoreBand(correctCount)}
+      {const band = $derived(scoreBand(correctCount))}
       <div class="result">
         <div class="result-emoji"><Icon name={band.icon} /></div>
         <div class="result-score">{correctCount} / 10</div>

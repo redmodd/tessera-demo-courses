@@ -21,7 +21,7 @@
 
 <dialog
   bind:this={dlg}
-  use:zooDialog
+  {@attach zooDialog}
   class="exhibit-info zoo-modal"
   tabindex="-1"
   aria-labelledby="exhibit-info-title"

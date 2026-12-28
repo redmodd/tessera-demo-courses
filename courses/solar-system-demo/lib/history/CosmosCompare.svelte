@@ -9,8 +9,7 @@
     <button
       type="button"
       id="cosmos-tab-geo"
-      class="tab"
-      class:active={active === 'geo'}
+      class={['tab', { active: active === 'geo' }]}
       role="tab"
       aria-selected={active === 'geo'}
       aria-controls="cosmos-panel-geo"
@@ -24,8 +23,7 @@
     <button
       type="button"
       id="cosmos-tab-helio"
-      class="tab"
-      class:active={active === 'helio'}
+      class={['tab', { active: active === 'helio' }]}
       role="tab"
       aria-selected={active === 'helio'}
       aria-controls="cosmos-panel-helio"

@@ -68,7 +68,7 @@
 
     <div class="cards" role="radiogroup" aria-label="Choices">
       {#each round.cards as card (card.id)}
-        {@const state = cardState(card.id)}
+        {const state = $derived(cardState(card.id))}
         <button
           type="button"
           role="radio"
