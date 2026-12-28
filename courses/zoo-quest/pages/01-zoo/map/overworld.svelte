@@ -4,6 +4,7 @@
 
 <script>
   import { onMount, onDestroy, tick, untrack } from 'svelte';
+  import { prefersReducedMotion } from 'svelte/motion';
   import { usePersistence } from 'tessera-learn';
   import {
     WORLD,
@@ -169,9 +170,8 @@
       !!exhibit,
   );
 
-  const reduceMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  // Read once: the wander timers are only set up on mount.
+  const reduceMotion = prefersReducedMotion.current;
 
   const tx = $derived(camOffset((pos.c + 0.5) * TILE, map.cols * TILE, winW));
   const ty = $derived(camOffset((pos.r + 0.5) * TILE, map.rows * TILE, winH));
@@ -684,7 +684,8 @@
 >
   <div
     class={[
-      `board area-${mapId}`,
+      'board',
+      `area-${mapId}`,
       { interior, smooth: !reduceMotion && !snap },
     ]}
     style="--step:{STEP_MS}ms; --water-shore:{shoreFill}; width:{map.cols *
@@ -833,41 +834,22 @@
             height={p.h}
             filter="url(#pen-grass-{mapId})"
           />
-          {const fx = $derived(p.x + TILE / 2)}
-          {const fy = $derived(p.y + TILE / 2)}
-          {const fw = $derived(p.w - TILE)}
-          {const fh = $derived(p.h - TILE)}
+          {const fence = $derived({
+            x: p.x + TILE / 2,
+            y: p.y + TILE / 2,
+            width: p.w - TILE,
+            height: p.h - TILE,
+            rx: 12,
+            fill: 'none',
+          })}
           <rect
-            x={fx}
-            y={fy}
-            width={fw}
-            height={fh}
-            rx="12"
-            fill="none"
+            {...fence}
             stroke="#5a4634"
             stroke-width="22"
             stroke-dasharray="9 47"
           />
-          <rect
-            x={fx}
-            y={fy}
-            width={fw}
-            height={fh}
-            rx="12"
-            fill="none"
-            stroke="#8a6a44"
-            stroke-width="11"
-          />
-          <rect
-            x={fx}
-            y={fy}
-            width={fw}
-            height={fh}
-            rx="12"
-            fill="none"
-            stroke="#a9844f"
-            stroke-width="3"
-          />
+          <rect {...fence} stroke="#8a6a44" stroke-width="11" />
+          <rect {...fence} stroke="#a9844f" stroke-width="3" />
         {/each}
       </svg>
     {/if}

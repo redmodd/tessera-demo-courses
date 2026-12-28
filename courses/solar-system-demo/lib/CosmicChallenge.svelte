@@ -21,6 +21,8 @@
   let phase = $state('idle');
   let questions = $state([]);
   let index = $state(0);
+  const q = $derived(questions[index]);
+  const kind = $derived(q?.kind ?? 'mc');
   let answered = $state(false);
   let lastCorrect = $state(false);
   let correctCount = $state(0);
@@ -37,19 +39,17 @@
     questions = drawTen();
     index = 0;
     correctCount = 0;
-    setupQuestion(0);
+    setupQuestion();
     phase = 'playing';
   }
 
-  function setupQuestion(i) {
+  function setupQuestion() {
     answered = false;
     lastCorrect = false;
     mcSelected = null;
     matchAssignments = {};
     matchArmedLeft = null;
     hotspotPick = null;
-    const q = questions[i];
-    const kind = q.kind ?? 'mc';
     if (kind === 'sequencing') {
       seqOrder = shuffleAway(q.items);
     }
@@ -74,8 +74,7 @@
     return order;
   }
 
-  function currentAnswer(q) {
-    const kind = q.kind ?? 'mc';
+  function currentAnswer() {
     if (kind === 'mc') return mcSelected;
     if (kind === 'sequencing') return seqOrder;
     if (kind === 'matching') return matchAssignments;
@@ -84,9 +83,8 @@
     return null;
   }
 
-  function canSubmit(q) {
+  function canSubmit() {
     if (answered) return false;
-    const kind = q.kind ?? 'mc';
     if (kind === 'matching')
       return q.pairs.every((p) => matchAssignments[p.left]);
     if (kind === 'hotspot') return hotspotPick != null;
@@ -94,11 +92,9 @@
   }
 
   function commit() {
-    const q = questions[index];
-    const ok = isAnswerCorrect(q, currentAnswer(q));
-    lastCorrect = ok;
+    lastCorrect = isAnswerCorrect(q, currentAnswer());
     answered = true;
-    if (ok) correctCount++;
+    if (lastCorrect) correctCount++;
   }
 
   function pickOption(i) {
@@ -186,7 +182,7 @@
   function next() {
     if (index < questions.length - 1) {
       index++;
-      setupQuestion(index);
+      setupQuestion();
     } else {
       phase = 'finished';
       if (best === null || correctCount > best) {
@@ -232,12 +228,10 @@
 <Modal bind:open label="Cosmic Challenge" onclose={resetPhase}>
   {#snippet children({ close })}
     {#if phase === 'playing'}
-      {const q = $derived(questions[index])}
-      {const kind = $derived(q.kind ?? 'mc')}
       {#key index}
         <ChallengeInteractionReporter
           question={q}
-          getAnswer={() => currentAnswer(q)}
+          getAnswer={currentAnswer}
           submitNow={answered}
         />
       {/key}
@@ -275,9 +269,16 @@
         <ol class="seq">
           {#each seqOrder as item, i (item)}
             {const correctIdx = $derived(q.items.indexOf(item))}
-            {const placed = $derived(answered && correctIdx === i)}
-            {const misplaced = $derived(answered && correctIdx !== i)}
-            <li class={['seq-item', { placed, misplaced }]}>
+            {const inPlace = $derived(correctIdx === i)}
+            <li
+              class={[
+                'seq-item',
+                {
+                  placed: answered && inPlace,
+                  misplaced: answered && !inPlace,
+                },
+              ]}
+            >
               <span class="seq-pos">{i + 1}</span>
               <span class="seq-label">{item}</span>
               {#if answered}
@@ -320,10 +321,7 @@
           <ul class="match-col">
             {#each q.pairs as p (p.left)}
               {const assigned = $derived(matchAssignments[p.left])}
-              {const ok = $derived(answered && assigned === p.right)}
-              {const bad = $derived(
-                answered && assigned && assigned !== p.right,
-              )}
+              {const ok = $derived(assigned === p.right)}
               <li>
                 <button
                   class={[
@@ -331,8 +329,8 @@
                     {
                       armed: matchArmedLeft === p.left,
                       assigned: !!assigned && !answered,
-                      correct: ok,
-                      wrong: bad,
+                      correct: answered && ok,
+                      wrong: answered && !ok,
                     },
                   ]}
                   disabled={answered}
@@ -355,14 +353,7 @@
                 ),
               )}
               {const ok = $derived(
-                answered &&
-                  usedBy &&
-                  q.pairs.find((p) => p.left === usedBy)?.right === r,
-              )}
-              {const bad = $derived(
-                answered &&
-                  usedBy &&
-                  q.pairs.find((p) => p.left === usedBy)?.right !== r,
+                q.pairs.some((p) => p.left === usedBy && p.right === r),
               )}
               <li>
                 <button
@@ -370,8 +361,8 @@
                     'match-pill match-right',
                     {
                       assigned: !!usedBy && !answered,
-                      correct: ok,
-                      wrong: bad,
+                      correct: answered && ok,
+                      wrong: answered && !ok,
                     },
                   ]}
                   disabled={answered}
@@ -493,7 +484,7 @@
         <button
           class="btn-primary"
           type="button"
-          disabled={!canSubmit(q)}
+          disabled={!canSubmit()}
           onclick={commit}
         >
           Submit answer

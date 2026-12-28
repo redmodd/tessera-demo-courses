@@ -3,7 +3,7 @@
   // Each Term gets a stable id so aria-describedby can point at the tooltip
   // text node — pseudo-element content (::after attr(data-tip)) is not
   // exposed to assistive tech.
-  const tipId = `term-tip-${Math.random().toString(36).slice(2, 9)}`;
+  const tipId = $props.id();
 </script>
 
 <button type="button" class="term" aria-describedby={tipId}>

@@ -1,8 +1,22 @@
 <script>
   let { name, agency, dates, summary = '', children } = $props();
   let open = $state(false);
-  const panelId = `mission-${Math.random().toString(36).slice(2, 9)}`;
+  const panelId = $props.id();
 </script>
+
+{#snippet details()}
+  <div class="patch" aria-hidden="true">
+    <span class="patch-inner">{name.charAt(0)}</span>
+  </div>
+  <div class="info">
+    <strong>{name}</strong>
+    <div class="line">
+      <span class="agency">{agency}</span>
+      <span class="dates">{dates}</span>
+    </div>
+    {#if summary}<p class="summary">{summary}</p>{/if}
+  </div>
+{/snippet}
 
 {#if children}
   <button
@@ -11,17 +25,7 @@
     aria-expanded={open}
     aria-controls={panelId}
   >
-    <div class="patch" aria-hidden="true">
-      <span class="patch-inner">{name.charAt(0)}</span>
-    </div>
-    <div class="info">
-      <strong>{name}</strong>
-      <div class="line">
-        <span class="agency">{agency}</span>
-        <span class="dates">{dates}</span>
-      </div>
-      {#if summary}<p class="summary">{summary}</p>{/if}
-    </div>
+    {@render details()}
     <span class={['chev', { rotated: open }]} aria-hidden="true">▾</span>
   </button>
   {#if open}
@@ -31,17 +35,7 @@
   {/if}
 {:else}
   <div class="card">
-    <div class="patch" aria-hidden="true">
-      <span class="patch-inner">{name.charAt(0)}</span>
-    </div>
-    <div class="info">
-      <strong>{name}</strong>
-      <div class="line">
-        <span class="agency">{agency}</span>
-        <span class="dates">{dates}</span>
-      </div>
-      {#if summary}<p class="summary">{summary}</p>{/if}
-    </div>
+    {@render details()}
   </div>
 {/if}
 

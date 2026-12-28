@@ -1,10 +1,10 @@
 <script>
   let { title, teaser, children } = $props();
   let open = $state(false);
-  const panelId = `deep-dive-${Math.random().toString(36).slice(2, 9)}`;
+  const panelId = $props.id();
 </script>
 
-<div class={['deep', { open }]}>
+<div class="deep">
   <button
     class="trigger"
     onclick={() => (open = !open)}

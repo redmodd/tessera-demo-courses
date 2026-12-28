@@ -181,9 +181,7 @@
       </button>
       <ol class="rail-inner">
         {#each keyDates as d, i}
-          {const locked = $derived(
-            d.chapterIndex !== undefined && d.chapterIndex >= totalRevealed,
-          )}
+          {const locked = $derived(d.chapterIndex >= totalRevealed)}
           <li>
             <a
               class={[

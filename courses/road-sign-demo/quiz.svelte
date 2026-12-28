@@ -286,12 +286,7 @@
       {timeAnnouncement}
     </div>
   {:else if quiz.state === 'submitted'}
-    <div
-      class={[
-        'results',
-        { 'results-passed': passed, 'results-failed': !passed },
-      ]}
-    >
+    <div class={['results', passed ? 'results-passed' : 'results-failed']}>
       <p class={['results-eyebrow', { complete: moduleComplete }]}>
         {moduleComplete ? 'Module complete' : 'Try again'}
       </p>

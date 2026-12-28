@@ -2,7 +2,6 @@
   let { entries = [] } = $props();
 
   const sorted = $derived(entries.slice().sort((a, b) => b.points - a.points));
-  const personalBest = $derived(sorted[0]?.points ?? 0);
 
   function formatDate(ts) {
     const d = new Date(ts);
@@ -26,10 +25,7 @@
     <ol class="lb-list">
       {#each sorted as e, i (e.finishedAt)}
         <li
-          class={[
-            'lb-row',
-            { best: i === 0 && e.points === personalBest, latest: e.latest },
-          ]}
+          class={['lb-row', { best: i === 0, latest: e.latest }]}
           aria-current={e.latest ? 'true' : undefined}
         >
           {#if i === 0}
@@ -45,7 +41,7 @@
             <span class="correct">{e.correct} of {e.total} correct</span>
           </div>
           <div class="score">
-            <span class={['pts', { pass: e.passed, fail: !e.passed }]}>
+            <span class={['pts', e.passed ? 'pass' : 'fail']}>
               {e.points.toLocaleString()}
               <span class="pts-label">pts</span>
             </span>
