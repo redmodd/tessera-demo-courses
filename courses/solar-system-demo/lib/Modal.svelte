@@ -33,8 +33,7 @@
     bind:this={dialog}
     tabindex="-1"
     {@attach showModal}
-    class="modal"
-    class:centered
+    class={['modal', { centered }]}
     style="max-width: {maxWidth};"
     aria-label={label}
     onclose={handleClose}

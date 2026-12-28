@@ -27,7 +27,7 @@
   let completeOpen = $state(false);
 </script>
 
-<div class="app" class:splash={isSplash}>
+<div class={['app', { splash: isSplash }]}>
   <main>{@render page()}</main>
 
   {#if showChallenge}

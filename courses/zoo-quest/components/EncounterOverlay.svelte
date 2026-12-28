@@ -34,7 +34,7 @@
 
 <dialog
   bind:this={dlg}
-  use:zooDialog
+  {@attach zooDialog}
   class="encounter zoo-modal"
   tabindex="-1"
   aria-labelledby="enc-title"

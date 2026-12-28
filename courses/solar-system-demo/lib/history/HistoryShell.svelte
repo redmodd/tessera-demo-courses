@@ -128,7 +128,7 @@
     style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(5,6,14,0.7) 100%);"
   >
     <div class="hero-bg">
-      <span class="hero-planet" class:rings={planet.hasRings}></span>
+      <span class={['hero-planet', { rings: planet.hasRings }]}></span>
     </div>
     <div class="hero-content">
       <button class="back-link" onclick={backToExplorer}>← Solar system</button>
@@ -149,12 +149,10 @@
   <nav class="chapter-nav" aria-label="Chapters">
     <ol class="chapter-nav-inner">
       {#each chapters as c, i}
-        {@const locked = i >= totalRevealed}
+        {const locked = $derived(i >= totalRevealed)}
         <li>
           <a
-            class="pill"
-            class:active={activeId === c.id}
-            class:locked
+            class={['pill', { active: activeId === c.id, locked }]}
             {...linkTo(c.id, locked)}
             aria-current={activeId === c.id ? 'location' : undefined}
             onclick={() => !locked && (activeId = c.id)}
@@ -172,25 +170,28 @@
       {@render children()}
     </div>
 
-    <nav class="rail" class:open={dateRailOpen} aria-label="Key dates">
+    <nav class={['rail', { open: dateRailOpen }]} aria-label="Key dates">
       <button
         class="rail-toggle"
         aria-expanded={dateRailOpen}
         onclick={() => (dateRailOpen = !dateRailOpen)}
       >
         Key dates
-        <span class="rail-toggle-arrow" class:rotated={dateRailOpen}>▾</span>
+        <span class={['rail-toggle-arrow', { rotated: dateRailOpen }]}>▾</span>
       </button>
       <ol class="rail-inner">
         {#each keyDates as d, i}
-          {@const locked =
-            d.chapterIndex !== undefined && d.chapterIndex >= totalRevealed}
+          {const locked = $derived(d.chapterIndex >= totalRevealed)}
           <li>
             <a
-              class="rail-item"
-              class:passed={i <= activeDateIndex}
-              class:current={i === activeDateIndex}
-              class:locked
+              class={[
+                'rail-item',
+                {
+                  passed: i <= activeDateIndex,
+                  current: i === activeDateIndex,
+                  locked,
+                },
+              ]}
               {...linkTo(d.anchor, locked)}
               aria-current={i === activeDateIndex ? 'location' : undefined}
             >

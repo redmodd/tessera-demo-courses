@@ -4,6 +4,7 @@
 
 <script>
   import { onMount, onDestroy, tick, untrack } from 'svelte';
+  import { prefersReducedMotion } from 'svelte/motion';
   import { usePersistence } from 'tessera-learn';
   import {
     WORLD,
@@ -169,9 +170,8 @@
       !!exhibit,
   );
 
-  const reduceMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  // Read once: the wander timers are only set up on mount.
+  const reduceMotion = prefersReducedMotion.current;
 
   const tx = $derived(camOffset((pos.c + 0.5) * TILE, map.cols * TILE, winW));
   const ty = $derived(camOffset((pos.r + 0.5) * TILE, map.rows * TILE, winH));
@@ -676,26 +676,28 @@
 </script>
 
 <div
-  class="stage"
-  class:interior
+  class={['stage', { interior }]}
   bind:this={stageEl}
   tabindex="-1"
   role="application"
   aria-label="Zoo overworld. Walk with the arrow keys or WASD, or press Tab to move between characters and Enter to talk to them."
 >
   <div
-    class="board area-{mapId}"
-    class:interior
-    class:smooth={!reduceMotion && !snap}
+    class={[
+      'board',
+      `area-${mapId}`,
+      { interior, smooth: !reduceMotion && !snap },
+    ]}
     style="--step:{STEP_MS}ms; --water-shore:{shoreFill}; width:{map.cols *
       TILE}px; height:{map.rows * TILE}px;
       transform: translate({tx}px, {ty}px);"
   >
     {#each map.grid as row, r}
       {#each row as code, c}
-        {@const t = TILES[code] ?? TILES[CH.PATH]}
-        {@const shore =
-          t.cls === 'water' ? shoreFillByTile.get(`${r},${c}`) : null}
+        {const t = $derived(TILES[code] ?? TILES[CH.PATH])}
+        {const shore = $derived(
+          t.cls === 'water' ? shoreFillByTile.get(`${r},${c}`) : null,
+        )}
         <button
           class="cell {t.cls}{interior ? ' ' + wallEdge(r, c) : ''}"
           style="left:{c * TILE}px; top:{r *
@@ -832,41 +834,22 @@
             height={p.h}
             filter="url(#pen-grass-{mapId})"
           />
-          {@const fx = p.x + TILE / 2}
-          {@const fy = p.y + TILE / 2}
-          {@const fw = p.w - TILE}
-          {@const fh = p.h - TILE}
+          {const fence = $derived({
+            x: p.x + TILE / 2,
+            y: p.y + TILE / 2,
+            width: p.w - TILE,
+            height: p.h - TILE,
+            rx: 12,
+            fill: 'none',
+          })}
           <rect
-            x={fx}
-            y={fy}
-            width={fw}
-            height={fh}
-            rx="12"
-            fill="none"
+            {...fence}
             stroke="#5a4634"
             stroke-width="22"
             stroke-dasharray="9 47"
           />
-          <rect
-            x={fx}
-            y={fy}
-            width={fw}
-            height={fh}
-            rx="12"
-            fill="none"
-            stroke="#8a6a44"
-            stroke-width="11"
-          />
-          <rect
-            x={fx}
-            y={fy}
-            width={fw}
-            height={fh}
-            rx="12"
-            fill="none"
-            stroke="#a9844f"
-            stroke-width="3"
-          />
+          <rect {...fence} stroke="#8a6a44" stroke-width="11" />
+          <rect {...fence} stroke="#a9844f" stroke-width="3" />
         {/each}
       </svg>
     {/if}
@@ -1090,8 +1073,7 @@
 
     {#each critters as cr (cr.id)}
       <div
-        class="sprite critter"
-        class:smooth={!reduceMotion}
+        class={['sprite critter', { smooth: !reduceMotion }]}
         style="width:{TILE}px; height:{TILE}px; --cw:{cr.glideMs}ms;
           transform: translate3d({cr.c * TILE}px, {cr.r * TILE}px, 0);"
         aria-hidden="true"
@@ -1102,8 +1084,7 @@
 
     {#each patrons as p (p.id)}
       <button
-        class="sprite patron-sprite"
-        class:smooth={!reduceMotion}
+        class={['sprite patron-sprite', { smooth: !reduceMotion }]}
         style="width:{TILE}px; height:{TILE}px; --pw:{p.glideMs}ms;
           transform: translate3d({p.c * TILE}px, {p.r * TILE}px, 0);"
         onclick={() => onCellClick(p.r, p.c)}
@@ -1116,8 +1097,7 @@
     {/each}
 
     <div
-      class="avatar"
-      class:smooth={!reduceMotion && !snap}
+      class={['avatar', { smooth: !reduceMotion && !snap }]}
       style="--step:{STEP_MS}ms; --cycle:{STEP_MS *
         2}ms; width:{TILE}px; height:{TILE}px;
         transform: translate3d({pos.c * TILE}px, {pos.r * TILE}px, 0);"
@@ -1132,8 +1112,7 @@
   </div>
 
   <div
-    class="fade"
-    class:on={fading}
+    class={['fade', { on: fading }]}
     style="--fade:{FADE_MS}ms;"
     aria-hidden="true"
   ></div>

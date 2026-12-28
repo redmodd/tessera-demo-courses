@@ -10,7 +10,7 @@
 
 <dialog
   bind:this={dlg}
-  use:zooDialog
+  {@attach zooDialog}
   class="sign-info zoo-modal"
   tabindex="-1"
   aria-labelledby="sign-info-title"

@@ -3,7 +3,7 @@
   let { facing = 'down', walking = false } = $props();
 </script>
 
-<div class="explorer {facing}" class:walking>
+<div class={['explorer', facing, { walking }]}>
   <svg viewBox="0 0 40 54" width="38" height="51" aria-hidden="true">
     <!-- ground shadow -->
     <ellipse class="shadow" cx="20" cy="51" rx="11" ry="2.6" />

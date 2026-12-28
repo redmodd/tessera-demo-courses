@@ -17,6 +17,7 @@
   let dlg;
   let phase = $state(collected ? 'done' : 'quiz'); // 'quiz' | 'done'
   let qIndex = $state(0);
+  const q = $derived(questions[qIndex]);
   let feedback = $state(null); // null | 'wrong' | 'correct'
   let picks = $state(questions.map(() => null)); // selected option index per question
 
@@ -46,7 +47,7 @@
     picks[qIndex] = i;
     h.setAnswer(i);
     h.submit(); // reports the interaction
-    if (i === questions[qIndex].correct) {
+    if (i === q.correct) {
       feedback = 'correct';
       dlg.focus(); // move off the choice so the Next button becomes the Enter target
     } else {
@@ -69,14 +70,13 @@
 
 <dialog
   bind:this={dlg}
-  use:zooDialog
+  {@attach zooDialog}
   class="keeper zoo-modal"
   tabindex="-1"
   aria-labelledby="keeper-title"
   onclose={() => onResolve()}
 >
   {#if phase === 'quiz'}
-    {@const q = questions[qIndex]}
     <div class="who" aria-hidden="true"><Keeper {...KEEPERS[animal.id]} /></div>
     <h2 id="keeper-title">The {animal.name} Keeper</h2>
     <p class="prompt">
@@ -87,8 +87,7 @@
     <div class="choices">
       {#each q.options as opt, i}
         <button
-          class="choice"
-          class:picked={picks[qIndex] === i}
+          class={['choice', { picked: picks[qIndex] === i }]}
           aria-pressed={picks[qIndex] === i}
           disabled={feedback === 'correct'}
           onclick={() => choose(i)}

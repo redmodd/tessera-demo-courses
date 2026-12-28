@@ -2,7 +2,13 @@
   let { kind, flip = false } = $props();
 </script>
 
-<svg class:flip viewBox="0 0 48 40" width="44" height="37" aria-hidden="true">
+<svg
+  class={{ flip }}
+  viewBox="0 0 48 40"
+  width="44"
+  height="37"
+  aria-hidden="true"
+>
   {#if kind === 'lion'}
     <ellipse class="shadow" cx="23" cy="37" rx="15" ry="2.5" />
     <g class="figure">
